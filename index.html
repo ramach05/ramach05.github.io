@@ -1,25 +1,63 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Роман Коваленко — пет-проекты</title>
+    <title>Roman Kovalenko — pet projects</title>
     <meta
       name="description"
-      content="Живые демо пет-проектов: каталог товаров, лендинг тарифов фитнес-зала и другие фронтенд- и фулстек-работы."
+      content="Live demos of frontend and fullstack pet projects: a browser 3D racer, a product catalog, a gym membership landing page and a todo app."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Applies the stored locale and theme before first paint to avoid a flash
+      (function () {
+        try {
+          var theme = localStorage.getItem('hub-theme');
+          var locale = localStorage.getItem('hub-locale');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme;
+          }
+          if (locale === 'ru' || locale === 'en') {
+            document.documentElement.lang = locale;
+            document.documentElement.dataset.locale = locale;
+          }
+        } catch (error) {
+          // Private mode: defaults stay in place
+        }
+      })();
+    </script>
     <style>
       :root {
-        --bg: #0f1115;
-        --surface: #171a21;
-        --surface-hover: #1e222b;
-        --border: #2a2f3a;
         --text: #e8eaee;
         --muted: #9aa3b2;
         --accent: #5b6cff;
         --radius: 14px;
         --max: 1080px;
+      }
+
+      :root[data-theme='dark'] {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --surface-hover: #1e222b;
+        --border: #2a2f3a;
+        --border-hover: #3a4150;
+        --tag-bg: #232833;
+        --accent-contrast: #fff;
+        --accent-hover: #4a5af0;
+      }
+
+      :root[data-theme='light'] {
+        --bg: #f6f7fb;
+        --surface: #ffffff;
+        --surface-hover: #f0f2f8;
+        --border: #e2e5ee;
+        --border-hover: #ccd1de;
+        --tag-bg: #eef0f6;
+        --text: #171a21;
+        --muted: #5c6475;
+        --accent-contrast: #fff;
+        --accent-hover: #4a5af0;
       }
 
       * {
@@ -30,9 +68,9 @@
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font: 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, sans-serif;
+        font: 16px/1.6 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         -webkit-font-smoothing: antialiased;
+        transition: background 0.2s ease, color 0.2s ease;
       }
 
       a {
@@ -42,7 +80,36 @@
       .wrap {
         max-width: var(--max);
         margin: 0 auto;
-        padding: 56px 20px 72px;
+        padding: 40px 20px 72px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-bottom: 24px;
+      }
+
+      .control {
+        padding: 7px 12px;
+        font: inherit;
+        font-size: 14px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .control:hover {
+        color: var(--text);
+        border-color: var(--border-hover);
+      }
+
+      .control[aria-pressed='true'] {
+        color: var(--text);
+        border-color: var(--accent);
       }
 
       header {
@@ -85,7 +152,7 @@
       .card:hover,
       .card:focus-within {
         background: var(--surface-hover);
-        border-color: #3a4150;
+        border-color: var(--border-hover);
       }
 
       .card h2 {
@@ -95,9 +162,15 @@
       }
 
       .card p {
-        margin: 0 0 16px;
+        margin: 0 0 12px;
         color: var(--muted);
         font-size: 15px;
+      }
+
+      .hint {
+        margin: 0 0 16px;
+        font-size: 13px;
+        color: var(--muted);
       }
 
       .tags {
@@ -113,13 +186,14 @@
         padding: 3px 9px;
         font-size: 12px;
         color: var(--muted);
-        background: #232833;
+        background: var(--tag-bg);
         border-radius: 999px;
       }
 
       .actions {
         display: flex;
         gap: 12px;
+        align-items: center;
         margin-top: auto;
         font-size: 14px;
       }
@@ -136,19 +210,22 @@
       .actions .primary {
         padding: 9px 16px;
         font-weight: 600;
-        color: #fff;
+        color: var(--accent-contrast);
         background: var(--accent);
         border-radius: 10px;
       }
 
       .actions .primary:hover {
-        background: #4a5af0;
+        background: var(--accent-hover);
         border-color: transparent;
       }
 
       .actions .secondary {
-        align-self: center;
         color: var(--muted);
+      }
+
+      .actions .secondary:hover {
+        color: var(--text);
       }
 
       .note {
@@ -166,7 +243,9 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .card {
+        body,
+        .card,
+        .control {
           transition: none;
         }
       }
@@ -174,11 +253,20 @@
   </head>
   <body>
     <div class="wrap">
+      <div class="toolbar">
+        <button class="control" type="button" data-action="theme" aria-pressed="false">
+          <span data-i18n="theme.toggle">Light theme</span>
+        </button>
+        <button class="control" type="button" data-action="locale" aria-pressed="false">
+          <span data-i18n="locale.toggle">Русский</span>
+        </button>
+      </div>
+
       <header>
-        <h1>Пет-проекты, которые можно открыть</h1>
-        <p class="lead">
-          Фронтенд и фулстек работы: каждое демо запускается в браузере без
-          установки. Исходный код лежит на
+        <h1 data-i18n="title">Pet projects you can open</h1>
+        <p class="lead" data-i18n="lead">
+          Frontend and fullstack work: every demo runs in the browser without installation. The
+          source lives on
           <a href="https://github.com/ramach05">GitHub</a>.
         </p>
       </header>
@@ -187,9 +275,9 @@
         <ul class="grid">
           <li class="card">
             <h2>3D WEB Racing Platform</h2>
-            <p>
-              Браузерная 3D-гонка: три трассы, гараж с машинами, физика Rapier и
-              таблица лидеров. Демо-режим без сервера, рекорды в браузере.
+            <p data-i18n="racing.text">
+              Browser 3D time-trial racer: three tracks, a garage, Rapier physics and per-track
+              leaderboards. The demo runs without a backend, records stay in the browser.
             </p>
             <ul class="tags">
               <li>React 19</li>
@@ -198,17 +286,18 @@
               <li>TypeScript</li>
             </ul>
             <div class="actions">
-              <a class="primary" href="/3D-WEB-Racing-Platform/">Открыть демо</a>
-              <a class="secondary" href="https://github.com/ramach05/3D-WEB-Racing-Platform">Код</a>
+              <a class="primary" href="/3D-WEB-Racing-Platform/" data-i18n="action.demo">Open demo</a>
+              <a class="secondary" href="https://github.com/ramach05/3D-WEB-Racing-Platform">Code</a>
             </div>
           </li>
 
           <li class="card">
-            <h2>Каталог товаров</h2>
-            <p>
-              Вход в аккаунт, таблица товаров с поиском, сортировкой, выбором
-              строк и пагинацией, добавление позиций.
+            <h2>Product Catalog</h2>
+            <p data-i18n="catalog.text">
+              Authenticated product table with search, sorting, row selection and pagination, plus
+              an add-product modal.
             </p>
+            <p class="hint" data-i18n="catalog.hint">Sign in as emilys / emilyspass</p>
             <ul class="tags">
               <li>React 18</li>
               <li>TypeScript</li>
@@ -216,20 +305,16 @@
               <li>Zustand</li>
             </ul>
             <div class="actions">
-              <a class="primary" href="/product-catalog/">Открыть демо</a>
-              <a
-                class="secondary"
-                href="https://github.com/ramach05/product-catalog"
-                >Код</a
-              >
+              <a class="primary" href="/product-catalog/" data-i18n="action.demo">Open demo</a>
+              <a class="secondary" href="https://github.com/ramach05/product-catalog">Code</a>
             </div>
           </li>
 
           <li class="card">
-            <h2>Тарифы фитнес-зала</h2>
-            <p>
-              Лендинг выбора абонемента: таймер акции, карточки тарифов с
-              реального API, согласие с офертой и покупка.
+            <h2>Fitness Club Tariffs</h2>
+            <p data-i18n="tariffs.text">
+              Membership landing page: a promo countdown, tariff cards from an API, terms consent
+              and a purchase flow.
             </p>
             <ul class="tags">
               <li>Next.js 15</li>
@@ -238,30 +323,138 @@
               <li>Tailwind</li>
             </ul>
             <div class="actions">
-              <a class="primary" href="/fitness-tariffs/">Открыть демо</a>
-              <a
-                class="secondary"
-                href="https://github.com/ramach05/fitness-tariffs"
-                >Код</a
-              >
+              <a class="primary" href="/fitness-tariffs/" data-i18n="action.demo">Open demo</a>
+              <a class="secondary" href="https://github.com/ramach05/fitness-tariffs">Code</a>
+            </div>
+          </li>
+
+          <li class="card">
+            <h2>Beautiful Todo</h2>
+            <p data-i18n="todo.text">
+              Todo app with end-to-end type safety: drag-and-drop ordering, filters, stats and two
+              locales. The demo runs on in-process mocks and is already signed in.
+            </p>
+            <ul class="tags">
+              <li>React 19</li>
+              <li>oRPC</li>
+              <li>TanStack</li>
+              <li>Effector</li>
+            </ul>
+            <div class="actions">
+              <a class="primary" href="/Beautiful-todoApp/" data-i18n="action.demo">Open demo</a>
+              <a class="secondary" href="https://github.com/ramach05/Beautiful-todoApp">Code</a>
             </div>
           </li>
         </ul>
 
-        <p class="note">
-          Демо работают на GitHub Pages: только статика, без серверов и баз
-          данных. Данные, которые вводятся на страницах, остаются в браузере.
+        <p class="note" data-i18n="note">
+          The demos run on GitHub Pages: static only, no servers or databases. Anything you type
+          stays in your browser.
         </p>
       </main>
 
       <footer>
         <p>
-          Полный список репозиториев:
-          <a href="https://github.com/ramach05?tab=repositories"
-            >github.com/ramach05</a
-          >
+          <span data-i18n="footer.text">Full list of repositories:</span>
+          <a href="https://github.com/ramach05?tab=repositories">github.com/ramach05</a>
         </p>
       </footer>
     </div>
+
+    <script>
+      (function () {
+        var messages = {
+          en: {
+            'title': 'Pet projects you can open',
+            'lead': 'Frontend and fullstack work: every demo runs in the browser without installation. The source lives on <a href="https://github.com/ramach05">GitHub</a>.',
+            'racing.text': 'Browser 3D time-trial racer: three tracks, a garage, Rapier physics and per-track leaderboards. The demo runs without a backend, records stay in the browser.',
+            'catalog.text': 'Authenticated product table with search, sorting, row selection and pagination, plus an add-product modal.',
+            'catalog.hint': 'Sign in as emilys / emilyspass',
+            'tariffs.text': 'Membership landing page: a promo countdown, tariff cards from an API, terms consent and a purchase flow.',
+            'todo.text': 'Todo app with end-to-end type safety: drag-and-drop ordering, filters, stats and two locales. The demo runs on in-process mocks and is already signed in.',
+            'note': 'The demos run on GitHub Pages: static only, no servers or databases. Anything you type stays in your browser.',
+            'footer.text': 'Full list of repositories:',
+            'action.demo': 'Open demo',
+            'theme.toggle': 'Light theme',
+            'locale.toggle': 'Русский',
+          },
+          ru: {
+            'title': 'Пет-проекты, которые можно открыть',
+            'lead': 'Фронтенд и фулстек работы: каждое демо запускается в браузере без установки. Исходный код лежит на <a href="https://github.com/ramach05">GitHub</a>.',
+            'racing.text': 'Браузерная 3D-гонка: три трассы, гараж с машинами, физика Rapier и таблица лидеров по трассам. Демо работает без сервера, рекорды остаются в браузере.',
+            'catalog.text': 'Таблица товаров после входа: поиск, сортировка, выбор строк и пагинация, плюс модалка добавления товара.',
+            'catalog.hint': 'Вход: emilys / emilyspass',
+            'tariffs.text': 'Лендинг выбора абонемента: таймер акции, карточки тарифов с API, согласие с офертой и покупка.',
+            'todo.text': 'Todo-приложение со сквозной типобезопасностью: drag-and-drop порядок, фильтры, статистика и две локали. Демо на встроенных моках, вход уже выполнен.',
+            'note': 'Демо работают на GitHub Pages: только статика, без серверов и баз данных. Все, что вы вводите, остается в браузере.',
+            'footer.text': 'Полный список репозиториев:',
+            'action.demo': 'Открыть демо',
+            'theme.toggle': 'Светлая тема',
+            'locale.toggle': 'English',
+          },
+        };
+
+        var root = document.documentElement;
+        var storedLocale = root.dataset.locale === 'ru' ? 'ru' : 'en';
+        var state = {
+          locale: storedLocale,
+          theme: root.dataset.theme === 'light' ? 'light' : 'dark',
+        };
+
+        function remember(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (error) {
+            // Private mode: the choice lives until reload
+          }
+        }
+
+        function render() {
+          var dict = messages[state.locale];
+          root.lang = state.locale;
+          root.dataset.theme = state.theme;
+          root.dataset.locale = state.locale;
+
+          document.querySelectorAll('[data-i18n]').forEach(function (node) {
+            var key = node.getAttribute('data-i18n');
+            var value = dict[key];
+            if (value === undefined) {
+              return;
+            }
+            if (node.tagName === 'A') {
+              node.textContent = value;
+            } else {
+              node.innerHTML = value;
+            }
+          });
+
+          document.querySelectorAll('[data-action]').forEach(function (button) {
+            var action = button.getAttribute('data-action');
+            var pressed =
+              (action === 'theme' && state.theme === 'light') ||
+              (action === 'locale' && state.locale === 'ru');
+            button.setAttribute('aria-pressed', String(pressed));
+          });
+
+          document.title = dict['title'] + ' — Roman Kovalenko';
+        }
+
+        document.querySelectorAll('[data-action]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var action = button.getAttribute('data-action');
+            if (action === 'theme') {
+              state.theme = state.theme === 'dark' ? 'light' : 'dark';
+              remember('hub-theme', state.theme);
+            } else {
+              state.locale = state.locale === 'en' ? 'ru' : 'en';
+              remember('hub-locale', state.locale);
+            }
+            render();
+          });
+        });
+
+        render();
+      })();
+    </script>
   </body>
 </html>
