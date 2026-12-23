@@ -91,6 +91,9 @@
       }
 
       .control {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
         padding: 7px 12px;
         font: inherit;
         font-size: 14px;
@@ -110,6 +113,18 @@
       .control[aria-pressed='true'] {
         color: var(--text);
         border-color: var(--accent);
+      }
+
+      .flag {
+        width: 18px;
+        height: 12px;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+        flex: none;
+      }
+
+      .flag[hidden] {
+        display: none;
       }
 
       header {
@@ -258,6 +273,20 @@
           <span data-i18n="theme.toggle">Light theme</span>
         </button>
         <button class="control" type="button" data-action="locale" aria-pressed="false">
+          <svg class="flag" data-flag="ru" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="13.34" y="0" fill="#fff" />
+            <rect width="60" height="13.33" y="13.34" fill="#0039a6" />
+            <rect width="60" height="13.33" y="26.67" fill="#d52b1e" />
+          </svg>
+          <svg class="flag" data-flag="en" viewBox="0 0 60 40" aria-hidden="true" hidden>
+            <rect width="60" height="40" fill="#012169" />
+            <path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="9" />
+            <path d="M0 0 L60 40 M60 0 L0 40" stroke="#c8102e" stroke-width="4" />
+            <rect x="24" width="12" height="40" fill="#fff" />
+            <rect y="14" width="60" height="12" fill="#fff" />
+            <rect x="27" width="6" height="40" fill="#c8102e" />
+            <rect y="17" width="60" height="6" fill="#c8102e" />
+          </svg>
           <span data-i18n="locale.toggle">Русский</span>
         </button>
       </div>
@@ -434,6 +463,12 @@
               (action === 'theme' && state.theme === 'light') ||
               (action === 'locale' && state.locale === 'ru');
             button.setAttribute('aria-pressed', String(pressed));
+          });
+
+          var targetLocale = state.locale === 'en' ? 'ru' : 'en';
+          document.querySelectorAll('[data-flag]').forEach(function (flag) {
+            // SVG elements have no hidden property: the attribute is the only switch
+            flag.toggleAttribute('hidden', flag.getAttribute('data-flag') !== targetLocale);
           });
 
           document.title = dict['title'] + ' — Roman Kovalenko';
