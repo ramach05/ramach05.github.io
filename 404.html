@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Roman Kovalenko</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <style>
+      :root {
+        --bg: #07080c;
+        --surface: #0e1118;
+        --border: #1e2330;
+        --text: #f3f5fa;
+        --muted: #98a3b7;
+        --accent: #6c7bff;
+        --accent-2: #a78bfa;
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f7fb;
+          --surface: #ffffff;
+          --border: #e3e7f0;
+          --text: #101522;
+          --muted: #5a6478;
+          --accent: #4f5ce0;
+          --accent-2: #7c5ad6;
+          color-scheme: light;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        color: var(--text);
+        background: var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          sans-serif;
+        text-align: center;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .code {
+        font-size: clamp(72px, 18vw, 140px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        background: linear-gradient(120deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      p {
+        max-width: 46ch;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        text-decoration: none;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 12px;
+        transition: transform 0.2s ease;
+      }
+
+      .back:hover {
+        transform: translateY(-2px);
+      }
+
+      .back svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .back {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="code">404</div>
+    <p>This page does not exist. The demos and the case studies are on the main page.</p>
+    <p lang="ru">Такой страницы нет. Демо и разборы проектов на главной.</p>
+    <a class="back" href="https://ramach05.github.io/">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 19V5M6 11l6-6 6 6"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>Back to the portfolio</span>
+    </a>
+  </body>
+</html>

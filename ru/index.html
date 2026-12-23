@@ -1,0 +1,3263 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-locale="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roman Kovalenko — Старший фулстек-разработчик</title>
+    <meta
+      name="description"
+      content="Старший фулстек-разработчик. Семь живых демо на React, Angular, Vue и Next.js: типизированные, покрытые тестами приложения прямо в браузере."
+    />
+    <meta name="author" content="Roman Kovalenko" />
+    <link rel="canonical" href="https://ramach05.github.io/ru/" />
+    <link rel="alternate" hreflang="en" href="https://ramach05.github.io/" />
+    <link rel="alternate" hreflang="ru" href="https://ramach05.github.io/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://ramach05.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Roman Kovalenko — Старший фулстек-разработчик" />
+    <meta
+      property="og:description"
+      content="Семь живых демо: 3D-гонка, финансовый дашборд, служба поддержки, todo, каталог, вывод средств и лендинг фитнес-клуба."
+    />
+    <meta property="og:url" content="https://ramach05.github.io/ru/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://ramach05.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roman Kovalenko, старший фулстек-разработчик" />
+    <meta property="og:site_name" content="Roman Kovalenko" />
+    <meta name="twitter:image" content="https://ramach05.github.io/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Roman Kovalenko",
+        "jobTitle": "Старший фулстек-разработчик",
+        "url": "https://ramach05.github.io/ru/",
+        "image": "https://ramach05.github.io/og.png",
+        "email": "mailto:mrroman6552@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Moscow",
+          "addressCountry": "RU"
+        },
+        "knowsLanguage": ["ru", "en"],
+        "knowsAbout": [
+          "TypeScript",
+          "React",
+          "Vue",
+          "Angular",
+          "Next.js",
+          "Node.js",
+          "NestJS",
+          "PostgreSQL",
+          "Micro-frontends",
+          "Frontend performance"
+        ],
+        "sameAs": [
+          "https://github.com/ramach05",
+          "https://t.me/ramach05",
+          "https://www.linkedin.com/in/ramach05/"
+        ]
+      }
+    </script>
+    <script>
+      // Решает тему до первой отрисовки, иначе будет вспышка.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var theme = localStorage.getItem('hub-theme');
+          if (theme === 'light' || theme === 'dark') {
+            root.dataset.theme = theme;
+          } else {
+            // Без сохраненного выбора слушаем системную тему.
+            var dark = window.matchMedia('(prefers-color-scheme: dark)');
+            root.dataset.theme = dark.matches ? 'dark' : 'light';
+          }
+        } catch (error) {
+          // Приватный режим: остаются значения по умолчанию.
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --max: 1140px;
+        --radius: 18px;
+        --radius-sm: 11px;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --accent: #6c7bff;
+        --accent-2: #a78bfa;
+        --accent-contrast: #ffffff;
+        --fx-dot: 154, 168, 255;
+        --fx-line: 122, 142, 255;
+        --fx-glow: 108, 123, 255;
+        --shadow: 0 24px 60px -32px rgba(4, 6, 14, 0.9);
+        color-scheme: dark;
+      }
+
+      :root[data-theme='dark'] {
+        --bg: #07080c;
+        --bg-veil: rgba(7, 8, 12, 0.72);
+        --surface: #0e1118;
+        --surface-2: #131726;
+        --border: #1e2330;
+        --border-strong: #2c3446;
+        --text: #f3f5fa;
+        --muted: #98a3b7;
+        --chip-bg: #171c27;
+        --accent-glow: rgba(108, 123, 255, 0.45);
+        --grid-line: rgba(255, 255, 255, 0.035);
+      }
+
+      :root[data-theme='light'] {
+        --bg: #f6f7fb;
+        --bg-veil: rgba(246, 247, 251, 0.78);
+        --surface: #ffffff;
+        --surface-2: #f1f3fa;
+        --border: #e3e7f0;
+        --border-strong: #ccd4e3;
+        --text: #101522;
+        --muted: #5a6478;
+        --chip-bg: #eff2f8;
+        --accent: #4f5ce0;
+        --accent-2: #7c5ad6;
+        --accent-glow: rgba(79, 92, 224, 0.32);
+        --fx-dot: 79, 92, 224;
+        --fx-line: 96, 110, 220;
+        --fx-glow: 79, 92, 224;
+        --shadow: 0 24px 60px -34px rgba(20, 28, 56, 0.35);
+        --grid-line: rgba(20, 30, 60, 0.045);
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition: background 0.35s var(--ease), color 0.35s var(--ease);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      em {
+        font-style: normal;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 60;
+        padding: 10px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        transition: top 0.2s var(--ease);
+      }
+
+      .skip:focus-visible {
+        top: 16px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Фон: сетка, свечение и канвас под контентом */
+      #fx {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 1.2s var(--ease);
+      }
+
+      #fx.is-ready {
+        opacity: 1;
+      }
+
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 78%);
+        -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 78%);
+      }
+
+      .aura {
+        position: fixed;
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+        opacity: 0.55;
+      }
+
+      .aura-a {
+        width: 46vw;
+        height: 46vw;
+        top: -14vw;
+        left: -10vw;
+        background: radial-gradient(
+          circle,
+          rgba(108, 123, 255, 0.5),
+          rgba(108, 123, 255, 0.28) 34%,
+          rgba(108, 123, 255, 0.1) 56%,
+          transparent 72%
+        );
+        animation: drift-a 26s ease-in-out infinite alternate;
+      }
+
+      .aura-b {
+        width: 38vw;
+        height: 38vw;
+        top: 6vw;
+        right: -12vw;
+        background: radial-gradient(
+          circle,
+          rgba(167, 139, 250, 0.38),
+          rgba(167, 139, 250, 0.2) 36%,
+          transparent 70%
+        );
+        animation: drift-b 32s ease-in-out infinite alternate;
+      }
+
+      :root[data-theme='light'] .aura {
+        opacity: 0.4;
+      }
+
+      @keyframes drift-a {
+        from {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        to {
+          transform: translate3d(6vw, 5vh, 0) scale(1.15);
+        }
+      }
+
+      @keyframes drift-b {
+        from {
+          transform: translate3d(0, 0, 0) scale(1.05);
+        }
+        to {
+          transform: translate3d(-5vw, 7vh, 0) scale(0.92);
+        }
+      }
+
+      /* Шапка */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: transparent;
+        border-bottom: 1px solid transparent;
+        transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
+          backdrop-filter 0.3s var(--ease);
+      }
+
+      .bar.is-scrolled {
+        background: var(--bg-veil);
+        border-bottom-color: var(--border);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+      }
+
+      .bar-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+      }
+
+      .brand svg {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        box-shadow: 0 8px 20px -12px var(--accent-glow);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .brand-text strong {
+        font-size: 14.5px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .brand-text span {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav {
+        display: flex;
+        gap: 4px;
+        margin-left: auto;
+        font-size: 14px;
+      }
+
+      .nav a {
+        padding: 7px 12px;
+        color: var(--muted);
+        border-radius: 9px;
+        transition: color 0.2s var(--ease), background 0.2s var(--ease);
+      }
+
+      .nav a:hover {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-btn,
+      .control {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 12px;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+          background 0.2s var(--ease), transform 0.2s var(--ease);
+      }
+
+      .icon-btn {
+        width: 36px;
+        padding: 0;
+      }
+
+      .icon-btn:hover,
+      .control:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .icon-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .flag {
+        width: 18px;
+        height: 12px;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+        flex: none;
+      }
+
+      .flag[hidden] {
+        display: none;
+      }
+
+      .progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .nav a[aria-current='true'] {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+
+      .progress i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+
+      /* Контент */
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: clamp(56px, 11vh, 128px) 0 clamp(40px, 7vh, 88px);
+        max-width: 860px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 14px 6px 11px;
+        margin-bottom: 26px;
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+        animation: pulse 2.8s ease-out infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+        }
+      }
+
+      h1 {
+        font-size: clamp(40px, 7.4vw, 76px);
+        letter-spacing: -0.04em;
+      }
+
+      .tagline {
+        max-width: 30ch;
+        margin-top: 22px;
+        font-size: clamp(19px, 2.5vw, 25px);
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+      }
+
+      .tagline em {
+        background: linear-gradient(100deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        max-width: 62ch;
+        margin-top: 18px;
+        font-size: 16.5px;
+        color: var(--muted);
+      }
+
+      .lead a {
+        color: var(--text);
+        border-bottom: 1px solid var(--border-strong);
+        transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .lead a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+        border-radius: 12px;
+        transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+          background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+      }
+
+      .btn svg {
+        width: 15px;
+        height: 15px;
+        transition: transform 0.22s var(--ease);
+      }
+
+      .btn-primary {
+        padding: 13px 22px;
+        color: var(--accent-contrast);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 14px 34px -18px var(--accent-glow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 44px -18px var(--accent-glow);
+      }
+
+      .btn-primary:hover svg {
+        transform: translate(2px, -2px);
+      }
+
+      .btn-ghost {
+        padding: 13px 20px;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+        transform: translateY(-2px);
+      }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px 44px;
+        margin: 52px 0 0;
+      }
+
+      .stats div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .stats dt {
+        font-size: clamp(24px, 3vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stats dd {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Секции */
+      .section {
+        padding: clamp(48px, 8vh, 92px) 0 0;
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        font-size: clamp(24px, 3.4vw, 33px);
+      }
+
+      .section-head p {
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+
+      /* Фильтр по стеку */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .filter {
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: color 0.2s var(--ease), background 0.2s var(--ease),
+          border-color 0.2s var(--ease);
+      }
+
+      .filter:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .filter[aria-pressed='true'] {
+        color: var(--accent-contrast);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+      }
+
+      .filter-count {
+        min-height: 1.4em;
+        margin-bottom: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(304px, 1fr));
+      }
+
+      /* У .card свой display, поэтому hidden сам по себе не работает. */
+      .card[hidden] {
+        display: none;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
+          box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+      }
+
+      /* Пятно света под курсором: координаты приходят из --mx и --my */
+      .card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          320px circle at var(--mx, 50%) var(--my, 0%),
+          rgba(108, 123, 255, 0.16),
+          transparent 62%
+        );
+        opacity: 0;
+        transition: opacity 0.3s var(--ease);
+        pointer-events: none;
+      }
+
+      .card:hover,
+      .card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+      }
+
+      .card:hover::before,
+      .card:focus-within::before {
+        opacity: 1;
+      }
+
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Кадр проекта: отрицательные поля растягивают его до краев карточки. */
+      .shot {
+        margin: -22px -22px 18px;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--ease);
+      }
+
+      .card:hover .shot img,
+      .card:focus-within .shot img {
+        transform: scale(1.03);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .emblem {
+        flex: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.9);
+      }
+
+      .chip {
+        margin-left: auto;
+        padding: 4px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--chip-bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .chip-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+      }
+
+      .card h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 16px 0 20px;
+      }
+
+      .tags li {
+        padding: 3px 9px;
+        font-size: 11.5px;
+        color: var(--muted);
+        background: var(--chip-bg);
+        border-radius: 7px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+      }
+
+      .btn-sm {
+        padding: 9px 12px;
+        font-size: 13.5px;
+      }
+
+      .btn-link {
+        padding: 9px 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .btn-link:hover {
+        color: var(--text);
+        background: var(--chip-bg);
+      }
+
+      .note {
+        display: flex;
+        gap: 14px;
+        margin-top: 26px;
+        padding: 18px 20px;
+        font-size: 14px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+
+      .note svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        color: var(--accent);
+      }
+
+      .note b {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .facts {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+
+      .fact {
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .fact:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .fact h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+
+      .fact p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Опыт работы */
+      .timeline {
+        display: grid;
+        gap: 14px;
+      }
+
+      .job {
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .job:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .job-when {
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+
+      .job h3 {
+        margin: 7px 0 5px;
+        font-size: 16.5px;
+      }
+
+      .job p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .job-points {
+        display: grid;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .job-points li {
+        position: relative;
+        padding-left: 16px;
+      }
+
+      .job-points li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
+      }
+
+      /* Контакты */
+      .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: clamp(48px, 8vh, 92px);
+        padding: clamp(24px, 4vw, 36px);
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .contact p {
+        max-width: 56ch;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .copy-status {
+        min-height: 1.2em;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Кейс проекта: нативный dialog держит фокус и фон сам */
+      .case {
+        width: min(680px, calc(100vw - 32px));
+        max-height: min(86vh, 900px);
+        padding: 0;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+
+      .case::backdrop {
+        background: rgba(4, 6, 14, 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .case[open] {
+        animation: case-in 0.28s var(--ease);
+      }
+
+      .case[open]::backdrop {
+        animation: case-fade 0.28s var(--ease);
+      }
+
+      @keyframes case-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+      }
+
+      @keyframes case-fade {
+        from {
+          opacity: 0;
+        }
+      }
+
+      .case-body {
+        position: relative;
+        padding: 0 0 26px;
+      }
+
+      .case-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        color: var(--text);
+        background: var(--bg-veil);
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+      }
+
+      .case-close:hover {
+        background: var(--surface-2);
+        transform: rotate(90deg);
+      }
+
+      .case-close svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .case-shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* На десктопе кадр урезаем по высоте, чтобы текст кейса был виден сразу. */
+      @media (min-width: 720px) {
+        .case-shot {
+          height: clamp(200px, 32vh, 320px);
+          aspect-ratio: auto;
+          object-position: top center;
+        }
+      }
+
+      .case-kicker {
+        margin: 22px 24px 8px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .case h2 {
+        margin: 0 24px 10px;
+        font-size: clamp(21px, 2.6vw, 26px);
+      }
+
+      .case-lead {
+        margin: 0 24px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .case-points {
+        display: grid;
+        gap: 8px;
+        margin: 18px 24px 0;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+
+      .case-points li {
+        position: relative;
+        padding-left: 17px;
+      }
+
+      .case-points li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
+      }
+
+      .case-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin: 20px 24px 0;
+      }
+
+      .case-meta dt {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .case-meta dd {
+        margin: 3px 0 0;
+        font-size: 14px;
+      }
+
+      .case-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 24px 0;
+      }
+
+      .case-actions .btn {
+        padding: 11px 18px;
+        font-size: 14px;
+      }
+
+      /* Без JS кнопке нечего открывать, поэтому её нет. */
+      .actions .btn-details {
+        display: none;
+      }
+
+      .js .actions .btn-details {
+        display: inline-flex;
+        margin-left: auto;
+        white-space: nowrap;
+        padding: 9px 10px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: color 0.2s var(--ease), background 0.2s var(--ease);
+      }
+
+      .actions .btn-details:hover {
+        color: var(--text);
+        background: var(--chip-bg);
+      }
+
+      /* Блокировка фона, пока открыт кейс */
+      .is-locked {
+        overflow: hidden;
+        scrollbar-gutter: stable;
+      }
+
+      footer {
+        position: relative;
+        z-index: 1;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 56px 24px 64px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+        padding-top: 26px;
+        border-top: 1px solid var(--border);
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-links a {
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+        border-color: var(--current, var(--border-strong));
+      }
+
+      /* Появление при скролле */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      .js .reveal.is-in {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.7s var(--ease) var(--delay, 0ms),
+          transform 0.7s var(--ease) var(--delay, 0ms);
+      }
+
+      @media (max-width: 860px) {
+        html {
+          scroll-padding-top: 136px;
+        }
+
+        .bar-inner {
+          flex-wrap: wrap;
+          gap: 6px 14px;
+          padding: 9px 18px 4px;
+        }
+
+        /* Навигация уходит во вторую строку шапки, а не пропадает совсем. */
+        .nav {
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          gap: 2px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav a {
+          flex: none;
+          padding: 9px 9px;
+          font-size: 13.5px;
+        }
+
+        /* GitHub есть в первом экране, контактах и футере: в узкой шапке он лишний. */
+        .nav .nav-github {
+          display: none;
+        }
+
+        .tools {
+          margin-left: auto;
+        }
+
+        main {
+          padding: 0 18px;
+        }
+
+        footer {
+          padding: 44px 18px 56px;
+        }
+
+        .stats {
+          gap: 22px 32px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .icon-btn,
+        .control {
+          height: 44px;
+        }
+
+        .icon-btn {
+          width: 44px;
+        }
+
+        .btn-sm {
+          min-height: 44px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .contact-links {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          width: 100%;
+        }
+
+        .contact-links .btn-primary {
+          grid-column: 1 / -1;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 460px) {
+        .brand-text span {
+          display: none;
+        }
+
+        .cta .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .card {
+          padding: 18px;
+        }
+
+        .shot {
+          margin: -18px -18px 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top" data-i18n="skip">Перейти к содержанию</a>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="aura aura-a" aria-hidden="true"></div>
+    <div class="aura aura-b" aria-hidden="true"></div>
+
+    <header class="bar" id="bar">
+      <div class="bar-inner">
+        <a class="brand" href="#top" aria-label="Roman Kovalenko">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5b6cff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="15" fill="url(#brand-bg)" />
+            <path
+              d="M25 21 L17 32 L25 43"
+              fill="none"
+              stroke="#fff"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M39 21 L47 32 L39 43"
+              fill="none"
+              stroke="#fff"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-text">
+            <strong>Roman Kovalenko</strong>
+            <span data-i18n="role">Старший фулстек-разработчик</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы" data-i18n-label="nav.label">
+          <a href="#projects" data-i18n="nav.projects">Демо</a>
+          <a href="#experience" data-i18n="nav.experience">Опыт</a>
+          <a href="#approach" data-i18n="nav.stack">Подход</a>
+          <a href="#contact" data-i18n="nav.contact">Контакты</a>
+          <a
+            class="nav-github"
+            href="https://github.com/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+
+        <div class="tools">
+          <button
+            class="icon-btn"
+            type="button"
+            data-action="theme"
+            aria-label="Switch to light theme"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7" />
+              <path
+                d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+                    <a
+            class="control"
+            href="/"
+            hreflang="en"
+            aria-label="Switch language to English"
+          >
+            <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+              <rect width="60" height="40" fill="#012169" />
+              <path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="9" />
+              <path d="M0 0 L60 40 M60 0 L0 40" stroke="#c8102e" stroke-width="4" />
+              <rect x="24" width="12" height="40" fill="#fff" />
+              <rect y="14" width="60" height="12" fill="#fff" />
+              <rect x="27" width="6" height="40" fill="#c8102e" />
+              <rect y="17" width="60" height="6" fill="#c8102e" />
+            </svg>
+            <span lang="en">English</span>
+          </a>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow reveal">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Открыт к предложениям senior-уровня</span>
+        </p>
+        <h1 class="reveal" style="--delay: 60ms">Roman Kovalenko</h1>
+        <p class="tagline reveal" style="--delay: 120ms">
+          <span data-i18n-html="hero.tagline"
+            >Делаю <em>интерфейсы, которые выдерживают нагрузку</em>: типизация от API до кнопки, тесты, быстрый отклик на телефоне среднего класса.</span>
+        </p>
+        <p class="lead reveal" style="--delay: 180ms">
+          <span data-i18n-html="hero.lead"
+            >Ниже семь работающих приложений, а не скриншоты: маршрутизация, валидация, обработка ошибок, живые данные. Всё запускается в браузере. Код открыт на <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.</span>
+        </p>
+        <div class="cta reveal" style="--delay: 240ms">
+          <a class="btn btn-primary" href="#projects">
+            <span data-i18n="cta.projects">Смотреть демо</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 5v14M6 13l6 6 6-6"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>github.com/ramach05</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M7 17 17 7M9 7h8v8"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+        </div>
+        <dl class="stats reveal" style="--delay: 300ms">
+          <div>
+            <dt data-stat="demos">7</dt>
+            <dd data-i18n="stat.demos">живых демо</dd>
+          </div>
+          <div>
+            <dt data-stat="stacks">4</dt>
+            <dd data-i18n="stat.stacks">фреймворка</dd>
+          </div>
+          <div>
+            <dt data-stat="tests">856</dt>
+            <dd data-i18n="stat.tests">юнит- и e2e-тесты</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head reveal">
+          <h2 id="projects-title" data-i18n="projects.title">Демо проектов</h2>
+          <p data-i18n="projects.lead">
+            Откройте любую карточку и пройдите сценарий. Тестовые доступы указаны на карточке, всё введённое остаётся в браузере.
+          </p>
+        </div>
+
+        <div
+          class="filters reveal"
+          role="group"
+          aria-label="Фильтр демо по стеку"
+          data-i18n-label="filters.label"
+        >
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">
+            <span data-i18n="filters.all">Все</span>
+          </button>
+          <button class="filter" type="button" data-filter="react" aria-pressed="false">
+            React
+          </button>
+          <button class="filter" type="button" data-filter="angular" aria-pressed="false">
+            Angular
+          </button>
+          <button class="filter" type="button" data-filter="vue" aria-pressed="false">Vue</button>
+          <button class="filter" type="button" data-filter="next" aria-pressed="false">
+            Next.js
+          </button>
+          <button class="filter" type="button" data-filter="3d" aria-pressed="false">3D</button>
+        </div>
+        <p class="filter-count" role="status" data-filter-count></p>
+
+        <ul class="grid">
+          <li class="card reveal" style="--delay: 0ms" data-project="racing" data-stacks="react 3d">
+            <div class="shot">
+              <img
+                src="/previews/racing-800.webp"
+                srcset="/previews/racing-400.webp 400w, /previews/racing-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Трасса Night City в 3D-гонке: неоновая подсветка, машина на стартовой прямой и таймер заезда"
+                data-i18n-alt="shot.racing"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-racing" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#141118" />
+                    <stop offset="1" stop-color="#050507" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-racing)" />
+                <polygon points="10,40 23,21 41,21 54,40" fill="#f5d547" />
+                <circle cx="21" cy="42.5" r="6.5" fill="#2ee6ff" />
+                <circle cx="43" cy="42.5" r="6.5" fill="#2ee6ff" />
+              </svg>
+              <span class="chip chip-code" data-i18n="racing.hint">логин: demo / demo1234</span>
+            </div>
+            <h3>3D Web Racing Platform</h3>
+            <p data-i18n="racing.text">
+              Браузерная гонка на время: три трассы, гараж на пять машин, физика Rapier и лидерборд по каждой трассе. Звук синтезируется во время игры, поэтому в сборке нет аудиофайлов.
+            </p>
+            <ul class="tags">
+              <li>React 19</li>
+              <li>React Three Fiber</li>
+              <li>Rapier</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/3D-WEB-Racing-Platform/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/3D-WEB-Racing-Platform"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 60ms" data-project="finance" data-stacks="angular">
+            <div class="shot">
+              <img
+                src="/previews/finance-800.webp"
+                srcset="/previews/finance-400.webp 400w, /previews/finance-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Финансовый дашборд: карточки балансов, график доходов и расходов и последние операции"
+                data-i18n-alt="shot.finance"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-finance" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1d4ed8" />
+                    <stop offset="1" stop-color="#0ea5e9" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-finance)" />
+                <rect x="16" y="36" width="7" height="14" rx="2.5" fill="#fff" />
+                <rect x="28.5" y="28" width="7" height="22" rx="2.5" fill="#fff" />
+                <rect x="41" y="19" width="7" height="31" rx="2.5" fill="#fff" />
+              </svg>
+              <span class="chip chip-code">email + DemoPass123!</span>
+            </div>
+            <h3>Finance Dashboard</h3>
+            <p data-i18n="finance.text">
+              Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, графики на D3, написанные вручную, таблица операций и цели накоплений. Сигналы без Zone.js и без NgRx.
+            </p>
+            <ul class="tags">
+              <li>Angular 22</li>
+              <li>Native Federation</li>
+              <li>D3</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/finance-dashboard/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/finance-dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 120ms" data-project="desk" data-stacks="vue">
+            <div class="shot">
+              <img
+                src="/previews/desk-800.webp"
+                srcset="/previews/desk-400.webp 400w, /previews/desk-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Очередь заявок в службе поддержки: метки SLA, приоритеты, категории и исполнители"
+                data-i18n-alt="shot.desk"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-desk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0ea5e9" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-desk)" />
+                <rect x="13" y="15" width="38" height="27" rx="9" fill="#fff" />
+                <polygon points="23,40 23,51 35,41" fill="#fff" />
+              </svg>
+              <span class="chip chip-code" data-i18n="desk.hint">логин: agent@demo.test</span>
+            </div>
+            <h3>IT Service Desk</h3>
+            <p data-i18n="desk.text">
+              Портал техподдержки: очередь заявок с фильтрами, индикаторы SLA, комментарии и смена статусов. Права доступа переносятся из API в интерфейс, обновления приходят по socket.io.
+            </p>
+            <ul class="tags">
+              <li>Nuxt 4</li>
+              <li>Vue 3</li>
+              <li>Pinia</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/service-desk/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/service-desk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 180ms" data-project="todo" data-stacks="react">
+            <div class="shot">
+              <img
+                src="/previews/todo-800.webp"
+                srcset="/previews/todo-400.webp 400w, /previews/todo-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Список задач с ручками сортировки, фильтрами и отметками о выполнении"
+                data-i18n-alt="shot.todo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-todo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0d9488" />
+                    <stop offset="1" stop-color="#22c55e" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-todo)" />
+                <path
+                  d="M17 33 L28 44 L47 21"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="chip" data-i18n="common.signedIn">вход выполнен</span>
+            </div>
+            <h3>Beautiful Todo</h3>
+            <p data-i18n="todo.text">
+              Todo-приложение со сквозной типизацией: один контракт для клиента и сервера, drag-and-drop, фильтры, статистика и два языка. Бэкенда нет, данные приходят из мок-сервера в браузере.
+            </p>
+            <ul class="tags">
+              <li>React 19</li>
+              <li>oRPC</li>
+              <li>TanStack</li>
+              <li>Effector</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/Beautiful-todoApp/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/Beautiful-todoApp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 240ms" data-project="catalog" data-stacks="react">
+            <div class="shot">
+              <img
+                src="/previews/catalog-800.webp"
+                srcset="/previews/catalog-400.webp 400w, /previews/catalog-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Таблица товаров с поиском, сортировкой, пагинацией и кнопкой добавления"
+                data-i18n-alt="shot.catalog"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-catalog" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#242edb" />
+                    <stop offset="1" stop-color="#6d5bff" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-catalog)" />
+                <rect x="15" y="15" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="35" y="15" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="15" y="35" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="35" y="35" width="14" height="14" rx="4" fill="#fff" />
+              </svg>
+              <span class="chip chip-code" data-i18n="catalog.hint">логин: emilys / emilyspass</span>
+            </div>
+            <h3>Product Catalog</h3>
+            <p data-i18n="catalog.text">
+              Таблица товаров после входа: поиск, сортировка и пагинация на стороне API, выбор строк и диалог добавления товара. Сессия живёт до закрытия вкладки, а с «запомнить меня» дольше.
+            </p>
+            <ul class="tags">
+              <li>React 18</li>
+              <li>Zustand</li>
+              <li>Vite</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/product-catalog/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/product-catalog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 300ms" data-project="withdraw" data-stacks="next">
+            <div class="shot">
+              <img
+                src="/previews/withdraw-800.webp"
+                srcset="/previews/withdraw-400.webp 400w, /previews/withdraw-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Заполненная форма вывода средств: сумма, получатель, согласие и кнопка отправки"
+                data-i18n-alt="shot.withdraw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-withdraw" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#10b981" />
+                    <stop offset="1" stop-color="#047857" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-withdraw)" />
+                <polygon
+                  points="32,13 44,28 37,28 37,44 27,44 27,28 20,28"
+                  fill="#fff"
+                />
+                <rect x="20" y="49" width="24" height="6" rx="3" fill="#fff" />
+              </svg>
+              <span class="chip" data-i18n="common.noLogin">без входа</span>
+            </div>
+            <h3>Withdraw Page</h3>
+            <p data-i18n="withdraw.text">
+              Форма вывода средств с упором на надёжность: ключ идемпотентности при отправке, повторы при сетевых сбоях, отмена запроса при уходе со страницы и переключатель имитации ошибки сервера.
+            </p>
+            <ul class="tags">
+              <li>Next.js</li>
+              <li>React 19</li>
+              <li>Zustand</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/withdraw-page/withdraw/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/withdraw-page"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--delay: 360ms" data-project="tariffs" data-stacks="next">
+            <div class="shot">
+              <img
+                src="/previews/tariffs-800.webp"
+                srcset="/previews/tariffs-400.webp 400w, /previews/tariffs-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Страница тарифов с таймером акции и четырьмя карточками планов"
+                data-i18n-alt="shot.tariffs"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-fitness" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f97316" />
+                    <stop offset="1" stop-color="#db2777" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-fitness)" />
+                <polygon points="36,11 19,36 30,36 27,53 45,28 34,28" fill="#fff" />
+              </svg>
+              <span class="chip" data-i18n="common.noLogin">без входа</span>
+            </div>
+            <h3>Fitness Club Tariffs</h3>
+            <p data-i18n="tariffs.text">
+              Лендинг абонементов: таймер акции, после которого возвращаются полные цены, тарифы из API, согласие с условиями и покупка.
+            </p>
+            <ul class="tags">
+              <li>Next.js 15</li>
+              <li>React 19</li>
+              <li>Tailwind</li>
+              <li>TypeScript</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/fitness-tariffs/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Открыть демо</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/fitness-tariffs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Код</span>
+                <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Подробнее</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <aside class="note reveal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+            <path
+              d="M12 11v6M12 7.6v.2"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <p data-i18n-html="note.text"><b>Как это устроено:</b> демо — статические сборки на GitHub Pages. Внешнего бэкенда нет: API каждого приложения эмулируется в браузере, поэтому после перезагрузки данные возвращаются к исходным.</p>
+        </aside>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head reveal">
+          <h2 id="experience-title" data-i18n="experience.title">Опыт</h2>
+          <p data-i18n="experience.lead">
+            Пять лет и десять месяцев в продуктовых командах: финтех, e-commerce и enterprise.
+          </p>
+        </div>
+        <ol class="timeline">
+          <li class="job reveal">
+            <p class="job-when">
+              <time datetime="2024-07" data-i18n="job.pochta.when">Июль 2024 — сейчас, 2 года 6 месяцев</time>
+            </p>
+            <h3 data-i18n="job.pochta.role">Фулстек-разработчик, Почтатех</h3>
+            <p data-i18n="job.pochta.what">
+              Внутренняя платформа разработки на Backstage: каталог систем, компонентов и ресурсов, около 40 разделов, команда 20 человек.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.pochta.p1">
+                Серверная пагинация и фильтрация на 12+ страницах каталога: списки из сотен сущностей перестали подвисать.
+              </li>
+              <li data-i18n="job.pochta.p2">
+                Дизайн-система с нуля: около 70 компонентов в монорепо из 20 пакетов, TreeSelect с асинхронным поиском, мейнтейнер пакета SmartTable.
+              </li>
+              <li data-i18n="job.pochta.p3">
+                Полный цикл до прода: SPA на Vite, SSR на Next.js, Docker, Helm в Kubernetes и релизы через GitLab CI и Argo CD.
+              </li>
+              <li data-i18n="job.pochta.p4">
+                ИИ-агенты в работе команды: OpenCode через корпоративный LLM-шлюз с MCP-доступом к Jira, Confluence, GitLab и Figma, плюс аудит тестов на мутационном тестировании, чтобы код агента проходил те же линтеры, тесты и ревью.
+              </li>
+            </ul>
+          </li>
+          <li class="job reveal" style="--delay: 60ms">
+            <p class="job-when">
+              <time datetime="2024-02" data-i18n="job.wb.when">Февраль 2024 — июль 2024, 6 месяцев</time>
+            </p>
+            <h3 data-i18n="job.wb.role">Фронтенд-разработчик, Wildberries</h3>
+            <p data-i18n="job.wb.what">
+              Личный кабинет продавца, разделённый на микрофронтенды на Module Federation, команда 16 человек.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.wb.p1">
+                Переработал валидацию форм и усилил юнит-тесты: меньше регрессий на релизах и ошибок на проде.
+              </li>
+              <li data-i18n="job.wb.p2">
+                Участвовал в разделении кабинета на микрофронтенды: отдельная сборка и независимые релизы команд.
+              </li>
+            </ul>
+          </li>
+          <li class="job reveal" style="--delay: 120ms">
+            <p class="job-when">
+              <time datetime="2022-07" data-i18n="job.sber.when">Июль 2022 — февраль 2024, 1 год 8 месяцев</time>
+            </p>
+            <h3 data-i18n="job.sber.role">Фронтенд-разработчик, Сбер</h3>
+            <p data-i18n="job.sber.what">
+              BI-система с данными по компаниям и регионам в реальном времени, кросс-функциональная команда 65 человек.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.sber.p1">
+                Оптимизировал слой данных раздела: кэширование и меньшая алгоритмическая сложность, раздел стал заметно быстрее отвечать.
+              </li>
+              <li data-i18n="job.sber.p2">
+                Сделал «Очередь задач» с вложенной иерархией, массовыми операциями и drag-and-drop.
+              </li>
+              <li data-i18n="job.sber.p3">
+                Написал Telegram-бота для заявок с лендинга: среднее время реакции сократилось с трёх часов до десяти минут.
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="approach" aria-labelledby="approach-title">
+        <div class="section-head reveal">
+          <h2 id="approach-title" data-i18n="approach.title">Как я строю</h2>
+          <p data-i18n="approach.lead">
+            В основе всех семи демо одни и те же четыре правила. Вот что они значат на практике.
+          </p>
+        </div>
+        <ul class="facts">
+          <li class="fact reveal" style="--delay: 0ms">
+            <h3 data-i18n="approach.typed.title">Сквозная типизация</h3>
+            <p data-i18n="approach.typed.text">
+              Сначала контракт: клиент генерируется из OpenAPI или oRPC, а strict TypeScript ловит расхождение в день изменения API.
+            </p>
+          </li>
+          <li class="fact reveal" style="--delay: 60ms">
+            <h3 data-i18n="approach.tests.title">Тесты и CI</h3>
+            <p data-i18n="approach.tests.text">
+              Юнит-тесты рядом с логикой, Playwright для ключевых сценариев и CI, который прогоняет оба набора до слияния.
+            </p>
+          </li>
+          <li class="fact reveal" style="--delay: 120ms">
+            <h3 data-i18n="approach.a11y.title">Доступность по умолчанию</h3>
+            <p data-i18n="approach.a11y.text">
+              Семантическая разметка, видимый фокус, полный путь с клавиатуры и режим без анимации для тех, кто его включает.
+            </p>
+          </li>
+          <li class="fact reveal" style="--delay: 180ms">
+            <h3 data-i18n="approach.perf.title">Быстро на реальных устройствах</h3>
+            <p data-i18n="approach.perf.text">
+              Код делится по маршрутам, лишних пересчётов макета нет, а где позволяет стек — бюджеты Lighthouse в CI.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contact.title">Давайте поговорим</h2>
+        <p data-i18n="contact.lead">
+          Удалённо или гибрид, на русском или английском. Напишите, и обсудим роль и команду.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:mrroman6552@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="5.5"
+                width="18"
+                height="13"
+                rx="3"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="m4.5 8 6.4 4.6a1.9 1.9 0 0 0 2.2 0L19.5 8"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>mrroman6552@gmail.com</span>
+          </a>
+          <button class="btn btn-ghost" type="button" data-action="copy-email">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="9"
+                y="9"
+                width="11"
+                height="11"
+                rx="2.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M15 6.6A2.6 2.6 0 0 0 12.4 4H6.6A2.6 2.6 0 0 0 4 6.6v5.8A2.6 2.6 0 0 0 6.6 15"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span data-i18n="contact.copy">Скопировать адрес</span>
+          </button>
+          <a
+            class="btn btn-ghost"
+            href="https://t.me/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Telegram</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://www.linkedin.com/in/ramach05/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LinkedIn</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+      </section>
+    </main>
+
+    <dialog class="case" id="case" aria-labelledby="case-title">
+      <div class="case-body">
+        <button class="case-close" type="button" data-action="close-case">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="sr-only" data-i18n="case.close">Закрыть</span>
+        </button>
+        <img class="case-shot" alt="" width="800" height="500" />
+        <p class="case-kicker" data-case="kicker"></p>
+        <h2 id="case-title" data-case="title"></h2>
+        <p class="case-lead" data-case="lead"></p>
+        <ul class="case-points" data-case="points"></ul>
+        <dl class="case-meta">
+          <div>
+            <dt data-i18n="case.role">Моя роль</dt>
+            <dd data-case="role"></dd>
+          </div>
+          <div>
+            <dt data-i18n="case.tests">Тесты</dt>
+            <dd data-case="tests"></dd>
+          </div>
+        </dl>
+        <div class="case-actions">
+          <a
+            class="btn btn-primary"
+            data-case="demo"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="action.demo">Открыть демо</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            data-case="code"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="action.code">Код</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <footer>
+      <div class="footer-inner">
+        <p data-i18n="footer.note">
+          Разметка, стили и скрипты написаны вручную: без фреймворка, без сборщика и без веб-шрифтов.
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/ramach05?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="footer.repos">Все репозитории</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+          <a
+            href="https://github.com/ramach05/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="footer.profile">Профиль на GitHub</span>
+            <span class="sr-only" data-i18n="action.newTab"> (откроется в новой вкладке)</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        // Появление блоков: класс is-in снимает сдвиг и включает плавный переход.
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !reduced.matches) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-in');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+          );
+          reveals.forEach(function (node) {
+            observer.observe(node);
+          });
+        } else {
+          reveals.forEach(function (node) {
+            node.classList.add('is-in');
+          });
+        }
+
+        var messages = {
+          ru: {
+            role: 'Старший фулстек-разработчик',
+            skip: 'Перейти к содержанию',
+            'nav.label': 'Разделы',
+            'nav.projects': 'Демо',
+            'nav.experience': 'Опыт',
+            'nav.stack': 'Подход',
+            'nav.contact': 'Контакты',
+            'hero.eyebrow': 'Открыт к предложениям senior-уровня',
+            'hero.tagline':
+              'Делаю <em>интерфейсы, которые выдерживают нагрузку</em>: типизация от API до кнопки, тесты, быстрый отклик на телефоне среднего класса.',
+            'hero.lead':
+              'Ниже семь работающих приложений, а не скриншоты: маршрутизация, валидация, обработка ошибок, живые данные. Всё запускается в браузере. Код открыт на <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+            'cta.projects': 'Смотреть демо',
+            'stat.demos': 'живых демо',
+            'stat.stacks': 'фреймворка',
+            'stat.tests': 'юнит- и e2e-тесты',
+            'meta.ogDescription':
+              'Семь живых демо: 3D-гонка, финансовый дашборд, служба поддержки, todo, каталог, вывод средств и лендинг фитнес-клуба.',
+            'projects.title': 'Демо проектов',
+            'projects.lead':
+              'Откройте любую карточку и пройдите сценарий. Тестовые доступы указаны на карточке, всё введённое остаётся в браузере.',
+            'filters.label': 'Фильтр демо по стеку',
+            'filters.all': 'Все',
+            'filters.count': '{shown} из {total} демо',
+            'racing.text':
+              'Браузерная гонка на время: три трассы, гараж на пять машин, физика Rapier и лидерборд по каждой трассе. Звук синтезируется во время игры, поэтому в сборке нет аудиофайлов.',
+            'racing.hint': 'логин: demo / demo1234',
+            'finance.text':
+              'Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, графики на D3, написанные вручную, таблица операций и цели накоплений. Сигналы без Zone.js и без NgRx.',
+            'desk.text':
+              'Портал техподдержки: очередь заявок с фильтрами, индикаторы SLA, комментарии и смена статусов. Права доступа переносятся из API в интерфейс, обновления приходят по socket.io.',
+            'desk.hint': 'логин: agent@demo.test',
+            'todo.text':
+              'Todo-приложение со сквозной типизацией: один контракт для клиента и сервера, drag-and-drop, фильтры, статистика и два языка. Бэкенда нет, данные приходят из мок-сервера в браузере.',
+            'catalog.text':
+              'Таблица товаров после входа: поиск, сортировка и пагинация на стороне API, выбор строк и диалог добавления товара. Сессия живёт до закрытия вкладки, а с «запомнить меня» дольше.',
+            'catalog.hint': 'логин: emilys / emilyspass',
+            'withdraw.text':
+              'Форма вывода средств с упором на надёжность: ключ идемпотентности при отправке, повторы при сетевых сбоях, отмена запроса при уходе со страницы и переключатель имитации ошибки сервера.',
+            'tariffs.text':
+              'Лендинг абонементов: таймер акции, после которого возвращаются полные цены, тарифы из API, согласие с условиями и покупка.',
+            'common.signedIn': 'вход выполнен',
+            'common.noLogin': 'без входа',
+            'shot.racing':
+              'Трасса Night City в 3D-гонке: неоновая подсветка, машина на стартовой прямой и таймер заезда',
+            'shot.finance':
+              'Финансовый дашборд: карточки балансов, график доходов и расходов и последние операции',
+            'shot.desk':
+              'Очередь заявок в службе поддержки: метки SLA, приоритеты, категории и исполнители',
+            'shot.todo': 'Список задач с ручками сортировки, фильтрами и отметками о выполнении',
+            'shot.catalog':
+              'Таблица товаров с поиском, сортировкой, пагинацией и кнопкой добавления',
+            'shot.withdraw':
+              'Заполненная форма вывода средств: сумма, получатель, согласие и кнопка отправки',
+            'shot.tariffs': 'Страница тарифов с таймером акции и четырьмя карточками планов',
+            'note.text':
+              '<b>Как это устроено:</b> демо — статические сборки на GitHub Pages. Внешнего бэкенда нет: API каждого приложения эмулируется в браузере, поэтому после перезагрузки данные возвращаются к исходным.',
+            'experience.title': 'Опыт',
+            'experience.lead':
+              'Пять лет и десять месяцев в продуктовых командах: финтех, e-commerce и enterprise.',
+            'job.pochta.when': 'Июль 2024 — сейчас, 2 года 6 месяцев',
+            'job.pochta.role': 'Фулстек-разработчик, Почтатех',
+            'job.pochta.what':
+              'Внутренняя платформа разработки на Backstage: каталог систем, компонентов и ресурсов, около 40 разделов, команда 20 человек.',
+            'job.pochta.p1':
+              'Серверная пагинация и фильтрация на 12+ страницах каталога: списки из сотен сущностей перестали подвисать.',
+            'job.pochta.p2':
+              'Дизайн-система с нуля: около 70 компонентов в монорепо из 20 пакетов, TreeSelect с асинхронным поиском, мейнтейнер пакета SmartTable.',
+            'job.pochta.p3':
+              'Полный цикл до прода: SPA на Vite, SSR на Next.js, Docker, Helm в Kubernetes и релизы через GitLab CI и Argo CD.',
+            'job.pochta.p4':
+              'ИИ-агенты в работе команды: OpenCode через корпоративный LLM-шлюз с MCP-доступом к Jira, Confluence, GitLab и Figma, плюс аудит тестов на мутационном тестировании, чтобы код агента проходил те же линтеры, тесты и ревью.',
+            'job.wb.when': 'Февраль 2024 — июль 2024, 6 месяцев',
+            'job.wb.role': 'Фронтенд-разработчик, Wildberries',
+            'job.wb.what':
+              'Личный кабинет продавца, разделённый на микрофронтенды на Module Federation, команда 16 человек.',
+            'job.wb.p1':
+              'Переработал валидацию форм и усилил юнит-тесты: меньше регрессий на релизах и ошибок на проде.',
+            'job.wb.p2':
+              'Участвовал в разделении кабинета на микрофронтенды: отдельная сборка и независимые релизы команд.',
+            'job.sber.when': 'Июль 2022 — февраль 2024, 1 год 8 месяцев',
+            'job.sber.role': 'Фронтенд-разработчик, Сбер',
+            'job.sber.what':
+              'BI-система с данными по компаниям и регионам в реальном времени, кросс-функциональная команда 65 человек.',
+            'job.sber.p1':
+              'Оптимизировал слой данных раздела: кэширование и меньшая алгоритмическая сложность, раздел стал заметно быстрее отвечать.',
+            'job.sber.p2':
+              'Сделал «Очередь задач» с вложенной иерархией, массовыми операциями и drag-and-drop.',
+            'job.sber.p3':
+              'Написал Telegram-бота для заявок с лендинга: среднее время реакции сократилось с трёх часов до десяти минут.',
+            'approach.title': 'Как я строю',
+            'approach.lead':
+              'В основе всех семи демо одни и те же четыре правила. Вот что они значат на практике.',
+            'approach.typed.title': 'Сквозная типизация',
+            'approach.typed.text':
+              'Сначала контракт: клиент генерируется из OpenAPI или oRPC, а strict TypeScript ловит расхождение в день изменения API.',
+            'approach.tests.title': 'Тесты и CI',
+            'approach.tests.text':
+              'Юнит-тесты рядом с логикой, Playwright для ключевых сценариев и CI, который прогоняет оба набора до слияния.',
+            'approach.a11y.title': 'Доступность по умолчанию',
+            'approach.a11y.text':
+              'Семантическая разметка, видимый фокус, полный путь с клавиатуры и режим без анимации для тех, кто его включает.',
+            'approach.perf.title': 'Быстро на реальных устройствах',
+            'approach.perf.text':
+              'Код делится по маршрутам, лишних пересчётов макета нет, а где позволяет стек — бюджеты Lighthouse в CI.',
+            'contact.title': 'Давайте поговорим',
+            'contact.lead':
+              'Удалённо или гибрид, на русском или английском. Напишите, и обсудим роль и команду.',
+            'contact.copy': 'Скопировать адрес',
+            'contact.copied': 'Адрес скопирован',
+            'footer.note':
+              'Разметка, стили и скрипты написаны вручную: без фреймворка, без сборщика и без веб-шрифтов.',
+            'footer.repos': 'Все репозитории',
+            'footer.profile': 'Профиль на GitHub',
+            'action.demo': 'Открыть демо',
+            'action.code': 'Код',
+            'action.newTab': ' (откроется в новой вкладке)',
+            'action.details': 'Подробнее',
+            'case.close': 'Закрыть',
+            'case.role': 'Моя роль',
+            'case.tests': 'Тесты',
+            'case.racing.kicker': 'Браузерная игра · один автор',
+            'case.racing.lead':
+              'Гонка на время, которая живёт статической сборкой: физика в WASM, сервера в игровом цикле нет.',
+            'case.racing.p1':
+              'Rapier в WASM отвечает за физику, React Three Fiber за кадр: три трассы держат около 60 fps на ноутбуке.',
+            'case.racing.p2':
+              'Звук синтезируется через Web Audio во время игры, поэтому в сборке нет ни одного аудиофайла.',
+            'case.racing.p3':
+              'Авторизация на httpOnly-токенах с ротацией и защитой от кражи; лидерборд переживает перезагрузку.',
+            'case.racing.role': 'Всё сам: игровая логика, 3D-сцена, API',
+            'case.racing.tests': '572 юнит + 5 e2e',
+            'case.finance.kicker': 'Enterprise · Angular',
+            'case.finance.lead':
+              'Финансовый кабинет, разложенный на микрофронтенды, которые выходят в прод отдельно.',
+            'case.finance.p1':
+              'Native Federation на Nx: оболочка, два удалённых приложения и границы библиотек, закреплённые линтером.',
+            'case.finance.p2':
+              'Angular без Zone.js, только сигналы и без NgRx; графики написаны на D3, а не взяты из готовой библиотеки.',
+            'case.finance.p3':
+              'Деньги остаются целыми копейками от строки в Postgres до ячейки таблицы, а CI падает при расхождении OpenAPI-контракта.',
+            'case.finance.role': 'Всё сам: оболочка, оба микрофронтенда, API',
+            'case.finance.tests': '100 юнит + 8 e2e',
+            'case.desk.kicker': 'Техподдержка · Nuxt и Nest',
+            'case.desk.lead':
+              'Очередь заявок, в которой SLA считает сервер, а интерфейс только показывает состояние.',
+            'case.desk.p1':
+              'Дедлайны SLA считаются на сервере и сканируются задачами BullMQ; интерфейс не пересчитывает их сам.',
+            'case.desk.p2':
+              'Роли идут от проверок доступа в API к интерфейсу, поэтому заявитель не видит действий агента.',
+            'case.desk.p3':
+              'Список обновляется в реальном времени по socket.io, фильтры, поиск и пагинация на стороне сервера.',
+            'case.desk.role': 'Всё сам: приложение на Nuxt, API на Nest, e2e',
+            'case.desk.tests': '82 юнит + 5 e2e',
+            'case.todo.kicker': 'Фулстек · сквозная типизация',
+            'case.todo.lead':
+              'Один контракт на zod кормит клиент, сервер и сгенерированную OpenAPI-схему.',
+            'case.todo.p1':
+              'oRPC даёт сквозные типы от строки в Postgres до пропсов кнопки, без отдельного шага кодогенерации.',
+            'case.todo.p2':
+              'httpOnly-сессии с ограничением частоты и описанной моделью угроз; в демо-сборке API заменён моками в браузере.',
+            'case.todo.p3':
+              'Пороги покрытия, ночные прогоны мутационного тестирования и бюджеты Lighthouse в CI.',
+            'case.todo.role': 'Всё сам: монорепо, API, интерфейс, CI',
+            'case.todo.tests': '57 юнит + 13 e2e',
+            'case.catalog.kicker': 'SPA · React',
+            'case.catalog.lead':
+              'Таблица товаров, которая держит поиск, сортировку и пагинацию на стороне API.',
+            'case.catalog.p1':
+              'Состояние таблицы живёт в URL, поэтому отфильтрованный вид переживает перезагрузку и им можно поделиться.',
+            'case.catalog.p2':
+              '«Запомнить меня» переключает localStorage и sessionStorage, не меняя схему работы с токеном.',
+            'case.catalog.p3':
+              'Валидация входа срабатывает до запроса, и диалог добавления товара проверяет поля так же.',
+            'case.catalog.role': 'Всё сам: интерфейс, состояние, роутинг',
+            'case.withdraw.kicker': 'Next.js · обработка сбоев',
+            'case.withdraw.lead':
+              'Форма вывода средств, спроектированная вокруг того, что будет, когда запрос не пройдёт.',
+            'case.withdraw.p1':
+              'Ключ идемпотентности при отправке не даёт двойному клику превратиться в два вывода.',
+            'case.withdraw.p2':
+              'Сетевые ошибки и 5xx повторяются без потери введённого, а при уходе со страницы запрос отменяется.',
+            'case.withdraw.p3':
+              'Переключатель имитирует ошибку сервера, поэтому сбойный сценарий можно потрогать в демо.',
+            'case.withdraw.role': 'Всё сам: форма, состояние, тесты',
+            'case.withdraw.tests': '13 юнит + 1 e2e',
+            'case.tariffs.kicker': 'Лендинг · Next.js',
+            'case.tariffs.lead':
+              'Страница тарифов, где таймер акции меняет то, что умеют карточки.',
+            'case.tariffs.p1':
+              'На последних 30 секундах таймер уходит в тревожное состояние, а после нуля возвращает полные цены.',
+            'case.tariffs.p2':
+              'Тарифы приходят из API, рекомендованный поднимается первым независимо от порядка в ответе.',
+            'case.tariffs.p3':
+              'Покупка заблокирована, пока не приняты условия, а раскладка держится от 360 px.',
+            'case.tariffs.role': 'Всё сам: вёрстка, таймер, покупка',
+            'theme.toLight': 'Включить светлую тему',
+            'theme.toDark': 'Включить тёмную тему',
+            'locale.toRu': 'Переключить язык на русский',
+            'locale.toEn': 'Переключить язык на английский',
+            'locale.toggle': 'English',
+          },
+        };
+
+        var root = document.documentElement;
+        var state = {
+          locale: root.dataset.locale === 'ru' ? 'ru' : 'en',
+          theme: root.dataset.theme === 'light' ? 'light' : 'dark',
+        };
+
+        function remember(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (error) {
+            // Приватный режим: выбор живёт до перезагрузки.
+          }
+        }
+
+        function render() {
+          var dict = messages[state.locale];
+          root.lang = state.locale;
+          root.dataset.theme = state.theme;
+          root.dataset.locale = state.locale;
+          document.title = 'Roman Kovalenko — ' + dict.role;
+
+          document.querySelectorAll('[data-i18n]').forEach(function (node) {
+            var value = dict[node.getAttribute('data-i18n')];
+            if (value !== undefined) {
+              node.textContent = value;
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
+            var value = dict[node.getAttribute('data-i18n-html')];
+            if (value !== undefined) {
+              node.innerHTML = value;
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-label]').forEach(function (node) {
+            var value = dict[node.getAttribute('data-i18n-label')];
+            if (value !== undefined) {
+              node.setAttribute('aria-label', value);
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-alt]').forEach(function (node) {
+            var value = dict[node.getAttribute('data-i18n-alt')];
+            if (value !== undefined) {
+              node.setAttribute('alt', value);
+            }
+          });
+
+          // Подпись кнопки называет действие, поэтому зависит от текущего состояния.
+          var themeButton = document.querySelector('[data-action="theme"]');
+          if (themeButton) {
+            themeButton.setAttribute(
+              'aria-label',
+              state.theme === 'dark' ? dict['theme.toLight'] : dict['theme.toDark'],
+            );
+          }
+
+          // Открытый кейс и счетчик фильтра перерисовываем вместе с языком страницы.
+          if (openCaseKey) {
+            fillCase(openCaseKey);
+          }
+          if (activeFilter) {
+            applyFilter(activeFilter, false);
+          }
+        }
+
+        document.querySelectorAll('[data-action="theme"]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            remember('hub-theme', state.theme);
+            render();
+          });
+        });
+
+        // Копирование адреса: status-регион озвучивает результат, текст сбрасывается сам.
+        var copyButton = document.querySelector('[data-action="copy-email"]');
+        var copyStatus = document.querySelector('[data-copy-status]');
+        var email = 'mrroman6552@gmail.com';
+
+        function flashCopied() {
+          if (!copyStatus) {
+            return;
+          }
+          copyStatus.textContent = messages[state.locale]['contact.copied'];
+          clearTimeout(copyStatus.timer);
+          copyStatus.timer = setTimeout(function () {
+            copyStatus.textContent = '';
+          }, 2600);
+        }
+
+        if (copyButton) {
+          copyButton.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(flashCopied, function () {
+                // Буфер закрыт политикой браузера: остаётся mailto-ссылка рядом.
+                copyStatus.textContent = email;
+              });
+              return;
+            }
+            copyStatus.textContent = email;
+          });
+        }
+
+        render();
+
+        // Кейс проекта: нативный dialog сам держит фокус, Esc и inert-фон.
+        var caseLinks = {
+          racing: {
+            demo: '/3D-WEB-Racing-Platform/',
+            code: 'https://github.com/ramach05/3D-WEB-Racing-Platform',
+          },
+          finance: {
+            demo: '/finance-dashboard/',
+            code: 'https://github.com/ramach05/finance-dashboard',
+          },
+          desk: { demo: '/service-desk/', code: 'https://github.com/ramach05/service-desk' },
+          todo: { demo: '/Beautiful-todoApp/', code: 'https://github.com/ramach05/Beautiful-todoApp' },
+          catalog: {
+            demo: '/product-catalog/',
+            code: 'https://github.com/ramach05/product-catalog',
+          },
+          withdraw: {
+            demo: '/withdraw-page/withdraw/',
+            code: 'https://github.com/ramach05/withdraw-page',
+          },
+          tariffs: {
+            demo: '/fitness-tariffs/',
+            code: 'https://github.com/ramach05/fitness-tariffs',
+          },
+        };
+
+        var caseDialog = document.getElementById('case');
+        var caseBody = caseDialog ? caseDialog.querySelector('.case-body') : null;
+        var openCaseKey = null;
+
+        function fillCase(key) {
+          var dict = messages[state.locale];
+          var links = caseLinks[key];
+          var card = document.querySelector('.card[data-project="' + key + '"]');
+          if (!caseBody || !links || !card) {
+            return;
+          }
+
+          var shot = caseBody.querySelector('.case-shot');
+          shot.src = '/previews/' + key + '-800.webp';
+          shot.srcset = '/previews/' + key + '-400.webp 400w, /previews/' + key + '-800.webp 800w';
+          shot.sizes = '(max-width: 720px) calc(100vw - 34px), 640px';
+          shot.alt = dict['shot.' + key] || '';
+
+          caseBody.querySelector('[data-case="kicker"]').textContent = dict['case.' + key + '.kicker'];
+          caseBody.querySelector('[data-case="title"]').textContent = card.querySelector('h3').textContent;
+          caseBody.querySelector('[data-case="lead"]').textContent = dict['case.' + key + '.lead'];
+          caseBody.querySelector('[data-case="role"]').textContent = dict['case.' + key + '.role'];
+
+          var points = caseBody.querySelector('[data-case="points"]');
+          points.textContent = '';
+          [1, 2, 3].forEach(function (n) {
+            var value = dict['case.' + key + '.p' + n];
+            if (!value) {
+              return;
+            }
+            var item = document.createElement('li');
+            item.textContent = value;
+            points.append(item);
+          });
+
+          // У части демо тестов нет: строку тогда не показываем, а не пишем прочерк.
+          var tests = dict['case.' + key + '.tests'];
+          var testsRow = caseBody.querySelector('[data-case="tests"]').parentNode;
+          caseBody.querySelector('[data-case="tests"]').textContent = tests || '';
+          testsRow.hidden = !tests;
+
+          caseBody.querySelector('[data-case="demo"]').href = links.demo;
+          caseBody.querySelector('[data-case="code"]').href = links.code;
+        }
+
+        function openCase(key, trigger) {
+          if (!caseDialog || typeof caseDialog.showModal !== 'function') {
+            return;
+          }
+          fillCase(key);
+          openCaseKey = key;
+          caseDialog.showModal();
+          root.classList.add('is-locked');
+          caseDialog.addEventListener(
+            'close',
+            function () {
+              root.classList.remove('is-locked');
+              openCaseKey = null;
+              if (trigger) {
+                trigger.focus();
+              }
+            },
+            { once: true },
+          );
+        }
+
+        document.querySelectorAll('[data-action="open-case"]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var card = button.closest('.card');
+            openCase(card ? card.dataset.project : '', button);
+          });
+        });
+
+        if (caseDialog) {
+          var closeButton = caseDialog.querySelector('[data-action="close-case"]');
+          if (closeButton) {
+            closeButton.addEventListener('click', function () {
+              caseDialog.close();
+            });
+          }
+          // Клик по фону закрывает: событие приходит с самим dialog, а не с контентом.
+          caseDialog.addEventListener('click', function (event) {
+            if (event.target === caseDialog) {
+              caseDialog.close();
+            }
+          });
+        }
+
+        var navLinks = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+        var navSections = navLinks
+          .map(function (link) {
+            return document.querySelector(link.getAttribute('href'));
+          })
+          .filter(Boolean);
+
+        // Фильтр по стеку: состояние живёт в ?stack=, поэтому ссылкой можно поделиться.
+        var filterButtons = [].slice.call(document.querySelectorAll('[data-filter]'));
+        var filterCards = [].slice.call(document.querySelectorAll('.card[data-project]'));
+        var filterCount = document.querySelector('[data-filter-count]');
+        var activeFilter = 'all';
+
+        function renderFilterCount(shown) {
+          if (!filterCount) {
+            return;
+          }
+          var template = messages[state.locale]['filters.count'];
+          filterCount.textContent = template
+            .replace('{shown}', String(shown))
+            .replace('{total}', String(filterCards.length));
+        }
+
+        function applyFilter(value, remember) {
+          activeFilter = value;
+          var shown = 0;
+          filterCards.forEach(function (card) {
+            var stacks = (card.dataset.stacks || '').split(' ');
+            var match = value === 'all' || stacks.indexOf(value) !== -1;
+            card.hidden = !match;
+            if (match) {
+              shown += 1;
+            }
+          });
+          filterButtons.forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+          });
+          renderFilterCount(shown);
+
+          if (remember !== false) {
+            var url = value === 'all' ? location.pathname : '?stack=' + encodeURIComponent(value);
+            if (history.replaceState) {
+              history.replaceState(null, '', url + location.hash);
+            }
+          }
+        }
+
+        filterButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            applyFilter(button.dataset.filter);
+          });
+        });
+
+        (function restoreFilter() {
+          var requested = new URLSearchParams(location.search).get('stack');
+          var known = filterButtons.some(function (button) {
+            return button.dataset.filter === requested;
+          });
+          applyFilter(known ? requested : 'all', false);
+        })();
+
+        // Счетчики считают карточки и тесты, а не захардкоженные числа.
+        var projectStats = {
+          racing: 577,
+          finance: 108,
+          desk: 87,
+          todo: 70,
+          withdraw: 14,
+        };
+        var projectCount = document.querySelectorAll('.card[data-project]').length;
+        var testCount = Object.keys(projectStats).reduce(function (sum, key) {
+          return sum + projectStats[key];
+        }, 0);
+        var demosStat = document.querySelector('[data-stat="demos"]');
+        var testsStat = document.querySelector('[data-stat="tests"]');
+        if (demosStat) {
+          demosStat.textContent = String(projectCount);
+        }
+        if (testsStat) {
+          testsStat.textContent = String(testCount);
+        }
+
+        var bar = document.getElementById('bar');
+        var progress = document.getElementById('progress');
+        var scrollQueued = false;
+
+        function paintScroll() {
+          scrollQueued = false;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+
+          // Геометрию читаем до записи стилей, иначе кадр получает лишний пересчет.
+          var line = window.innerHeight * 0.35;
+          var current = null;
+          navSections.forEach(function (section, index) {
+            if (section.getBoundingClientRect().top <= line) {
+              current = navLinks[index];
+            }
+          });
+
+          // В самом низу страницы последний раздел может не дойти до линии.
+          if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+            current = navLinks[navLinks.length - 1];
+          }
+
+          progress.style.transform = 'scaleX(' + ratio + ')';
+          bar.classList.toggle('is-scrolled', window.scrollY > 8);
+
+          // У первого экрана раздела нет, поэтому подсветка снимается совсем.
+          navLinks.forEach(function (link) {
+            if (link === current) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!scrollQueued) {
+              scrollQueued = true;
+              requestAnimationFrame(paintScroll);
+            }
+          },
+          { passive: true },
+        );
+        paintScroll();
+
+        // Световое пятно внутри карточки: позиция курсора в пикселях от ее угла.
+        var grid = document.querySelector('.grid');
+        if (grid && !reduced.matches) {
+          var spotFrame = 0;
+          var lastEvent = null;
+
+          grid.addEventListener(
+            'pointermove',
+            function (event) {
+              lastEvent = event;
+              if (spotFrame) {
+                return;
+              }
+              spotFrame = requestAnimationFrame(function () {
+                spotFrame = 0;
+                var card = lastEvent.target.closest('.card');
+                if (!card) {
+                  return;
+                }
+                var box = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (lastEvent.clientX - box.left) + 'px');
+                card.style.setProperty('--my', (lastEvent.clientY - box.top) + 'px');
+              });
+            },
+            { passive: true },
+          );
+        }
+
+        // Фон на канвасе: созвездие точек, которое тянется к курсору.
+        var canvas = document.getElementById('fx');
+        var context = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
+        if (canvas && context) {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var width = 0;
+          var height = 0;
+          var dots = [];
+          var pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+          var frameId = 0;
+          var lastTime = 0;
+          var slowFrames = 0;
+          var idle = 0;
+          var palette = {};
+          var heroOnScreen = true;
+
+          function readPalette() {
+            var styles = getComputedStyle(root);
+            palette = {
+              dot: styles.getPropertyValue('--fx-dot').trim(),
+              line: styles.getPropertyValue('--fx-line').trim(),
+              glow: styles.getPropertyValue('--fx-glow').trim(),
+              light: state.theme === 'light',
+            };
+          }
+
+          function makeDots(count) {
+            dots = [];
+            for (var i = 0; i < count; i += 1) {
+              dots.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.18,
+                vy: (Math.random() - 0.5) * 0.18,
+                r: 0.7 + Math.random() * 1.1,
+                a: 0.25 + Math.random() * 0.4,
+              });
+            }
+          }
+
+          function targetCount() {
+            // Плотность держим постоянной: на большом экране точек больше, но не бесконечно.
+            return Math.round(Math.min(110, Math.max(24, (width * height) / 22000)));
+          }
+
+          function resize() {
+            var rect = canvas.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (dots.length !== targetCount()) {
+              makeDots(targetCount());
+            }
+          }
+
+          function draw() {
+            context.clearRect(0, 0, width, height);
+            var baseAlpha = palette.light ? 0.75 : 1;
+            var link = Math.min(200, Math.max(100, 118 * Math.sqrt((width * height) / 1300000)));
+            var link2 = link * link;
+
+            for (var i = 0; i < dots.length; i += 1) {
+              var a = dots[i];
+              for (var j = i + 1; j < dots.length; j += 1) {
+                var b = dots[j];
+                var dx = a.x - b.x;
+                var dy = a.y - b.y;
+                var d2 = dx * dx + dy * dy;
+                if (d2 > link2) {
+                  continue;
+                }
+                var alpha = (1 - d2 / link2) * 0.22 * baseAlpha;
+                context.strokeStyle = 'rgba(' + palette.line + ',' + alpha.toFixed(3) + ')';
+                context.lineWidth = 1;
+                context.beginPath();
+                context.moveTo(a.x, a.y);
+                context.lineTo(b.x, b.y);
+                context.stroke();
+              }
+            }
+
+            if (pointer.active) {
+              var reach = 168;
+              var reach2 = reach * reach;
+              for (var k = 0; k < dots.length; k += 1) {
+                var dot = dots[k];
+                var pdx = dot.x - pointer.x;
+                var pdy = dot.y - pointer.y;
+                var pd2 = pdx * pdx + pdy * pdy;
+                if (pd2 > reach2) {
+                  continue;
+                }
+                var pAlpha = (1 - pd2 / reach2) * 0.5 * baseAlpha;
+                context.strokeStyle = 'rgba(' + palette.line + ',' + pAlpha.toFixed(3) + ')';
+                context.beginPath();
+                context.moveTo(pointer.x, pointer.y);
+                context.lineTo(dot.x, dot.y);
+                context.stroke();
+              }
+
+              var glow = context.createRadialGradient(
+                pointer.x,
+                pointer.y,
+                0,
+                pointer.x,
+                pointer.y,
+                132,
+              );
+              glow.addColorStop(0, 'rgba(' + palette.glow + ',0.16)');
+              glow.addColorStop(1, 'rgba(' + palette.glow + ',0)');
+              context.fillStyle = glow;
+              context.beginPath();
+              context.arc(pointer.x, pointer.y, 132, 0, Math.PI * 2);
+              context.fill();
+            }
+
+            for (var n = 0; n < dots.length; n += 1) {
+              var point = dots[n];
+              context.fillStyle =
+                'rgba(' + palette.dot + ',' + (point.a * baseAlpha).toFixed(3) + ')';
+              context.beginPath();
+              context.arc(point.x, point.y, point.r, 0, Math.PI * 2);
+              context.fill();
+            }
+          }
+
+          function step(now) {
+            frameId = requestAnimationFrame(step);
+            var delta = now - lastTime || 16;
+            lastTime = now;
+
+            // Когда курсор стоит, медленное созвездие достаточно рисовать через кадр.
+            if (idle > 3600 && now % 32 > 16) {
+              return;
+            }
+
+            if (delta > 26) {
+              slowFrames += 1;
+              if (slowFrames > 48 && dots.length > 24) {
+                makeDots(Math.round(dots.length * 0.7));
+                slowFrames = 0;
+              }
+            } else if (slowFrames > 0) {
+              slowFrames -= 1;
+            }
+
+            pointer.x += (pointer.tx - pointer.x) * 0.16;
+            pointer.y += (pointer.ty - pointer.y) * 0.16;
+            idle += delta;
+
+            for (var i = 0; i < dots.length; i += 1) {
+              var dot = dots[i];
+              dot.x += dot.vx * (delta / 16);
+              dot.y += dot.vy * (delta / 16);
+
+              if (pointer.active) {
+                var dx = pointer.x - dot.x;
+                var dy = pointer.y - dot.y;
+                var d2 = dx * dx + dy * dy;
+                if (d2 < 26000 && d2 > 1) {
+                  var pull = 0.00022 * (1 - d2 / 26000);
+                  dot.x += dx * pull * 16;
+                  dot.y += dy * pull * 16;
+                }
+              }
+
+              if (dot.x < -20) dot.x = width + 20;
+              if (dot.x > width + 20) dot.x = -20;
+              if (dot.y < -20) dot.y = height + 20;
+              if (dot.y > height + 20) dot.y = -20;
+            }
+
+            draw();
+          }
+
+          function start() {
+            if (!frameId && !reduced.matches && heroOnScreen) {
+              lastTime = performance.now();
+              frameId = requestAnimationFrame(step);
+            }
+          }
+
+          function stop() {
+            if (frameId) {
+              cancelAnimationFrame(frameId);
+              frameId = 0;
+            }
+          }
+
+          readPalette();
+          resize();
+          draw();
+          canvas.classList.add('is-ready');
+          start();
+
+          // Кадры нужны только пока первый экран на виду: дальше канвас спит.
+          var hero = document.querySelector('.hero');
+          if (hero && 'IntersectionObserver' in window) {
+            new IntersectionObserver(
+              function (entries) {
+                heroOnScreen = entries[0].isIntersecting;
+                if (heroOnScreen) {
+                  start();
+                } else {
+                  stop();
+                }
+              },
+              { threshold: 0 },
+            ).observe(hero);
+          }
+
+          var resizeTimer = 0;
+          window.addEventListener(
+            'resize',
+            function () {
+              clearTimeout(resizeTimer);
+              resizeTimer = setTimeout(function () {
+                resize();
+                draw();
+              }, 150);
+            },
+            { passive: true },
+          );
+
+          window.addEventListener(
+            'pointermove',
+            function (event) {
+              pointer.tx = event.clientX;
+              pointer.ty = event.clientY;
+              if (!pointer.active) {
+                pointer.x = pointer.tx;
+                pointer.y = pointer.ty;
+                pointer.active = true;
+              }
+              idle = 0;
+            },
+            { passive: true },
+          );
+
+          window.addEventListener(
+            'pointerleave',
+            function () {
+              pointer.active = false;
+            },
+            { passive: true },
+          );
+
+          document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+              stop();
+            } else {
+              start();
+            }
+          });
+
+          // Смена темы меняет палитру фона.
+          var themeToggle = document.querySelector('[data-action="theme"]');
+          if (themeToggle) {
+            themeToggle.addEventListener('click', function () {
+              readPalette();
+            });
+          }
+
+          reduced.addEventListener('change', function () {
+            if (reduced.matches) {
+              stop();
+            } else {
+              start();
+            }
+            draw();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

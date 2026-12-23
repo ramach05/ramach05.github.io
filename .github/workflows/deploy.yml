@@ -19,7 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: mkdir -p dist && cp index.html favicon.svg dist/
+      - name: Collect the site
+        run: |
+          mkdir -p dist
+          rsync -a index.html 404.html robots.txt sitemap.xml og.png favicon.ico favicon.svg dist/
+          rsync -a previews/ dist/previews/
+          rsync -a ru/ dist/ru/
       - uses: actions/configure-pages@v6
         with:
           enablement: true

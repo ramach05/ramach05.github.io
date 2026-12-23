@@ -1,41 +1,84 @@
 <!doctype html>
-<html lang="en" data-theme="dark" class="js">
+<html lang="en" data-theme="dark" data-locale="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roman Kovalenko — frontend engineer</title>
+    <title>Roman Kovalenko — Senior Fullstack Developer</title>
     <meta
       name="description"
-      content="Frontend and fullstack engineer. Seven live demos of typed, tested web apps built with React, Angular, Vue and Next.js — all running in the browser."
+      content="Senior fullstack developer. Seven live demos of typed, tested web apps built with React, Angular, Vue and Next.js, all running in the browser."
     />
     <meta name="author" content="Roman Kovalenko" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="favicon.ico" />
+    <link rel="canonical" href="https://ramach05.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://ramach05.github.io/" />
+    <link rel="alternate" hreflang="ru" href="https://ramach05.github.io/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://ramach05.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Roman Kovalenko — frontend engineer" />
+    <meta property="og:title" content="Roman Kovalenko — Senior Fullstack Developer" />
     <meta
       property="og:description"
       content="Seven live demos of typed, tested web apps: 3D racing, finance dashboard, service desk, todo, catalog, withdrawals and a fitness landing page."
     />
     <meta property="og:url" content="https://ramach05.github.io/" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://ramach05.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roman Kovalenko, senior fullstack developer" />
+    <meta property="og:site_name" content="Roman Kovalenko" />
+    <meta name="twitter:image" content="https://ramach05.github.io/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Roman Kovalenko",
+        "jobTitle": "Senior Fullstack Developer",
+        "url": "https://ramach05.github.io/",
+        "image": "https://ramach05.github.io/og.png",
+        "email": "mailto:mrroman6552@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Moscow",
+          "addressCountry": "RU"
+        },
+        "knowsLanguage": ["ru", "en"],
+        "knowsAbout": [
+          "TypeScript",
+          "React",
+          "Vue",
+          "Angular",
+          "Next.js",
+          "Node.js",
+          "NestJS",
+          "PostgreSQL",
+          "Micro-frontends",
+          "Frontend performance"
+        ],
+        "sameAs": [
+          "https://github.com/ramach05",
+          "https://t.me/ramach05",
+          "https://www.linkedin.com/in/ramach05/"
+        ]
+      }
+    </script>
     <script>
-      // Решает тему и язык до первой отрисовки, иначе будет вспышка.
+      // Решает тему до первой отрисовки, иначе будет вспышка.
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
         try {
           var theme = localStorage.getItem('hub-theme');
-          var locale = localStorage.getItem('hub-locale');
           if (theme === 'light' || theme === 'dark') {
             root.dataset.theme = theme;
-          }
-          if (locale === 'ru' || locale === 'en') {
-            root.lang = locale;
-            root.dataset.locale = locale;
+          } else {
+            // Без сохраненного выбора слушаем системную тему.
+            var dark = window.matchMedia('(prefers-color-scheme: dark)');
+            root.dataset.theme = dark.matches ? 'dark' : 'light';
           }
         } catch (error) {
           // Приватный режим: остаются значения по умолчанию.
@@ -109,8 +152,8 @@
         min-height: 100vh;
         background: var(--bg);
         color: var(--text);
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-          Arial, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          sans-serif;
         font-size: 16px;
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
@@ -137,7 +180,8 @@
         text-decoration: none;
       }
 
-      ul {
+      ul,
+      ol {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -215,9 +259,7 @@
         z-index: 0;
         pointer-events: none;
         border-radius: 50%;
-        filter: blur(70px);
         opacity: 0.55;
-        will-change: transform;
       }
 
       .aura-a {
@@ -225,7 +267,13 @@
         height: 46vw;
         top: -14vw;
         left: -10vw;
-        background: radial-gradient(circle, rgba(108, 123, 255, 0.5), transparent 68%);
+        background: radial-gradient(
+          circle,
+          rgba(108, 123, 255, 0.5),
+          rgba(108, 123, 255, 0.28) 34%,
+          rgba(108, 123, 255, 0.1) 56%,
+          transparent 72%
+        );
         animation: drift-a 26s ease-in-out infinite alternate;
       }
 
@@ -234,7 +282,12 @@
         height: 38vw;
         top: 6vw;
         right: -12vw;
-        background: radial-gradient(circle, rgba(167, 139, 250, 0.38), transparent 70%);
+        background: radial-gradient(
+          circle,
+          rgba(167, 139, 250, 0.38),
+          rgba(167, 139, 250, 0.2) 36%,
+          transparent 70%
+        );
         animation: drift-b 32s ease-in-out infinite alternate;
       }
 
@@ -405,6 +458,11 @@
         overflow: hidden;
       }
 
+      .nav a[aria-current='true'] {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+
       .progress i {
         display: block;
         height: 100%;
@@ -514,6 +572,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        white-space: nowrap;
         font-size: 15px;
         font-weight: 600;
         letter-spacing: -0.005em;
@@ -605,10 +664,54 @@
         font-size: 15.5px;
       }
 
+      /* Фильтр по стеку */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .filter {
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: color 0.2s var(--ease), background 0.2s var(--ease),
+          border-color 0.2s var(--ease);
+      }
+
+      .filter:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .filter[aria-pressed='true'] {
+        color: var(--accent-contrast);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+      }
+
+      .filter-count {
+        min-height: 1.4em;
+        margin-bottom: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
       .grid {
         display: grid;
         gap: 18px;
         grid-template-columns: repeat(auto-fill, minmax(304px, 1fr));
+      }
+
+      /* У .card свой display, поэтому hidden сам по себе не работает. */
+      .card[hidden] {
+        display: none;
       }
 
       .card {
@@ -657,6 +760,28 @@
       .card > * {
         position: relative;
         z-index: 1;
+      }
+
+      /* Кадр проекта: отрицательные поля растягивают его до краев карточки. */
+      .shot {
+        margin: -22px -22px 18px;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--ease);
+      }
+
+      .card:hover .shot img,
+      .card:focus-within .shot img {
+        transform: scale(1.03);
       }
 
       .card-top {
@@ -717,13 +842,14 @@
 
       .actions {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         margin-top: auto;
       }
 
       .btn-sm {
-        padding: 9px 15px;
+        padding: 9px 12px;
         font-size: 13.5px;
       }
 
@@ -792,6 +918,299 @@
         color: var(--muted);
       }
 
+      /* Опыт работы */
+      .timeline {
+        display: grid;
+        gap: 14px;
+      }
+
+      .job {
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .job:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .job-when {
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+
+      .job h3 {
+        margin: 7px 0 5px;
+        font-size: 16.5px;
+      }
+
+      .job p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .job-points {
+        display: grid;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .job-points li {
+        position: relative;
+        padding-left: 16px;
+      }
+
+      .job-points li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
+      }
+
+      /* Контакты */
+      .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: clamp(48px, 8vh, 92px);
+        padding: clamp(24px, 4vw, 36px);
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .contact p {
+        max-width: 56ch;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .copy-status {
+        min-height: 1.2em;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Кейс проекта: нативный dialog держит фокус и фон сам */
+      .case {
+        width: min(680px, calc(100vw - 32px));
+        max-height: min(86vh, 900px);
+        padding: 0;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+
+      .case::backdrop {
+        background: rgba(4, 6, 14, 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .case[open] {
+        animation: case-in 0.28s var(--ease);
+      }
+
+      .case[open]::backdrop {
+        animation: case-fade 0.28s var(--ease);
+      }
+
+      @keyframes case-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+      }
+
+      @keyframes case-fade {
+        from {
+          opacity: 0;
+        }
+      }
+
+      .case-body {
+        position: relative;
+        padding: 0 0 26px;
+      }
+
+      .case-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        color: var(--text);
+        background: var(--bg-veil);
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+      }
+
+      .case-close:hover {
+        background: var(--surface-2);
+        transform: rotate(90deg);
+      }
+
+      .case-close svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .case-shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* На десктопе кадр урезаем по высоте, чтобы текст кейса был виден сразу. */
+      @media (min-width: 720px) {
+        .case-shot {
+          height: clamp(200px, 32vh, 320px);
+          aspect-ratio: auto;
+          object-position: top center;
+        }
+      }
+
+      .case-kicker {
+        margin: 22px 24px 8px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .case h2 {
+        margin: 0 24px 10px;
+        font-size: clamp(21px, 2.6vw, 26px);
+      }
+
+      .case-lead {
+        margin: 0 24px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .case-points {
+        display: grid;
+        gap: 8px;
+        margin: 18px 24px 0;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+
+      .case-points li {
+        position: relative;
+        padding-left: 17px;
+      }
+
+      .case-points li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
+      }
+
+      .case-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin: 20px 24px 0;
+      }
+
+      .case-meta dt {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .case-meta dd {
+        margin: 3px 0 0;
+        font-size: 14px;
+      }
+
+      .case-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 24px 0;
+      }
+
+      .case-actions .btn {
+        padding: 11px 18px;
+        font-size: 14px;
+      }
+
+      /* Без JS кнопке нечего открывать, поэтому её нет. */
+      .actions .btn-details {
+        display: none;
+      }
+
+      .js .actions .btn-details {
+        display: inline-flex;
+        margin-left: auto;
+        white-space: nowrap;
+        padding: 9px 10px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: color 0.2s var(--ease), background 0.2s var(--ease);
+      }
+
+      .actions .btn-details:hover {
+        color: var(--text);
+        background: var(--chip-bg);
+      }
+
+      /* Блокировка фона, пока открыт кейс */
+      .is-locked {
+        overflow: hidden;
+        scrollbar-gutter: stable;
+      }
+
       footer {
         position: relative;
         z-index: 1;
@@ -842,16 +1261,43 @@
       }
 
       @media (max-width: 860px) {
+        html {
+          scroll-padding-top: 136px;
+        }
+
+        .bar-inner {
+          flex-wrap: wrap;
+          gap: 6px 14px;
+          padding: 9px 18px 4px;
+        }
+
+        /* Навигация уходит во вторую строку шапки, а не пропадает совсем. */
         .nav {
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          gap: 2px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav a {
+          flex: none;
+          padding: 9px 9px;
+          font-size: 13.5px;
+        }
+
+        /* GitHub есть в первом экране, контактах и футере: в узкой шапке он лишний. */
+        .nav .nav-github {
           display: none;
         }
 
         .tools {
           margin-left: auto;
-        }
-
-        .bar-inner {
-          padding: 12px 18px;
         }
 
         main {
@@ -867,6 +1313,34 @@
         }
       }
 
+      @media (pointer: coarse) {
+        .icon-btn,
+        .control {
+          height: 44px;
+        }
+
+        .icon-btn {
+          width: 44px;
+        }
+
+        .btn-sm {
+          min-height: 44px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .contact-links {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          width: 100%;
+        }
+
+        .contact-links .btn-primary {
+          grid-column: 1 / -1;
+          justify-content: center;
+        }
+      }
+
       @media (max-width: 460px) {
         .brand-text span {
           display: none;
@@ -879,6 +1353,10 @@
 
         .card {
           padding: 18px;
+        }
+
+        .shot {
+          margin: -18px -18px 16px;
         }
       }
 
@@ -903,7 +1381,7 @@
     </style>
   </head>
   <body>
-    <a class="skip" href="#projects" data-i18n="skip">Skip to projects</a>
+    <a class="skip" href="#top" data-i18n="skip">Skip to content</a>
 
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="backdrop" aria-hidden="true"></div>
@@ -944,10 +1422,13 @@
           </span>
         </a>
 
-        <nav class="nav" aria-label="Sections">
+        <nav class="nav" aria-label="Sections" data-i18n-label="nav.label">
           <a href="#projects" data-i18n="nav.projects">Demos</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
           <a href="#approach" data-i18n="nav.stack">Approach</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
           <a
+            class="nav-github"
             href="https://github.com/ramach05"
             target="_blank"
             rel="noopener noreferrer"
@@ -960,9 +1441,7 @@
             class="icon-btn"
             type="button"
             data-action="theme"
-            aria-pressed="false"
-            aria-label="Light theme"
-            data-i18n-label="theme.label"
+            aria-label="Switch to light theme"
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7" />
@@ -974,30 +1453,19 @@
               />
             </svg>
           </button>
-          <button
+          <a
             class="control"
-            type="button"
-            data-action="locale"
-            aria-pressed="false"
-            aria-label="Switch language"
-            data-i18n-label="locale.label"
+            href="/ru/"
+            hreflang="ru"
+            aria-label="Switch language to Russian"
           >
-            <svg class="flag" data-flag="ru" viewBox="0 0 60 40" aria-hidden="true">
+            <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
               <rect width="60" height="13.34" y="0" fill="#fff" />
               <rect width="60" height="13.33" y="13.34" fill="#0039a6" />
               <rect width="60" height="13.33" y="26.67" fill="#d52b1e" />
             </svg>
-            <svg class="flag" data-flag="en" viewBox="0 0 60 40" aria-hidden="true" hidden>
-              <rect width="60" height="40" fill="#012169" />
-              <path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="9" />
-              <path d="M0 0 L60 40 M60 0 L0 40" stroke="#c8102e" stroke-width="4" />
-              <rect x="24" width="12" height="40" fill="#fff" />
-              <rect y="14" width="60" height="12" fill="#fff" />
-              <rect x="27" width="6" height="40" fill="#c8102e" />
-              <rect y="17" width="60" height="6" fill="#c8102e" />
-            </svg>
-            <span data-i18n="locale.toggle">Русский</span>
-          </button>
+            <span data-i18n="locale.toggle" lang="ru">Русский</span>
+          </a>
         </div>
       </div>
       <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -1007,19 +1475,19 @@
       <section class="hero">
         <p class="eyebrow reveal">
           <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="hero.eyebrow">TypeScript · React · Angular · Vue</span>
+          <span data-i18n="hero.eyebrow">Open to senior frontend and fullstack roles</span>
         </p>
         <h1 class="reveal" style="--delay: 60ms">Roman Kovalenko</h1>
         <p class="tagline reveal" style="--delay: 120ms">
           <span data-i18n-html="hero.tagline"
-            >Frontend engineer building <em>interfaces that hold up</em>: typed end to end, tested,
-            and fast on a mid-range phone.</span
+            >I build <em>interfaces that hold up</em>: typed from the API to the button, tested, and
+            quick on a mid-range phone.</span
           >
         </p>
         <p class="lead reveal" style="--delay: 180ms">
           <span data-i18n-html="hero.lead"
-            >Seven demos below are full applications, not screenshots: routing, validation, error
-            states and real data flow. They run entirely in the browser. Code is on
+            >The seven apps below are real applications, not screenshots: routing, validation,
+            error states, live data. Everything runs in the browser. The code is on
             <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer"
               >GitHub</a
             >.</span
@@ -1059,16 +1527,16 @@
         </div>
         <dl class="stats reveal" style="--delay: 300ms">
           <div>
-            <dt>7</dt>
+            <dt data-stat="demos">7</dt>
             <dd data-i18n="stat.demos">live demos</dd>
           </div>
           <div>
-            <dt>4</dt>
+            <dt data-stat="stacks">4</dt>
             <dd data-i18n="stat.stacks">frameworks</dd>
           </div>
           <div>
-            <dt>0</dt>
-            <dd data-i18n="stat.servers">runtime dependencies</dd>
+            <dt data-stat="tests">856</dt>
+            <dd data-i18n="stat.tests">unit and e2e tests</dd>
           </div>
         </dl>
       </section>
@@ -1077,13 +1545,50 @@
         <div class="section-head reveal">
           <h2 id="projects-title" data-i18n="projects.title">Live demos</h2>
           <p data-i18n="projects.lead">
-            Open any card and click around: the logins are prefilled below, and nothing you type
-            leaves your browser.
+            Open any card and click around. Test logins are printed on the cards, and nothing you
+            type leaves the browser.
           </p>
         </div>
 
+        <div
+          class="filters reveal"
+          role="group"
+          aria-label="Filter demos by stack"
+          data-i18n-label="filters.label"
+        >
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">
+            <span data-i18n="filters.all">All</span>
+          </button>
+          <button class="filter" type="button" data-filter="react" aria-pressed="false">
+            React
+          </button>
+          <button class="filter" type="button" data-filter="angular" aria-pressed="false">
+            Angular
+          </button>
+          <button class="filter" type="button" data-filter="vue" aria-pressed="false">Vue</button>
+          <button class="filter" type="button" data-filter="next" aria-pressed="false">
+            Next.js
+          </button>
+          <button class="filter" type="button" data-filter="3d" aria-pressed="false">3D</button>
+        </div>
+        <p class="filter-count" role="status" data-filter-count></p>
+
         <ul class="grid">
-          <li class="card reveal" style="--delay: 0ms">
+          <li class="card reveal" style="--delay: 0ms" data-project="racing" data-stacks="react 3d">
+            <div class="shot">
+              <img
+                src="/previews/racing-800.webp"
+                srcset="/previews/racing-400.webp 400w, /previews/racing-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Night City track in the 3D racer: neon signs, the car on the start straight and the timing HUD"
+                data-i18n-alt="shot.racing"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1097,12 +1602,13 @@
                 <circle cx="21" cy="42.5" r="6.5" fill="#2ee6ff" />
                 <circle cx="43" cy="42.5" r="6.5" fill="#2ee6ff" />
               </svg>
-              <span class="chip chip-code" data-i18n="racing.hint">demo / demo1234</span>
+              <span class="chip chip-code" data-i18n="racing.hint">login: demo / demo1234</span>
             </div>
             <h3>3D Web Racing Platform</h3>
             <p data-i18n="racing.text">
-              Browser time-trial racer: three tracks, a garage, Rapier physics and per-track
-              leaderboards. Records stay in the browser.
+              Browser time-trial racer: three tracks, a five-car garage, Rapier physics and a
+              leaderboard per track. Sound is synthesised at runtime, so the build ships no audio
+              files.
             </p>
             <ul class="tags">
               <li>React 19</li>
@@ -1138,10 +1644,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 60ms">
+          <li class="card reveal" style="--delay: 60ms" data-project="finance" data-stacks="angular">
+            <div class="shot">
+              <img
+                src="/previews/finance-800.webp"
+                srcset="/previews/finance-400.webp 400w, /previews/finance-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Finance dashboard: balance cards, an income and expense chart and the latest transactions"
+                data-i18n-alt="shot.finance"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1155,12 +1678,12 @@
                 <rect x="28.5" y="28" width="7" height="22" rx="2.5" fill="#fff" />
                 <rect x="41" y="19" width="7" height="31" rx="2.5" fill="#fff" />
               </svg>
-              <span class="chip chip-code">DemoPass123!</span>
+              <span class="chip chip-code">email + DemoPass123!</span>
             </div>
             <h3>Finance Dashboard</h3>
             <p data-i18n="finance.text">
-              Corporate finance cabinet: an Angular shell with two micro-frontends, charts on D3,
-              an operations table and savings goals.
+              Corporate finance cabinet: an Angular shell with two micro-frontends, hand-written D3
+              charts, an operations table and savings goals. Zoneless signals, no NgRx.
             </p>
             <ul class="tags">
               <li>Angular 22</li>
@@ -1196,10 +1719,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 120ms">
+          <li class="card reveal" style="--delay: 120ms" data-project="desk" data-stacks="vue">
+            <div class="shot">
+              <img
+                src="/previews/desk-800.webp"
+                srcset="/previews/desk-400.webp 400w, /previews/desk-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Ticket queue in the service desk: SLA badges, priorities, categories and assignees"
+                data-i18n-alt="shot.desk"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1212,12 +1752,12 @@
                 <rect x="13" y="15" width="38" height="27" rx="9" fill="#fff" />
                 <polygon points="23,40 23,51 35,41" fill="#fff" />
               </svg>
-              <span class="chip chip-code" data-i18n="desk.hint">agent@demo.test</span>
+              <span class="chip chip-code" data-i18n="desk.hint">login: agent@demo.test</span>
             </div>
             <h3>IT Service Desk</h3>
             <p data-i18n="desk.text">
-              Help-desk portal: ticket queue with filters, SLA badges, comments, status changes and
-              the agent dashboard.
+              Help-desk portal: a ticket queue with filters, SLA badges, comments and status
+              changes. Roles come from the API guards down to the UI, updates arrive over socket.io.
             </p>
             <ul class="tags">
               <li>Nuxt 4</li>
@@ -1253,10 +1793,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 180ms">
+          <li class="card reveal" style="--delay: 180ms" data-project="todo" data-stacks="react">
+            <div class="shot">
+              <img
+                src="/previews/todo-800.webp"
+                srcset="/previews/todo-400.webp 400w, /previews/todo-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Todo list with drag handles, filters and a checkmark on completed tasks"
+                data-i18n-alt="shot.todo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1279,8 +1836,8 @@
             </div>
             <h3>Beautiful Todo</h3>
             <p data-i18n="todo.text">
-              Todo app with end-to-end type safety: drag-and-drop ordering, filters, stats and two
-              locales. Runs on in-process mocks.
+              Todo app with end-to-end type safety: one contract for the client and the server,
+              drag-and-drop ordering, filters, stats and two locales. Runs on in-browser mocks.
             </p>
             <ul class="tags">
               <li>React 19</li>
@@ -1316,10 +1873,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 240ms">
+          <li class="card reveal" style="--delay: 240ms" data-project="catalog" data-stacks="react">
+            <div class="shot">
+              <img
+                src="/previews/catalog-800.webp"
+                srcset="/previews/catalog-400.webp 400w, /previews/catalog-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Product table with search, sorting, pagination and an add-product button"
+                data-i18n-alt="shot.catalog"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1334,12 +1908,13 @@
                 <rect x="15" y="35" width="14" height="14" rx="4" fill="#fff" />
                 <rect x="35" y="35" width="14" height="14" rx="4" fill="#fff" />
               </svg>
-              <span class="chip chip-code" data-i18n="catalog.hint">emilys / emilyspass</span>
+              <span class="chip chip-code" data-i18n="catalog.hint">login: emilys / emilyspass</span>
             </div>
             <h3>Product Catalog</h3>
             <p data-i18n="catalog.text">
-              Authenticated product table with search, sorting, row selection and pagination, plus
-              an add-product modal.
+              Authenticated product table with server-side search, sorting and pagination, row
+              selection and an add-product dialog. The session lasts until you close the tab, or
+              longer with remember-me.
             </p>
             <ul class="tags">
               <li>React 18</li>
@@ -1375,10 +1950,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 300ms">
+          <li class="card reveal" style="--delay: 300ms" data-project="withdraw" data-stacks="next">
+            <div class="shot">
+              <img
+                src="/previews/withdraw-800.webp"
+                srcset="/previews/withdraw-400.webp 400w, /previews/withdraw-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Withdrawal form filled in: amount, recipient, consent and the submit button"
+                data-i18n-alt="shot.withdraw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1398,8 +1990,8 @@
             </div>
             <h3>Withdraw Page</h3>
             <p data-i18n="withdraw.text">
-              Money-withdrawal form built around its failure modes: idempotent submit, retries on
-              network errors, request cancellation and a "simulate error" switch.
+              Withdrawal form built around failure: an idempotency key on submit, retries on network
+              errors, request cancellation when you leave and a switch to simulate a server error.
             </p>
             <ul class="tags">
               <li>Next.js</li>
@@ -1435,10 +2027,27 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
 
-          <li class="card reveal" style="--delay: 360ms">
+          <li class="card reveal" style="--delay: 360ms" data-project="tariffs" data-stacks="next">
+            <div class="shot">
+              <img
+                src="/previews/tariffs-800.webp"
+                srcset="/previews/tariffs-400.webp 400w, /previews/tariffs-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Pricing page with a live promo countdown and four plan cards"
+                data-i18n-alt="shot.tariffs"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="card-top">
               <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
@@ -1454,8 +2063,8 @@
             </div>
             <h3>Fitness Club Tariffs</h3>
             <p data-i18n="tariffs.text">
-              Membership landing page: a promo countdown, tariff cards from an API, terms consent
-              and a purchase flow.
+              Membership landing page: a promo countdown that falls back to full prices when it
+              expires, plans loaded from an API, terms consent and a purchase flow.
             </p>
             <ul class="tags">
               <li>Next.js 15</li>
@@ -1491,6 +2100,9 @@
                 <span data-i18n="action.code">Code</span>
                 <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
               </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
             </div>
           </li>
         </ul>
@@ -1506,26 +2118,107 @@
             />
           </svg>
           <p data-i18n-html="note.text">
-            <b>How this works:</b> the demos are static builds on GitHub Pages. There is no server
-            to fall asleep: the API of each app is answered in the browser, so data resets on
-            reload.
+            <b>How this works:</b> the demos are static builds on GitHub Pages. There is no backend
+            to wake up: each app mocks its API in the browser, so data resets on reload.
           </p>
         </aside>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head reveal">
+          <h2 id="experience-title" data-i18n="experience.title">Experience</h2>
+          <p data-i18n="experience.lead">
+            Five years and ten months in product teams: fintech, e-commerce and enterprise.
+          </p>
+        </div>
+        <ol class="timeline">
+          <li class="job reveal">
+            <p class="job-when">
+              <time datetime="2024-07" data-i18n="job.pochta.when">Jul 2024 — now, 2 yr 6 mo</time>
+            </p>
+            <h3 data-i18n="job.pochta.role">Fullstack developer, PochtaTech</h3>
+            <p data-i18n="job.pochta.what">
+              Internal developer platform on Backstage: a catalog of systems, components and
+              resources, around 40 sections, team of 20.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.pochta.p1">
+                Server-side pagination and filtering on 12+ catalog pages: lists with hundreds of
+                entities stopped freezing.
+              </li>
+              <li data-i18n="job.pochta.p2">
+                A design system built from scratch: about 70 components in a 20-package monorepo,
+                TreeSelect with async search, maintainer of the SmartTable package.
+              </li>
+              <li data-i18n="job.pochta.p3">
+                Shipped end to end: Vite SPA, Next.js SSR, Docker, Helm on Kubernetes, releases
+                through GitLab CI and Argo CD.
+              </li>
+              <li data-i18n="job.pochta.p4">
+                AI agents in the team workflow: OpenCode behind the corporate LLM gateway with MCP
+                access to Jira, Confluence, GitLab and Figma, plus a mutation-testing audit so agent
+                code passes the same linters, tests and review.
+              </li>
+            </ul>
+          </li>
+          <li class="job reveal" style="--delay: 60ms">
+            <p class="job-when">
+              <time datetime="2024-02" data-i18n="job.wb.when">Feb 2024 — Jul 2024, 6 mo</time>
+            </p>
+            <h3 data-i18n="job.wb.role">Frontend developer, Wildberries</h3>
+            <p data-i18n="job.wb.what">
+              Seller cabinet of the marketplace, split into micro-frontends on Module Federation,
+              team of 16.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.wb.p1">
+                Reworked form validation and strengthened unit tests: fewer regressions on release
+                and fewer production bugs.
+              </li>
+              <li data-i18n="job.wb.p2">
+                Took part in splitting the cabinet into micro-frontends, so teams ship and release
+                independently.
+              </li>
+            </ul>
+          </li>
+          <li class="job reveal" style="--delay: 120ms">
+            <p class="job-when">
+              <time datetime="2022-07" data-i18n="job.sber.when">Jul 2022 — Feb 2024, 1 yr 8 mo</time>
+            </p>
+            <h3 data-i18n="job.sber.role">Frontend developer, Sber</h3>
+            <p data-i18n="job.sber.what">
+              BI system with company and region data in real time, cross-functional team of 65.
+            </p>
+            <ul class="job-points">
+              <li data-i18n="job.sber.p1">
+                Optimised the data layer of a section with caching and lower algorithmic complexity,
+                so it answers noticeably faster.
+              </li>
+              <li data-i18n="job.sber.p2">
+                Built a task queue with nested hierarchy, bulk actions and drag-and-drop.
+              </li>
+              <li data-i18n="job.sber.p3">
+                Wrote a Telegram bot for landing requests: average response time dropped from about
+                three hours to ten minutes.
+              </li>
+            </ul>
+          </li>
+        </ol>
       </section>
 
       <section class="section" id="approach" aria-labelledby="approach-title">
         <div class="section-head reveal">
           <h2 id="approach-title" data-i18n="approach.title">How I build</h2>
           <p data-i18n="approach.lead">
-            The demos share the same habits, and the habits are the point.
+            Underneath the seven demos are the same four rules. This is what they mean in practice.
           </p>
         </div>
         <ul class="facts">
           <li class="fact reveal" style="--delay: 0ms">
             <h3 data-i18n="approach.typed.title">Typed end to end</h3>
             <p data-i18n="approach.typed.text">
-              Contract first: OpenAPI or oRPC generates the client, and strict TypeScript keeps the
-              UI honest when the API changes.
+              Contract first: the client is generated from OpenAPI or oRPC, so strict TypeScript
+              catches drift the day the API changes.
             </p>
           </li>
           <li class="fact reveal" style="--delay: 60ms">
@@ -1538,25 +2231,157 @@
           <li class="fact reveal" style="--delay: 120ms">
             <h3 data-i18n="approach.a11y.title">Accessible by default</h3>
             <p data-i18n="approach.a11y.text">
-              Keyboard paths, visible focus, semantic markup and reduced-motion variants instead of
-              animations that fight the user.
+              Semantic markup, visible focus, a full keyboard path and a reduced-motion variant for
+              people who ask for one.
             </p>
           </li>
           <li class="fact reveal" style="--delay: 180ms">
             <h3 data-i18n="approach.perf.title">Fast on real devices</h3>
             <p data-i18n="approach.perf.text">
-              Route-level code splitting, no layout thrash, Lighthouse budgets in CI where the
-              stack allows it.
+              Route-level code splitting, no layout thrash, and Lighthouse budgets in CI where the
+              stack allows them.
             </p>
           </li>
         </ul>
       </section>
+
+      <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contact.title">Let’s talk</h2>
+        <p data-i18n="contact.lead">
+          Remote or hybrid, English or Russian. Write to me and we can talk about the role and the
+          team.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:mrroman6552@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="5.5"
+                width="18"
+                height="13"
+                rx="3"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="m4.5 8 6.4 4.6a1.9 1.9 0 0 0 2.2 0L19.5 8"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>mrroman6552@gmail.com</span>
+          </a>
+          <button class="btn btn-ghost" type="button" data-action="copy-email">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="9"
+                y="9"
+                width="11"
+                height="11"
+                rx="2.6"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M15 6.6A2.6 2.6 0 0 0 12.4 4H6.6A2.6 2.6 0 0 0 4 6.6v5.8A2.6 2.6 0 0 0 6.6 15"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span data-i18n="contact.copy">Copy email</span>
+          </button>
+          <a
+            class="btn btn-ghost"
+            href="https://t.me/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Telegram</span>
+            <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://www.linkedin.com/in/ramach05/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LinkedIn</span>
+            <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/ramach05"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+      </section>
     </main>
+
+    <dialog class="case" id="case" aria-labelledby="case-title">
+      <div class="case-body">
+        <button class="case-close" type="button" data-action="close-case">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="sr-only" data-i18n="case.close">Close</span>
+        </button>
+        <img class="case-shot" alt="" width="800" height="500" />
+        <p class="case-kicker" data-case="kicker"></p>
+        <h2 id="case-title" data-case="title"></h2>
+        <p class="case-lead" data-case="lead"></p>
+        <ul class="case-points" data-case="points"></ul>
+        <dl class="case-meta">
+          <div>
+            <dt data-i18n="case.role">My part</dt>
+            <dd data-case="role"></dd>
+          </div>
+          <div>
+            <dt data-i18n="case.tests">Tests</dt>
+            <dd data-case="tests"></dd>
+          </div>
+        </dl>
+        <div class="case-actions">
+          <a
+            class="btn btn-primary"
+            data-case="demo"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="action.demo">Open demo</span>
+            <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+          </a>
+          <a
+            class="btn btn-ghost"
+            data-case="code"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="action.code">Code</span>
+            <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
 
     <footer>
       <div class="footer-inner">
         <p data-i18n="footer.note">
-          Hand-written HTML, CSS and vanilla JS — this page has no framework and no build step.
+          Hand-written HTML, CSS and vanilla JS: no framework, no bundler, no web fonts to
+          download.
         </p>
         <div class="footer-links">
           <a
@@ -1608,130 +2433,409 @@
 
         var messages = {
           en: {
-            role: 'Frontend & fullstack engineer',
-            skip: 'Skip to projects',
+            role: 'Senior Fullstack Developer',
+            skip: 'Skip to content',
+            'nav.label': 'Sections',
             'nav.projects': 'Demos',
+            'nav.experience': 'Experience',
             'nav.stack': 'Approach',
-            'hero.eyebrow': 'TypeScript · React · Angular · Vue',
+            'nav.contact': 'Contact',
+            'hero.eyebrow': 'Open to senior frontend and fullstack roles',
             'hero.tagline':
-              'Frontend engineer building <em>interfaces that hold up</em>: typed end to end, tested, and fast on a mid-range phone.',
+              'I build <em>interfaces that hold up</em>: typed from the API to the button, tested, and quick on a mid-range phone.',
             'hero.lead':
-              'Seven demos below are full applications, not screenshots: routing, validation, error states and real data flow. They run entirely in the browser. Code is on <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+              'The seven apps below are real applications, not screenshots: routing, validation, error states, live data. Everything runs in the browser. The code is on <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.',
             'cta.projects': 'Explore the demos',
             'stat.demos': 'live demos',
             'stat.stacks': 'frameworks',
-            'stat.servers': 'runtime dependencies',
+            'stat.tests': 'unit and e2e tests',
+            'meta.ogDescription':
+              'Seven live demos of typed, tested web apps: 3D racing, finance dashboard, service desk, todo, catalog, withdrawals and a fitness landing page.',
             'projects.title': 'Live demos',
             'projects.lead':
-              'Open any card and click around: the logins are prefilled below, and nothing you type leaves your browser.',
+              'Open any card and click around. Test logins are printed on the cards, and nothing you type leaves the browser.',
+            'filters.label': 'Filter demos by stack',
+            'filters.all': 'All',
+            'filters.count': '{shown} of {total} demos',
             'racing.text':
-              'Browser time-trial racer: three tracks, a garage, Rapier physics and per-track leaderboards. Records stay in the browser.',
-            'racing.hint': 'demo / demo1234',
+              'Browser time-trial racer: three tracks, a five-car garage, Rapier physics and a leaderboard per track. Sound is synthesised at runtime, so the build ships no audio files.',
+            'racing.hint': 'login: demo / demo1234',
             'finance.text':
-              'Corporate finance cabinet: an Angular shell with two micro-frontends, charts on D3, an operations table and savings goals.',
+              'Corporate finance cabinet: an Angular shell with two micro-frontends, hand-written D3 charts, an operations table and savings goals. Zoneless signals, no NgRx.',
             'desk.text':
-              'Help-desk portal: ticket queue with filters, SLA badges, comments, status changes and the agent dashboard.',
-            'desk.hint': 'agent@demo.test',
+              'Help-desk portal: a ticket queue with filters, SLA badges, comments and status changes. Roles come from the API guards down to the UI, updates arrive over socket.io.',
+            'desk.hint': 'login: agent@demo.test',
             'todo.text':
-              'Todo app with end-to-end type safety: drag-and-drop ordering, filters, stats and two locales. Runs on in-process mocks.',
+              'Todo app with end-to-end type safety: one contract for the client and the server, drag-and-drop ordering, filters, stats and two locales. Runs on in-browser mocks.',
             'catalog.text':
-              'Authenticated product table with search, sorting, row selection and pagination, plus an add-product modal.',
-            'catalog.hint': 'emilys / emilyspass',
+              'Authenticated product table with server-side search, sorting and pagination, row selection and an add-product dialog. The session lasts until you close the tab, or longer with remember-me.',
+            'catalog.hint': 'login: emilys / emilyspass',
             'withdraw.text':
-              'Money-withdrawal form built around its failure modes: idempotent submit, retries on network errors, request cancellation and a "simulate error" switch.',
+              'Withdrawal form built around failure: an idempotency key on submit, retries on network errors, request cancellation when you leave and a switch to simulate a server error.',
             'tariffs.text':
-              'Membership landing page: a promo countdown, tariff cards from an API, terms consent and a purchase flow.',
+              'Membership landing page: a promo countdown that falls back to full prices when it expires, plans loaded from an API, terms consent and a purchase flow.',
             'common.signedIn': 'signed in',
             'common.noLogin': 'no login',
+            'shot.racing':
+              'Night City track in the 3D racer: neon signs, the car on the start straight and the timing HUD',
+            'shot.finance':
+              'Finance dashboard: balance cards, an income and expense chart and the latest transactions',
+            'shot.desk':
+              'Ticket queue in the service desk: SLA badges, priorities, categories and assignees',
+            'shot.todo': 'Todo list with drag handles, filters and a checkmark on completed tasks',
+            'shot.catalog':
+              'Product table with search, sorting, pagination and an add-product button',
+            'shot.withdraw':
+              'Withdrawal form filled in: amount, recipient, consent and the submit button',
+            'shot.tariffs': 'Pricing page with a live promo countdown and four plan cards',
             'note.text':
-              '<b>How this works:</b> the demos are static builds on GitHub Pages. There is no server to fall asleep: the API of each app is answered in the browser, so data resets on reload.',
+              '<b>How this works:</b> the demos are static builds on GitHub Pages. There is no backend to wake up: each app mocks its API in the browser, so data resets on reload.',
+            'experience.title': 'Experience',
+            'experience.lead':
+              'Five years and ten months in product teams: fintech, e-commerce and enterprise.',
+            'job.pochta.when': 'Jul 2024 — now, 2 yr 6 mo',
+            'job.pochta.role': 'Fullstack developer, PochtaTech',
+            'job.pochta.what':
+              'Internal developer platform on Backstage: a catalog of systems, components and resources, around 40 sections, team of 20.',
+            'job.pochta.p1':
+              'Server-side pagination and filtering on 12+ catalog pages: lists with hundreds of entities stopped freezing.',
+            'job.pochta.p2':
+              'A design system built from scratch: about 70 components in a 20-package monorepo, TreeSelect with async search, maintainer of the SmartTable package.',
+            'job.pochta.p3':
+              'Shipped end to end: Vite SPA, Next.js SSR, Docker, Helm on Kubernetes, releases through GitLab CI and Argo CD.',
+            'job.pochta.p4':
+              'AI agents in the team workflow: OpenCode behind the corporate LLM gateway with MCP access to Jira, Confluence, GitLab and Figma, plus a mutation-testing audit so agent code passes the same linters, tests and review.',
+            'job.wb.when': 'Feb 2024 — Jul 2024, 6 mo',
+            'job.wb.role': 'Frontend developer, Wildberries',
+            'job.wb.what':
+              'Seller cabinet of the marketplace, split into micro-frontends on Module Federation, team of 16.',
+            'job.wb.p1':
+              'Reworked form validation and strengthened unit tests: fewer regressions on release and fewer production bugs.',
+            'job.wb.p2':
+              'Took part in splitting the cabinet into micro-frontends, so teams ship and release independently.',
+            'job.sber.when': 'Jul 2022 — Feb 2024, 1 yr 8 mo',
+            'job.sber.role': 'Frontend developer, Sber',
+            'job.sber.what':
+              'BI system with company and region data in real time, cross-functional team of 65.',
+            'job.sber.p1':
+              'Optimised the data layer of a section with caching and lower algorithmic complexity, so it answers noticeably faster.',
+            'job.sber.p2':
+              'Built a task queue with nested hierarchy, bulk actions and drag-and-drop.',
+            'job.sber.p3':
+              'Wrote a Telegram bot for landing requests: average response time dropped from about three hours to ten minutes.',
             'approach.title': 'How I build',
             'approach.lead':
-              'The demos share the same habits, and the habits are the point.',
+              'Underneath the seven demos are the same four rules. This is what they mean in practice.',
             'approach.typed.title': 'Typed end to end',
             'approach.typed.text':
-              'Contract first: OpenAPI or oRPC generates the client, and strict TypeScript keeps the UI honest when the API changes.',
+              'Contract first: the client is generated from OpenAPI or oRPC, so strict TypeScript catches drift the day the API changes.',
             'approach.tests.title': 'Covered by tests',
             'approach.tests.text':
               'Unit tests next to the logic, Playwright for the flows that matter, and CI that runs both before a merge.',
             'approach.a11y.title': 'Accessible by default',
             'approach.a11y.text':
-              'Keyboard paths, visible focus, semantic markup and reduced-motion variants instead of animations that fight the user.',
+              'Semantic markup, visible focus, a full keyboard path and a reduced-motion variant for people who ask for one.',
             'approach.perf.title': 'Fast on real devices',
             'approach.perf.text':
-              'Route-level code splitting, no layout thrash, Lighthouse budgets in CI where the stack allows it.',
+              'Route-level code splitting, no layout thrash, and Lighthouse budgets in CI where the stack allows them.',
+            'contact.title': 'Let’s talk',
+            'contact.lead':
+              'Remote or hybrid, English or Russian. Write to me and we can talk about the role and the team.',
+            'contact.copy': 'Copy email',
+            'contact.copied': 'Email copied',
             'footer.note':
-              'Hand-written HTML, CSS and vanilla JS — this page has no framework and no build step.',
+              'Hand-written HTML, CSS and vanilla JS: no framework, no bundler, no web fonts to download.',
             'footer.repos': 'All repositories',
             'footer.profile': 'GitHub profile',
             'action.demo': 'Open demo',
             'action.code': 'Code',
             'action.newTab': ' (opens in a new tab)',
-            'theme.label': 'Switch to light theme',
-            'locale.label': 'Switch language to Russian',
+            'action.details': 'Details',
+            'case.close': 'Close',
+            'case.role': 'My part',
+            'case.tests': 'Tests',
+            'case.racing.kicker': 'Browser game · solo',
+            'case.racing.lead':
+              'A time-trial racer that runs as a static build: physics in WASM, no server in the loop.',
+            'case.racing.p1':
+              'Rapier WASM for physics and React Three Fiber for the render loop: three tracks hold about 60 fps on a laptop GPU.',
+            'case.racing.p2':
+              'Sound is synthesised at runtime with Web Audio, so the build ships no audio files at all.',
+            'case.racing.p3':
+              'Auth uses rotating httpOnly refresh tokens with theft detection; the leaderboard survives a reload.',
+            'case.racing.role': 'Solo: game logic, 3D scene, API',
+            'case.racing.tests': '572 unit + 5 e2e',
+            'case.finance.kicker': 'Enterprise · Angular',
+            'case.finance.lead':
+              'A finance cabinet split into micro-frontends that ship independently.',
+            'case.finance.p1':
+              'Native Federation on Nx: a shell, two remote apps and library boundaries enforced by lint.',
+            'case.finance.p2':
+              'Zoneless Angular on signals only, no NgRx; the charts are written on D3 rather than taken from a chart library.',
+            'case.finance.p3':
+              'Money stays in integer minor units from a Postgres row to a table cell, and CI fails when the OpenAPI contract drifts.',
+            'case.finance.role': 'Solo: shell, both remotes, API',
+            'case.finance.tests': '100 unit + 8 e2e',
+            'case.desk.kicker': 'Help desk · Nuxt and Nest',
+            'case.desk.lead':
+              'A ticket queue where the SLA clock is a server entity, not a badge painted by the UI.',
+            'case.desk.p1':
+              'SLA deadlines are computed on the server and scanned by BullMQ jobs; the UI only renders the state it gets.',
+            'case.desk.p2':
+              'Roles travel from API guards to the interface, so a requester never sees agent actions.',
+            'case.desk.p3':
+              'Realtime list updates over socket.io, with filtering, search and pagination on the server.',
+            'case.desk.role': 'Solo: Nuxt app, Nest API, e2e',
+            'case.desk.tests': '82 unit + 5 e2e',
+            'case.todo.kicker': 'Fullstack · typed end to end',
+            'case.todo.lead':
+              'One zod contract feeds the client, the server and the generated OpenAPI schema.',
+            'case.todo.p1':
+              'oRPC gives end-to-end types from a Postgres row to button props, with no manual codegen step.',
+            'case.todo.p2':
+              'httpOnly sessions with rate limiting and a written threat model; the demo build swaps the API for in-browser mocks.',
+            'case.todo.p3':
+              'Coverage ratchets, nightly mutation runs and Lighthouse budgets in CI.',
+            'case.todo.role': 'Solo: monorepo, API, UI, CI',
+            'case.todo.tests': '57 unit + 13 e2e',
+            'case.catalog.kicker': 'SPA · React',
+            'case.catalog.lead':
+              'A product table that keeps search, sorting and paging on the API side.',
+            'case.catalog.p1':
+              'Table state lives in the URL, so a filtered view survives a reload and can be shared.',
+            'case.catalog.p2':
+              'Remember-me switches between localStorage and sessionStorage instead of changing the token flow.',
+            'case.catalog.p3':
+              'Login validation runs before any request leaves the browser, and the add-product dialog validates on the way out too.',
+            'case.catalog.role': 'Solo: UI, state, routing',
+            'case.withdraw.kicker': 'Next.js · failure modes',
+            'case.withdraw.lead':
+              'A withdrawal form designed around what happens when the request fails.',
+            'case.withdraw.p1':
+              'An idempotency key on submit stops a double click from becoming two withdrawals.',
+            'case.withdraw.p2':
+              'Network errors and 5xx are retried without losing what you typed, and the request is cancelled when the page unmounts.',
+            'case.withdraw.p3':
+              'A switch simulates a server error, so the failure path can be tried in the demo.',
+            'case.withdraw.role': 'Solo: form, state, tests',
+            'case.withdraw.tests': '13 unit + 1 e2e',
+            'case.tariffs.kicker': 'Landing page · Next.js',
+            'case.tariffs.lead':
+              'A pricing page where the promo timer changes what the cards can do.',
+            'case.tariffs.p1':
+              'The countdown turns into an alert state under 30 seconds and then falls back to full prices.',
+            'case.tariffs.p2':
+              'Plans arrive from an API, the recommended one is moved first regardless of the response order.',
+            'case.tariffs.p3':
+              'Purchase stays blocked until the terms are accepted, and the layout holds from 360 px up.',
+            'case.tariffs.role': 'Solo: layout, timer, purchase flow',
+            'theme.toLight': 'Switch to light theme',
+            'theme.toDark': 'Switch to dark theme',
+            'locale.toRu': 'Switch language to Russian',
+            'locale.toEn': 'Switch language to English',
             'locale.toggle': 'Русский',
           },
           ru: {
-            role: 'Фронтенд- и фулстек-инженер',
-            skip: 'Перейти к проектам',
+            role: 'Старший фулстек-разработчик',
+            skip: 'Перейти к содержанию',
+            'nav.label': 'Разделы',
             'nav.projects': 'Демо',
+            'nav.experience': 'Опыт',
             'nav.stack': 'Подход',
-            'hero.eyebrow': 'TypeScript · React · Angular · Vue',
+            'nav.contact': 'Контакты',
+            'hero.eyebrow': 'Открыт к предложениям senior-уровня',
             'hero.tagline':
-              'Фронтенд-инженер, который строит <em>интерфейсы, что держат нагрузку</em>: типизированные сквозь весь стек, покрытые тестами и быстрые на среднем телефоне.',
+              'Делаю <em>интерфейсы, которые выдерживают нагрузку</em>: типизация от API до кнопки, тесты, быстрый отклик на телефоне среднего класса.',
             'hero.lead':
-              'Семь демо ниже — это приложения, а не скриншоты: роутинг, валидация, состояния ошибок и настоящий поток данных. Всё работает в браузере. Код лежит на <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+              'Ниже семь работающих приложений, а не скриншоты: маршрутизация, валидация, обработка ошибок, живые данные. Всё запускается в браузере. Код открыт на <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">GitHub</a>.',
             'cta.projects': 'Смотреть демо',
             'stat.demos': 'живых демо',
             'stat.stacks': 'фреймворка',
-            'stat.servers': 'зависимостей в рантайме',
-            'projects.title': 'Живые демо',
+            'stat.tests': 'юнит- и e2e-тесты',
+            'meta.ogDescription':
+              'Семь живых демо: 3D-гонка, финансовый дашборд, служба поддержки, todo, каталог, вывод средств и лендинг фитнес-клуба.',
+            'projects.title': 'Демо проектов',
             'projects.lead':
-              'Откройте любую карточку и походите по интерфейсу: доступы указаны рядом, а всё введённое остаётся в браузере.',
+              'Откройте любую карточку и пройдите сценарий. Тестовые доступы указаны на карточке, всё введённое остаётся в браузере.',
+            'filters.label': 'Фильтр демо по стеку',
+            'filters.all': 'Все',
+            'filters.count': '{shown} из {total} демо',
             'racing.text':
-              'Браузерная 3D-гонка на время: три трассы, гараж, физика Rapier и таблица лидеров по трассам. Рекорды хранятся в браузере.',
-            'racing.hint': 'demo / demo1234',
+              'Браузерная гонка на время: три трассы, гараж на пять машин, физика Rapier и лидерборд по каждой трассе. Звук синтезируется во время игры, поэтому в сборке нет аудиофайлов.',
+            'racing.hint': 'логин: demo / demo1234',
             'finance.text':
-              'Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, графики на D3, таблица операций и цели накоплений.',
+              'Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, графики на D3, написанные вручную, таблица операций и цели накоплений. Сигналы без Zone.js и без NgRx.',
             'desk.text':
-              'Портал службы поддержки: очередь заявок с фильтрами, метки SLA, комментарии, смена статуса и дашборд агента.',
-            'desk.hint': 'agent@demo.test',
+              'Портал техподдержки: очередь заявок с фильтрами, индикаторы SLA, комментарии и смена статусов. Права доступа переносятся из API в интерфейс, обновления приходят по socket.io.',
+            'desk.hint': 'логин: agent@demo.test',
             'todo.text':
-              'Todo-приложение со сквозной типобезопасностью: drag-and-drop, фильтры, статистика и две локали. Работает на встроенных моках.',
+              'Todo-приложение со сквозной типизацией: один контракт для клиента и сервера, drag-and-drop, фильтры, статистика и два языка. Бэкенда нет, данные приходят из мок-сервера в браузере.',
             'catalog.text':
-              'Таблица товаров после входа: поиск, сортировка, выбор строк и пагинация, плюс модалка добавления товара.',
-            'catalog.hint': 'emilys / emilyspass',
+              'Таблица товаров после входа: поиск, сортировка и пагинация на стороне API, выбор строк и диалог добавления товара. Сессия живёт до закрытия вкладки, а с «запомнить меня» дольше.',
+            'catalog.hint': 'логин: emilys / emilyspass',
             'withdraw.text':
-              'Форма вывода средств вокруг своих же ошибок: идемпотентная отправка, ретраи при сетевых сбоях, отмена запроса и переключатель «Симулировать ошибку».',
+              'Форма вывода средств с упором на надёжность: ключ идемпотентности при отправке, повторы при сетевых сбоях, отмена запроса при уходе со страницы и переключатель имитации ошибки сервера.',
             'tariffs.text':
-              'Лендинг выбора абонемента: таймер акции, карточки тарифов с API, согласие с офертой и покупка.',
+              'Лендинг абонементов: таймер акции, после которого возвращаются полные цены, тарифы из API, согласие с условиями и покупка.',
             'common.signedIn': 'вход выполнен',
             'common.noLogin': 'без входа',
+            'shot.racing':
+              'Трасса Night City в 3D-гонке: неоновая подсветка, машина на стартовой прямой и таймер заезда',
+            'shot.finance':
+              'Финансовый дашборд: карточки балансов, график доходов и расходов и последние операции',
+            'shot.desk':
+              'Очередь заявок в службе поддержки: метки SLA, приоритеты, категории и исполнители',
+            'shot.todo': 'Список задач с ручками сортировки, фильтрами и отметками о выполнении',
+            'shot.catalog':
+              'Таблица товаров с поиском, сортировкой, пагинацией и кнопкой добавления',
+            'shot.withdraw':
+              'Заполненная форма вывода средств: сумма, получатель, согласие и кнопка отправки',
+            'shot.tariffs': 'Страница тарифов с таймером акции и четырьмя карточками планов',
             'note.text':
-              '<b>Как это устроено:</b> демо — статические сборки на GitHub Pages. Сервера, который может уснуть, нет: API каждого приложения отвечает прямо в браузере, поэтому данные сбрасываются при перезагрузке.',
+              '<b>Как это устроено:</b> демо — статические сборки на GitHub Pages. Внешнего бэкенда нет: API каждого приложения эмулируется в браузере, поэтому после перезагрузки данные возвращаются к исходным.',
+            'experience.title': 'Опыт',
+            'experience.lead':
+              'Пять лет и десять месяцев в продуктовых командах: финтех, e-commerce и enterprise.',
+            'job.pochta.when': 'Июль 2024 — сейчас, 2 года 6 месяцев',
+            'job.pochta.role': 'Фулстек-разработчик, Почтатех',
+            'job.pochta.what':
+              'Внутренняя платформа разработки на Backstage: каталог систем, компонентов и ресурсов, около 40 разделов, команда 20 человек.',
+            'job.pochta.p1':
+              'Серверная пагинация и фильтрация на 12+ страницах каталога: списки из сотен сущностей перестали подвисать.',
+            'job.pochta.p2':
+              'Дизайн-система с нуля: около 70 компонентов в монорепо из 20 пакетов, TreeSelect с асинхронным поиском, мейнтейнер пакета SmartTable.',
+            'job.pochta.p3':
+              'Полный цикл до прода: SPA на Vite, SSR на Next.js, Docker, Helm в Kubernetes и релизы через GitLab CI и Argo CD.',
+            'job.pochta.p4':
+              'ИИ-агенты в работе команды: OpenCode через корпоративный LLM-шлюз с MCP-доступом к Jira, Confluence, GitLab и Figma, плюс аудит тестов на мутационном тестировании, чтобы код агента проходил те же линтеры, тесты и ревью.',
+            'job.wb.when': 'Февраль 2024 — июль 2024, 6 месяцев',
+            'job.wb.role': 'Фронтенд-разработчик, Wildberries',
+            'job.wb.what':
+              'Личный кабинет продавца, разделённый на микрофронтенды на Module Federation, команда 16 человек.',
+            'job.wb.p1':
+              'Переработал валидацию форм и усилил юнит-тесты: меньше регрессий на релизах и ошибок на проде.',
+            'job.wb.p2':
+              'Участвовал в разделении кабинета на микрофронтенды: отдельная сборка и независимые релизы команд.',
+            'job.sber.when': 'Июль 2022 — февраль 2024, 1 год 8 месяцев',
+            'job.sber.role': 'Фронтенд-разработчик, Сбер',
+            'job.sber.what':
+              'BI-система с данными по компаниям и регионам в реальном времени, кросс-функциональная команда 65 человек.',
+            'job.sber.p1':
+              'Оптимизировал слой данных раздела: кэширование и меньшая алгоритмическая сложность, раздел стал заметно быстрее отвечать.',
+            'job.sber.p2':
+              'Сделал «Очередь задач» с вложенной иерархией, массовыми операциями и drag-and-drop.',
+            'job.sber.p3':
+              'Написал Telegram-бота для заявок с лендинга: среднее время реакции сократилось с трёх часов до десяти минут.',
             'approach.title': 'Как я строю',
-            'approach.lead': 'У демо общие привычки, и эти привычки и есть суть.',
-            'approach.typed.title': 'Типы сквозь весь стек',
+            'approach.lead':
+              'В основе всех семи демо одни и те же четыре правила. Вот что они значат на практике.',
+            'approach.typed.title': 'Сквозная типизация',
             'approach.typed.text':
-              'Сначала контракт: OpenAPI или oRPC генерирует клиент, а strict TypeScript не даёт интерфейсу разойтись с API.',
-            'approach.tests.title': 'Покрыто тестами',
+              'Сначала контракт: клиент генерируется из OpenAPI или oRPC, а strict TypeScript ловит расхождение в день изменения API.',
+            'approach.tests.title': 'Тесты и CI',
             'approach.tests.text':
-              'Юнит-тесты рядом с логикой, Playwright для важных сценариев и CI, который прогоняет и то, и другое до мержа.',
+              'Юнит-тесты рядом с логикой, Playwright для ключевых сценариев и CI, который прогоняет оба набора до слияния.',
             'approach.a11y.title': 'Доступность по умолчанию',
             'approach.a11y.text':
-              'Клавиатурная навигация, видимый фокус, семантическая разметка и вариант с уменьшенной анимацией, а не анимация против пользователя.',
+              'Семантическая разметка, видимый фокус, полный путь с клавиатуры и режим без анимации для тех, кто его включает.',
             'approach.perf.title': 'Быстро на реальных устройствах',
             'approach.perf.text':
-              'Разделение кода по маршрутам, без лишних пересчётов раскладки, бюджеты Lighthouse в CI там, где стек это позволяет.',
+              'Код делится по маршрутам, лишних пересчётов макета нет, а где позволяет стек — бюджеты Lighthouse в CI.',
+            'contact.title': 'Давайте поговорим',
+            'contact.lead':
+              'Удалённо или гибрид, на русском или английском. Напишите, и обсудим роль и команду.',
+            'contact.copy': 'Скопировать адрес',
+            'contact.copied': 'Адрес скопирован',
             'footer.note':
-              'HTML, CSS и чистый JS руками — у этой страницы нет фреймворка и шага сборки.',
+              'Разметка, стили и скрипты написаны вручную: без фреймворка, без сборщика и без веб-шрифтов.',
             'footer.repos': 'Все репозитории',
             'footer.profile': 'Профиль на GitHub',
             'action.demo': 'Открыть демо',
             'action.code': 'Код',
             'action.newTab': ' (откроется в новой вкладке)',
-            'theme.label': 'Включить светлую тему',
-            'locale.label': 'Переключить язык на английский',
+            'action.details': 'Подробнее',
+            'case.close': 'Закрыть',
+            'case.role': 'Моя роль',
+            'case.tests': 'Тесты',
+            'case.racing.kicker': 'Браузерная игра · один автор',
+            'case.racing.lead':
+              'Гонка на время, которая живёт статической сборкой: физика в WASM, сервера в игровом цикле нет.',
+            'case.racing.p1':
+              'Rapier в WASM отвечает за физику, React Three Fiber за кадр: три трассы держат около 60 fps на ноутбуке.',
+            'case.racing.p2':
+              'Звук синтезируется через Web Audio во время игры, поэтому в сборке нет ни одного аудиофайла.',
+            'case.racing.p3':
+              'Авторизация на httpOnly-токенах с ротацией и защитой от кражи; лидерборд переживает перезагрузку.',
+            'case.racing.role': 'Всё сам: игровая логика, 3D-сцена, API',
+            'case.racing.tests': '572 юнит + 5 e2e',
+            'case.finance.kicker': 'Enterprise · Angular',
+            'case.finance.lead':
+              'Финансовый кабинет, разложенный на микрофронтенды, которые выходят в прод отдельно.',
+            'case.finance.p1':
+              'Native Federation на Nx: оболочка, два удалённых приложения и границы библиотек, закреплённые линтером.',
+            'case.finance.p2':
+              'Angular без Zone.js, только сигналы и без NgRx; графики написаны на D3, а не взяты из готовой библиотеки.',
+            'case.finance.p3':
+              'Деньги остаются целыми копейками от строки в Postgres до ячейки таблицы, а CI падает при расхождении OpenAPI-контракта.',
+            'case.finance.role': 'Всё сам: оболочка, оба микрофронтенда, API',
+            'case.finance.tests': '100 юнит + 8 e2e',
+            'case.desk.kicker': 'Техподдержка · Nuxt и Nest',
+            'case.desk.lead':
+              'Очередь заявок, в которой SLA считает сервер, а интерфейс только показывает состояние.',
+            'case.desk.p1':
+              'Дедлайны SLA считаются на сервере и сканируются задачами BullMQ; интерфейс не пересчитывает их сам.',
+            'case.desk.p2':
+              'Роли идут от проверок доступа в API к интерфейсу, поэтому заявитель не видит действий агента.',
+            'case.desk.p3':
+              'Список обновляется в реальном времени по socket.io, фильтры, поиск и пагинация на стороне сервера.',
+            'case.desk.role': 'Всё сам: приложение на Nuxt, API на Nest, e2e',
+            'case.desk.tests': '82 юнит + 5 e2e',
+            'case.todo.kicker': 'Фулстек · сквозная типизация',
+            'case.todo.lead':
+              'Один контракт на zod кормит клиент, сервер и сгенерированную OpenAPI-схему.',
+            'case.todo.p1':
+              'oRPC даёт сквозные типы от строки в Postgres до пропсов кнопки, без отдельного шага кодогенерации.',
+            'case.todo.p2':
+              'httpOnly-сессии с ограничением частоты и описанной моделью угроз; в демо-сборке API заменён моками в браузере.',
+            'case.todo.p3':
+              'Пороги покрытия, ночные прогоны мутационного тестирования и бюджеты Lighthouse в CI.',
+            'case.todo.role': 'Всё сам: монорепо, API, интерфейс, CI',
+            'case.todo.tests': '57 юнит + 13 e2e',
+            'case.catalog.kicker': 'SPA · React',
+            'case.catalog.lead':
+              'Таблица товаров, которая держит поиск, сортировку и пагинацию на стороне API.',
+            'case.catalog.p1':
+              'Состояние таблицы живёт в URL, поэтому отфильтрованный вид переживает перезагрузку и им можно поделиться.',
+            'case.catalog.p2':
+              '«Запомнить меня» переключает localStorage и sessionStorage, не меняя схему работы с токеном.',
+            'case.catalog.p3':
+              'Валидация входа срабатывает до запроса, и диалог добавления товара проверяет поля так же.',
+            'case.catalog.role': 'Всё сам: интерфейс, состояние, роутинг',
+            'case.withdraw.kicker': 'Next.js · обработка сбоев',
+            'case.withdraw.lead':
+              'Форма вывода средств, спроектированная вокруг того, что будет, когда запрос не пройдёт.',
+            'case.withdraw.p1':
+              'Ключ идемпотентности при отправке не даёт двойному клику превратиться в два вывода.',
+            'case.withdraw.p2':
+              'Сетевые ошибки и 5xx повторяются без потери введённого, а при уходе со страницы запрос отменяется.',
+            'case.withdraw.p3':
+              'Переключатель имитирует ошибку сервера, поэтому сбойный сценарий можно потрогать в демо.',
+            'case.withdraw.role': 'Всё сам: форма, состояние, тесты',
+            'case.withdraw.tests': '13 юнит + 1 e2e',
+            'case.tariffs.kicker': 'Лендинг · Next.js',
+            'case.tariffs.lead':
+              'Страница тарифов, где таймер акции меняет то, что умеют карточки.',
+            'case.tariffs.p1':
+              'На последних 30 секундах таймер уходит в тревожное состояние, а после нуля возвращает полные цены.',
+            'case.tariffs.p2':
+              'Тарифы приходят из API, рекомендованный поднимается первым независимо от порядка в ответе.',
+            'case.tariffs.p3':
+              'Покупка заблокирована, пока не приняты условия, а раскладка держится от 360 px.',
+            'case.tariffs.role': 'Всё сам: вёрстка, таймер, покупка',
+            'theme.toLight': 'Включить светлую тему',
+            'theme.toDark': 'Включить тёмную тему',
+            'locale.toRu': 'Переключить язык на русский',
+            'locale.toEn': 'Переключить язык на английский',
             'locale.toggle': 'English',
           },
         };
@@ -1778,36 +2882,265 @@
             }
           });
 
-          document.querySelectorAll('[data-action]').forEach(function (button) {
-            var action = button.getAttribute('data-action');
-            var pressed =
-              (action === 'theme' && state.theme === 'light') ||
-              (action === 'locale' && state.locale === 'ru');
-            button.setAttribute('aria-pressed', String(pressed));
+          document.querySelectorAll('[data-i18n-alt]').forEach(function (node) {
+            var value = dict[node.getAttribute('data-i18n-alt')];
+            if (value !== undefined) {
+              node.setAttribute('alt', value);
+            }
           });
 
-          // Флаг показывает язык, на который переключит кнопка.
-          var next = state.locale === 'en' ? 'ru' : 'en';
-          document.querySelectorAll('[data-flag]').forEach(function (flag) {
-            // У SVG нет свойства hidden: работает только атрибут.
-            flag.toggleAttribute('hidden', flag.getAttribute('data-flag') !== next);
-          });
+          // Подпись кнопки называет действие, поэтому зависит от текущего состояния.
+          var themeButton = document.querySelector('[data-action="theme"]');
+          if (themeButton) {
+            themeButton.setAttribute(
+              'aria-label',
+              state.theme === 'dark' ? dict['theme.toLight'] : dict['theme.toDark'],
+            );
+          }
+
+          // Открытый кейс и счетчик фильтра перерисовываем вместе с языком страницы.
+          if (openCaseKey) {
+            fillCase(openCaseKey);
+          }
+          if (activeFilter) {
+            applyFilter(activeFilter, false);
+          }
         }
 
-        document.querySelectorAll('[data-action]').forEach(function (button) {
+        document.querySelectorAll('[data-action="theme"]').forEach(function (button) {
           button.addEventListener('click', function () {
-            if (button.getAttribute('data-action') === 'theme') {
-              state.theme = state.theme === 'dark' ? 'light' : 'dark';
-              remember('hub-theme', state.theme);
-            } else {
-              state.locale = state.locale === 'en' ? 'ru' : 'en';
-              remember('hub-locale', state.locale);
-            }
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            remember('hub-theme', state.theme);
             render();
           });
         });
 
+        // Копирование адреса: status-регион озвучивает результат, текст сбрасывается сам.
+        var copyButton = document.querySelector('[data-action="copy-email"]');
+        var copyStatus = document.querySelector('[data-copy-status]');
+        var email = 'mrroman6552@gmail.com';
+
+        function flashCopied() {
+          if (!copyStatus) {
+            return;
+          }
+          copyStatus.textContent = messages[state.locale]['contact.copied'];
+          clearTimeout(copyStatus.timer);
+          copyStatus.timer = setTimeout(function () {
+            copyStatus.textContent = '';
+          }, 2600);
+        }
+
+        if (copyButton) {
+          copyButton.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(flashCopied, function () {
+                // Буфер закрыт политикой браузера: остаётся mailto-ссылка рядом.
+                copyStatus.textContent = email;
+              });
+              return;
+            }
+            copyStatus.textContent = email;
+          });
+        }
+
         render();
+
+        // Кейс проекта: нативный dialog сам держит фокус, Esc и inert-фон.
+        var caseLinks = {
+          racing: {
+            demo: '/3D-WEB-Racing-Platform/',
+            code: 'https://github.com/ramach05/3D-WEB-Racing-Platform',
+          },
+          finance: {
+            demo: '/finance-dashboard/',
+            code: 'https://github.com/ramach05/finance-dashboard',
+          },
+          desk: { demo: '/service-desk/', code: 'https://github.com/ramach05/service-desk' },
+          todo: { demo: '/Beautiful-todoApp/', code: 'https://github.com/ramach05/Beautiful-todoApp' },
+          catalog: {
+            demo: '/product-catalog/',
+            code: 'https://github.com/ramach05/product-catalog',
+          },
+          withdraw: {
+            demo: '/withdraw-page/withdraw/',
+            code: 'https://github.com/ramach05/withdraw-page',
+          },
+          tariffs: {
+            demo: '/fitness-tariffs/',
+            code: 'https://github.com/ramach05/fitness-tariffs',
+          },
+        };
+
+        var caseDialog = document.getElementById('case');
+        var caseBody = caseDialog ? caseDialog.querySelector('.case-body') : null;
+        var openCaseKey = null;
+
+        function fillCase(key) {
+          var dict = messages[state.locale];
+          var links = caseLinks[key];
+          var card = document.querySelector('.card[data-project="' + key + '"]');
+          if (!caseBody || !links || !card) {
+            return;
+          }
+
+          var shot = caseBody.querySelector('.case-shot');
+          shot.src = '/previews/' + key + '-800.webp';
+          shot.srcset = '/previews/' + key + '-400.webp 400w, /previews/' + key + '-800.webp 800w';
+          shot.sizes = '(max-width: 720px) calc(100vw - 34px), 640px';
+          shot.alt = dict['shot.' + key] || '';
+
+          caseBody.querySelector('[data-case="kicker"]').textContent = dict['case.' + key + '.kicker'];
+          caseBody.querySelector('[data-case="title"]').textContent = card.querySelector('h3').textContent;
+          caseBody.querySelector('[data-case="lead"]').textContent = dict['case.' + key + '.lead'];
+          caseBody.querySelector('[data-case="role"]').textContent = dict['case.' + key + '.role'];
+
+          var points = caseBody.querySelector('[data-case="points"]');
+          points.textContent = '';
+          [1, 2, 3].forEach(function (n) {
+            var value = dict['case.' + key + '.p' + n];
+            if (!value) {
+              return;
+            }
+            var item = document.createElement('li');
+            item.textContent = value;
+            points.append(item);
+          });
+
+          // У части демо тестов нет: строку тогда не показываем, а не пишем прочерк.
+          var tests = dict['case.' + key + '.tests'];
+          var testsRow = caseBody.querySelector('[data-case="tests"]').parentNode;
+          caseBody.querySelector('[data-case="tests"]').textContent = tests || '';
+          testsRow.hidden = !tests;
+
+          caseBody.querySelector('[data-case="demo"]').href = links.demo;
+          caseBody.querySelector('[data-case="code"]').href = links.code;
+        }
+
+        function openCase(key, trigger) {
+          if (!caseDialog || typeof caseDialog.showModal !== 'function') {
+            return;
+          }
+          fillCase(key);
+          openCaseKey = key;
+          caseDialog.showModal();
+          root.classList.add('is-locked');
+          caseDialog.addEventListener(
+            'close',
+            function () {
+              root.classList.remove('is-locked');
+              openCaseKey = null;
+              if (trigger) {
+                trigger.focus();
+              }
+            },
+            { once: true },
+          );
+        }
+
+        document.querySelectorAll('[data-action="open-case"]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var card = button.closest('.card');
+            openCase(card ? card.dataset.project : '', button);
+          });
+        });
+
+        if (caseDialog) {
+          var closeButton = caseDialog.querySelector('[data-action="close-case"]');
+          if (closeButton) {
+            closeButton.addEventListener('click', function () {
+              caseDialog.close();
+            });
+          }
+          // Клик по фону закрывает: событие приходит с самим dialog, а не с контентом.
+          caseDialog.addEventListener('click', function (event) {
+            if (event.target === caseDialog) {
+              caseDialog.close();
+            }
+          });
+        }
+
+        var navLinks = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+        var navSections = navLinks
+          .map(function (link) {
+            return document.querySelector(link.getAttribute('href'));
+          })
+          .filter(Boolean);
+
+        // Фильтр по стеку: состояние живёт в ?stack=, поэтому ссылкой можно поделиться.
+        var filterButtons = [].slice.call(document.querySelectorAll('[data-filter]'));
+        var filterCards = [].slice.call(document.querySelectorAll('.card[data-project]'));
+        var filterCount = document.querySelector('[data-filter-count]');
+        var activeFilter = 'all';
+
+        function renderFilterCount(shown) {
+          if (!filterCount) {
+            return;
+          }
+          var template = messages[state.locale]['filters.count'];
+          filterCount.textContent = template
+            .replace('{shown}', String(shown))
+            .replace('{total}', String(filterCards.length));
+        }
+
+        function applyFilter(value, remember) {
+          activeFilter = value;
+          var shown = 0;
+          filterCards.forEach(function (card) {
+            var stacks = (card.dataset.stacks || '').split(' ');
+            var match = value === 'all' || stacks.indexOf(value) !== -1;
+            card.hidden = !match;
+            if (match) {
+              shown += 1;
+            }
+          });
+          filterButtons.forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+          });
+          renderFilterCount(shown);
+
+          if (remember !== false) {
+            var url = value === 'all' ? location.pathname : '?stack=' + encodeURIComponent(value);
+            if (history.replaceState) {
+              history.replaceState(null, '', url + location.hash);
+            }
+          }
+        }
+
+        filterButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            applyFilter(button.dataset.filter);
+          });
+        });
+
+        (function restoreFilter() {
+          var requested = new URLSearchParams(location.search).get('stack');
+          var known = filterButtons.some(function (button) {
+            return button.dataset.filter === requested;
+          });
+          applyFilter(known ? requested : 'all', false);
+        })();
+
+        // Счетчики считают карточки и тесты, а не захардкоженные числа.
+        var projectStats = {
+          racing: 577,
+          finance: 108,
+          desk: 87,
+          todo: 70,
+          withdraw: 14,
+        };
+        var projectCount = document.querySelectorAll('.card[data-project]').length;
+        var testCount = Object.keys(projectStats).reduce(function (sum, key) {
+          return sum + projectStats[key];
+        }, 0);
+        var demosStat = document.querySelector('[data-stat="demos"]');
+        var testsStat = document.querySelector('[data-stat="tests"]');
+        if (demosStat) {
+          demosStat.textContent = String(projectCount);
+        }
+        if (testsStat) {
+          testsStat.textContent = String(testCount);
+        }
 
         var bar = document.getElementById('bar');
         var progress = document.getElementById('progress');
@@ -1817,8 +3150,32 @@
           scrollQueued = false;
           var max = document.documentElement.scrollHeight - window.innerHeight;
           var ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+
+          // Геометрию читаем до записи стилей, иначе кадр получает лишний пересчет.
+          var line = window.innerHeight * 0.35;
+          var current = null;
+          navSections.forEach(function (section, index) {
+            if (section.getBoundingClientRect().top <= line) {
+              current = navLinks[index];
+            }
+          });
+
+          // В самом низу страницы последний раздел может не дойти до линии.
+          if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+            current = navLinks[navLinks.length - 1];
+          }
+
           progress.style.transform = 'scaleX(' + ratio + ')';
           bar.classList.toggle('is-scrolled', window.scrollY > 8);
+
+          // У первого экрана раздела нет, поэтому подсветка снимается совсем.
+          navLinks.forEach(function (link) {
+            if (link === current) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
         }
 
         window.addEventListener(
@@ -1876,6 +3233,7 @@
           var slowFrames = 0;
           var idle = 0;
           var palette = {};
+          var heroOnScreen = true;
 
           function readPalette() {
             var styles = getComputedStyle(root);
@@ -2039,7 +3397,7 @@
           }
 
           function start() {
-            if (!frameId && !reduced.matches) {
+            if (!frameId && !reduced.matches && heroOnScreen) {
               lastTime = performance.now();
               frameId = requestAnimationFrame(step);
             }
@@ -2057,6 +3415,22 @@
           draw();
           canvas.classList.add('is-ready');
           start();
+
+          // Кадры нужны только пока первый экран на виду: дальше канвас спит.
+          var hero = document.querySelector('.hero');
+          if (hero && 'IntersectionObserver' in window) {
+            new IntersectionObserver(
+              function (entries) {
+                heroOnScreen = entries[0].isIntersecting;
+                if (heroOnScreen) {
+                  start();
+                } else {
+                  stop();
+                }
+              },
+              { threshold: 0 },
+            ).observe(hero);
+          }
 
           var resizeTimer = 0;
           window.addEventListener(
@@ -2103,9 +3477,9 @@
           });
 
           // Смена темы меняет палитру фона.
-          var themeButton = document.querySelector('[data-action="theme"]');
-          if (themeButton) {
-            themeButton.addEventListener('click', function () {
+          var themeToggle = document.querySelector('[data-action="theme"]');
+          if (themeToggle) {
+            themeToggle.addEventListener('click', function () {
               readPalette();
             });
           }
