@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Роман Коваленко — пет-проекты</title>
+    <meta
+      name="description"
+      content="Живые демо пет-проектов: каталог товаров, лендинг тарифов фитнес-зала и другие фронтенд- и фулстек-работы."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --surface-hover: #1e222b;
+        --border: #2a2f3a;
+        --text: #e8eaee;
+        --muted: #9aa3b2;
+        --accent: #5b6cff;
+        --radius: 14px;
+        --max: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 56px 20px 72px;
+      }
+
+      header {
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .card:hover,
+      .card:focus-within {
+        background: var(--surface-hover);
+        border-color: #3a4150;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        line-height: 1.3;
+      }
+
+      .card p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 18px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tags li {
+        padding: 3px 9px;
+        font-size: 12px;
+        color: var(--muted);
+        background: #232833;
+        border-radius: 999px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: auto;
+        font-size: 14px;
+      }
+
+      .actions a {
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      .actions a:hover {
+        border-color: currentColor;
+      }
+
+      .actions .primary {
+        padding: 9px 16px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 10px;
+      }
+
+      .actions .primary:hover {
+        background: #4a5af0;
+        border-color: transparent;
+      }
+
+      .actions .secondary {
+        align-self: center;
+        color: var(--muted);
+      }
+
+      .note {
+        margin: 40px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Пет-проекты, которые можно открыть</h1>
+        <p class="lead">
+          Фронтенд и фулстек работы: каждое демо запускается в браузере без
+          установки. Исходный код лежит на
+          <a href="https://github.com/ramach05">GitHub</a>.
+        </p>
+      </header>
+
+      <main>
+        <ul class="grid">
+          <li class="card">
+            <h2>Каталог товаров</h2>
+            <p>
+              Вход в аккаунт, таблица товаров с поиском, сортировкой, выбором
+              строк и пагинацией, добавление позиций.
+            </p>
+            <ul class="tags">
+              <li>React 18</li>
+              <li>TypeScript</li>
+              <li>Vite</li>
+              <li>Zustand</li>
+            </ul>
+            <div class="actions">
+              <a class="primary" href="/product-catalog/">Открыть демо</a>
+              <a
+                class="secondary"
+                href="https://github.com/ramach05/product-catalog"
+                >Код</a
+              >
+            </div>
+          </li>
+
+          <li class="card">
+            <h2>Тарифы фитнес-зала</h2>
+            <p>
+              Лендинг выбора абонемента: таймер акции, карточки тарифов с
+              реального API, согласие с офертой и покупка.
+            </p>
+            <ul class="tags">
+              <li>Next.js 15</li>
+              <li>React 19</li>
+              <li>TypeScript</li>
+              <li>Tailwind</li>
+            </ul>
+            <div class="actions">
+              <a class="primary" href="/fitness-tariffs/">Открыть демо</a>
+              <a
+                class="secondary"
+                href="https://github.com/ramach05/fitness-tariffs"
+                >Код</a
+              >
+            </div>
+          </li>
+        </ul>
+
+        <p class="note">
+          Демо работают на GitHub Pages: только статика, без серверов и баз
+          данных. Данные, которые вводятся на страницах, остаются в браузере.
+        </p>
+      </main>
+
+      <footer>
+        <p>
+          Полный список репозиториев:
+          <a href="https://github.com/ramach05?tab=repositories"
+            >github.com/ramach05</a
+          >
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
