@@ -1,0 +1,18 @@
+{
+  "name": "ramach05-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio page: seven live demos, case studies and contacts. No framework, no build step.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs 4321",
+    "build:ru": "node scripts/build-ru.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "lighthouse": "lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.66.1"
+  }
+}
