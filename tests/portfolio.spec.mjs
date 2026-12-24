@@ -28,11 +28,16 @@ test.describe('project filter', () => {
     await page.goto('/');
     await expect(page.locator('.card[data-project]')).toHaveCount(7);
 
+    // Next.js это React, поэтому под фильтром React пять проектов.
     await page.locator('[data-filter="react"]').click();
-    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(3);
-    await expect(page.locator('[data-filter-count]')).toHaveText('3 of 7 demos');
+    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(5);
+    await expect(page.locator('[data-filter-count]')).toHaveText('5 of 7 demos');
     await expect(page.locator('[data-filter="react"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/\/\?stack=react$/);
+
+    await page.locator('[data-filter="next"]').click();
+    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(2);
+    await expect(page.locator('[data-filter-count]')).toHaveText('2 of 7 demos');
 
     await page.locator('[data-filter="all"]').click();
     await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(7);
@@ -48,6 +53,37 @@ test.describe('project filter', () => {
     );
     await expect(page.locator('[data-filter="vue"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-filter-count]')).toHaveText('1 of 7 demos');
+  });
+});
+
+test.describe('stats', () => {
+  test('counts demos, tests and years from the page itself', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('.stats > div')).toHaveCount(6);
+    await expect(page.locator('[data-stat="demos"]')).toHaveText('7');
+    await expect(page.locator('[data-stat="tests"]')).toHaveText('856');
+    await expect(page.locator('[data-stat="years"]')).toHaveText(/^\d+\+$/);
+  });
+
+  test('fills live numbers from the github api', async ({ page }) => {
+    await page.route('**/github.json', (route) =>
+      route.fulfill({ json: { repos: 18, stars: 10 } })
+    );
+
+    await page.goto('/');
+    await expect(page.locator('[data-live-tile="repos"] dt')).toHaveText('18');
+    await expect(page.locator('[data-live-tile="stars"] dt')).toHaveText('10');
+    await expect(page.locator('[data-live-tile="repos"] dd')).toHaveText('public repositories');
+  });
+
+  test('hides the live tiles when the api is not reachable', async ({ page }) => {
+    await page.route('**/github.json', (route) => route.abort());
+    await page.goto('/');
+
+    await expect(page.locator('[data-live-tile="repos"]')).toBeHidden();
+    await expect(page.locator('[data-live-tile="stars"]')).toBeHidden();
+    await expect(page.locator('[data-stat="demos"]')).toHaveText('7');
   });
 });
 
@@ -73,6 +109,73 @@ test.describe('case dialog', () => {
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
     await expect(page.locator('html')).not.toHaveClass(/is-locked/);
+  });
+
+  test('opens from the card itself and not from links inside', async ({ page }) => {
+    await page.goto('/');
+    const dialog = page.locator('#case');
+
+    await page.locator('[data-project="finance"] h3').click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('#case-title')).toHaveText('Finance Dashboard');
+    await page.keyboard.press('Escape');
+
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.locator('[data-project="racing"] .btn-primary').click()
+    ]);
+    await popup.close();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('pages through the screenshots with buttons, arrows and dots', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-project="racing"] h3').click();
+
+    const shot = page.locator('.case-shot');
+    const dots = page.locator('.case-dots button');
+    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
+    await expect(dots).toHaveCount(4);
+    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+    await expect(shot).toHaveAttribute('alt', /TV camera/);
+
+    await page.keyboard.press('ArrowRight');
+    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-2.webp');
+    await expect(shot).toHaveAttribute('alt', /Garage/);
+
+    await page.locator('.case-prev').click();
+    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
+
+    await dots.nth(3).click();
+    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-4.webp');
+    await expect(dots.nth(3)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('keeps the contact block still when the email is copied', async ({
+    page,
+    context,
+    browserName
+  }) => {
+    test.skip(browserName !== 'chromium', 'Clipboard permissions are only exposed in Chromium');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+
+    await page.goto('/');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    const metrics = () =>
+      page.evaluate(() => {
+        const contact = document.querySelector('#contact').getBoundingClientRect();
+        const status = document.querySelector('.copy-status').getBoundingClientRect();
+        return {
+          statusTop: Math.round(status.top - contact.top),
+          statusHeight: Math.round(status.height),
+          contactHeight: Math.round(contact.height),
+        };
+      });
+
+    const before = await metrics();
+    await page.locator('[data-action="copy-email"]').click();
+    await expect(page.locator('.copy-status')).toHaveText('Email copied');
+    expect(await metrics()).toEqual(before);
   });
 
   test('closes on a click outside the window', async ({ page }) => {

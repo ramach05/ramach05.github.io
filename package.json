@@ -7,6 +7,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs 4321",
     "build:ru": "node scripts/build-ru.mjs",
+    "stats": "node scripts/github-stats.mjs",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "lighthouse": "lhci autorun"

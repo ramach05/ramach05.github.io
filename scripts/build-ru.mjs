@@ -7,19 +7,19 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const META_RU = {
-  title: 'Roman Kovalenko — Старший фулстек-разработчик',
+  title: 'Roman Kovalenko — Senior фулстек-инженер',
   description:
-    'Старший фулстек-разработчик. Семь живых демо на React, Angular, Vue и Next.js: типизированные, покрытые тестами приложения прямо в браузере.',
-  ogTitle: 'Roman Kovalenko — Старший фулстек-разработчик',
-  ogAlt: 'Roman Kovalenko, старший фулстек-разработчик',
-  jobTitle: 'Старший фулстек-разработчик'
+    'Senior фулстек-инженер, больше пяти лет в продуктовых командах. Семь живых демо на React, Angular, Vue и Next.js: типизированные, покрытые тестами приложения прямо в браузере.',
+  ogTitle: 'Roman Kovalenko — Senior фулстек-инженер',
+  ogAlt: 'Roman Kovalenko, senior фулстек-инженер',
+  jobTitle: 'Senior фулстек-инженер'
 };
 
 const LANGUAGE_LINK_RU = `          <a
             class="control"
             href="/"
             hreflang="en"
-            aria-label="Switch language to English"
+            lang="en"
           >
             <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
               <rect width="60" height="40" fill="#012169" />
@@ -30,7 +30,7 @@ const LANGUAGE_LINK_RU = `          <a
               <rect x="27" width="6" height="40" fill="#c8102e" />
               <rect y="17" width="60" height="6" fill="#c8102e" />
             </svg>
-            <span lang="en">English</span>
+            <span>English</span>
           </a>`;
 
 /** Достаёт словарь сообщений из скрипта страницы. */
@@ -123,26 +123,26 @@ export function buildRu(html, dict = extractMessages(html)) {
   let out = html;
 
   out = replaceOnce(out, '<html lang="en" data-theme="dark" data-locale="en">', '<html lang="ru" data-theme="dark" data-locale="ru">');
-  out = replaceOnce(out, '<title>Roman Kovalenko — Senior Fullstack Developer</title>', `<title>${META_RU.title}</title>`);
+  out = replaceOnce(out, '<title>Roman Kovalenko — Senior Fullstack Engineer</title>', `<title>${META_RU.title}</title>`);
   out = replaceOnce(
     out,
-    'content="Senior fullstack developer. Seven live demos of typed, tested web apps built with React, Angular, Vue and Next.js, all running in the browser."',
+    'content="Senior fullstack engineer, 5+ years in product teams. Seven live demos of typed, tested web apps on React, Angular, Vue and Next.js, all running in the browser."',
     `content="${META_RU.description}"`
   );
   out = replaceOnce(out, '<link rel="canonical" href="https://ramach05.github.io/" />', '<link rel="canonical" href="https://ramach05.github.io/ru/" />');
   out = replaceOnce(out, 'content="https://ramach05.github.io/"', 'content="https://ramach05.github.io/ru/"');
-  out = replaceOnce(out, '<meta property="og:title" content="Roman Kovalenko — Senior Fullstack Developer" />', `<meta property="og:title" content="${META_RU.ogTitle}" />`);
+  out = replaceOnce(out, '<meta property="og:title" content="Roman Kovalenko — Senior Fullstack Engineer" />', `<meta property="og:title" content="${META_RU.ogTitle}" />`);
   out = replaceOnce(
     out,
-    'content="Seven live demos of typed, tested web apps: 3D racing, finance dashboard, service desk, todo, catalog, withdrawals and a fitness landing page."',
+    'content="Seven live demos of typed, tested web apps: 3D racing, a finance dashboard, a service desk, a todo app, a catalog, a withdrawal flow and a fitness landing page."',
     `content="${ru['meta.ogDescription'] || META_RU.description}"`
   );
-  out = replaceOnce(out, 'content="Roman Kovalenko, senior fullstack developer"', `content="${META_RU.ogAlt}"`);
+  out = replaceOnce(out, 'content="Roman Kovalenko, senior fullstack engineer"', `content="${META_RU.ogAlt}"`);
 
-  out = replaceOnce(out, '"jobTitle": "Senior Fullstack Developer"', `"jobTitle": "${META_RU.jobTitle}"`);
+  out = replaceOnce(out, '"jobTitle": "Senior Fullstack Engineer"', `"jobTitle": "${META_RU.jobTitle}"`);
   out = replaceOnce(out, '"url": "https://ramach05.github.io/"', '"url": "https://ramach05.github.io/ru/"');
 
-  const languageLink = /<a\s+class="control"\s+href="\/ru\/"[\s\S]*?<\/a>/;
+  const languageLink = /<a class="control" href="\/ru\/" hreflang="ru" lang="ru">[\s\S]*?<\/a>/;
   if (!languageLink.test(out)) {
     throw new Error('language link not found');
   }

@@ -19,10 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Refresh the GitHub numbers
+        continue-on-error: true
+        run: node scripts/github-stats.mjs
       - name: Collect the site
         run: |
           mkdir -p dist
-          rsync -a index.html 404.html robots.txt sitemap.xml og.png favicon.ico favicon.svg dist/
+          rsync -a index.html 404.html robots.txt sitemap.xml og.png favicon.svg apple-touch-icon.png github.json dist/
           rsync -a previews/ dist/previews/
           rsync -a ru/ dist/ru/
       - uses: actions/configure-pages@v6
