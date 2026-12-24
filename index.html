@@ -1111,10 +1111,16 @@
         transition: opacity 0.25s var(--ease);
       }
 
-      /* Вертикальные скриншоты показываем сверху, а не полоской в центре. */
-      .case-shot[data-fit='cover'] {
-        object-fit: cover;
-        object-position: top center;
+      /* Вертикальные кадры показываем целиком в высокой рамке, без растяжения. */
+      .case-media[data-orientation='portrait'] {
+        height: min(70vh, 600px);
+        aspect-ratio: auto;
+      }
+
+      .case-media[data-orientation='portrait'] .case-shot {
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: contain;
       }
 
       .case-shot.is-loaded {
@@ -3103,41 +3109,48 @@
         // Кадры для окна кейса: по три-четыре штуки из каждого репозитория.
         var caseGallery = {
           racing: [
-            '/previews/gallery/racing-1.webp',
-            '/previews/gallery/racing-2.webp',
-            '/previews/gallery/racing-3.webp',
-            '/previews/gallery/racing-4.webp',
+            { src: '/previews/racing-800.webp', alt: 'shot.racing' },
+            { src: '/previews/gallery/racing-1.webp', alt: 'shot.racing.g1' },
+            { src: '/previews/gallery/racing-2.webp', alt: 'shot.racing.g2' },
+            { src: '/previews/gallery/racing-3.webp', alt: 'shot.racing.g3' },
+            { src: '/previews/gallery/racing-4.webp', alt: 'shot.racing.g4' },
           ],
           finance: [
-            '/previews/gallery/finance-1.webp',
-            '/previews/gallery/finance-2.webp',
-            '/previews/gallery/finance-3.webp',
-            '/previews/gallery/finance-4.webp',
+            { src: '/previews/finance-800.webp', alt: 'shot.finance' },
+            { src: '/previews/gallery/finance-1.webp', alt: 'shot.finance.g1' },
+            { src: '/previews/gallery/finance-2.webp', alt: 'shot.finance.g2' },
+            { src: '/previews/gallery/finance-3.webp', alt: 'shot.finance.g3' },
+            { src: '/previews/gallery/finance-4.webp', alt: 'shot.finance.g4' },
           ],
           desk: [
-            '/previews/gallery/desk-1.webp',
-            '/previews/gallery/desk-2.webp',
-            '/previews/gallery/desk-3.webp',
+            { src: '/previews/desk-800.webp', alt: 'shot.desk' },
+            { src: '/previews/gallery/desk-1.webp', alt: 'shot.desk.g1' },
+            { src: '/previews/gallery/desk-2.webp', alt: 'shot.desk.g2' },
+            { src: '/previews/gallery/desk-3.webp', alt: 'shot.desk.g3' },
           ],
           withdraw: [
-            '/previews/gallery/withdraw-1.webp',
-            '/previews/gallery/withdraw-2.webp',
-            '/previews/gallery/withdraw-3.webp',
+            { src: '/previews/withdraw-800.webp', alt: 'shot.withdraw' },
+            { src: '/previews/gallery/withdraw-1.webp', alt: 'shot.withdraw.g1' },
+            { src: '/previews/gallery/withdraw-2.webp', alt: 'shot.withdraw.g2' },
+            { src: '/previews/gallery/withdraw-3.webp', alt: 'shot.withdraw.g3', portrait: true },
           ],
           catalog: [
-            '/previews/gallery/catalog-1.webp',
-            '/previews/gallery/catalog-2.webp',
-            '/previews/gallery/catalog-3.webp',
+            { src: '/previews/catalog-800.webp', alt: 'shot.catalog' },
+            { src: '/previews/gallery/catalog-1.webp', alt: 'shot.catalog.g1' },
+            { src: '/previews/gallery/catalog-2.webp', alt: 'shot.catalog.g2' },
+            { src: '/previews/gallery/catalog-3.webp', alt: 'shot.catalog.g3', portrait: true },
           ],
           todo: [
-            '/previews/gallery/todo-1.webp',
-            '/previews/gallery/todo-2.webp',
-            '/previews/gallery/todo-3.webp',
+            { src: '/previews/todo-800.webp', alt: 'shot.todo' },
+            { src: '/previews/gallery/todo-1.webp', alt: 'shot.todo.g1' },
+            { src: '/previews/gallery/todo-2.webp', alt: 'shot.todo.g2' },
+            { src: '/previews/gallery/todo-3.webp', alt: 'shot.todo.g3' },
           ],
           tariffs: [
-            '/previews/gallery/tariffs-1.webp',
-            '/previews/gallery/tariffs-2.webp',
-            '/previews/gallery/tariffs-3.webp',
+            { src: '/previews/tariffs-800.webp', alt: 'shot.tariffs' },
+            { src: '/previews/gallery/tariffs-1.webp', alt: 'shot.tariffs.g1' },
+            { src: '/previews/gallery/tariffs-2.webp', alt: 'shot.tariffs.g2', portrait: true },
+            { src: '/previews/gallery/tariffs-3.webp', alt: 'shot.tariffs.g3', portrait: true },
           ],
         };
 
@@ -3151,13 +3164,6 @@
         var openCaseKey = null;
         var galleryIndex = 0;
 
-        // Вертикальные кадры мобильных экранов обрезаем сверху, остальные вписываем целиком.
-        var casePortrait = {
-          withdraw: [2],
-          catalog: [2],
-          tariffs: [1, 2],
-        };
-
         function galleryItems() {
           return caseGallery[openCaseKey] || [];
         }
@@ -3169,14 +3175,14 @@
           }
           var dict = messages[state.locale];
           var index = Math.min(galleryIndex, items.length - 1);
-          var alt = dict['shot.' + openCaseKey + '.g' + (index + 1)] || '';
+          var item = items[index];
+          var alt = dict[item.alt] || '';
 
           caseShot.classList.remove('is-loaded');
           caseMedia.classList.remove('is-loaded');
           caseShot.alt = alt;
-          caseShot.dataset.fit =
-            (casePortrait[openCaseKey] || []).indexOf(index) !== -1 ? 'cover' : 'contain';
-          caseShot.src = items[index];
+          caseMedia.dataset.orientation = item.portrait ? 'portrait' : 'landscape';
+          caseShot.src = item.src;
           // Готовый кадр из кеша не шлет load, поэтому проверяем сразу.
           if (caseShot.complete && caseShot.naturalWidth) {
             caseShot.classList.add('is-loaded');
@@ -3184,9 +3190,9 @@
           }
 
           // Соседний кадр качаем заранее, чтобы листание не ждало сеть.
-          var nextSrc = items[(index + 1) % items.length];
-          if (nextSrc && nextSrc !== items[index]) {
-            new Image().src = nextSrc;
+          var nextItem = items[(index + 1) % items.length];
+          if (nextItem && nextItem.src !== item.src) {
+            new Image().src = nextItem.src;
           }
 
           if (casePrev) {
@@ -3203,10 +3209,10 @@
           if (items.length < 2) {
             return;
           }
-          items.forEach(function (src, dotIndex) {
+          items.forEach(function (dotItem, dotIndex) {
             var dot = document.createElement('button');
             dot.type = 'button';
-            dot.setAttribute('aria-label', dict['shot.' + openCaseKey + '.g' + (dotIndex + 1)] || '');
+            dot.setAttribute('aria-label', dict[dotItem.alt] || '');
             dot.setAttribute('aria-current', String(dotIndex === index));
             dot.addEventListener('click', function () {
               galleryIndex = dotIndex;
@@ -3644,7 +3650,7 @@
         var context = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 
         if (canvas && context) {
-          var pixelBudget = 6200000;
+          var pixelBudget = 12000000;
           var levels = 6;
           var dpr = 1;
           var width = 0;
@@ -3657,7 +3663,7 @@
           var idle = 0;
           var dprCheck = 0;
           var palette = {};
-          var heroOnScreen = true;
+
 
           function readPalette() {
             var styles = getComputedStyle(root);
@@ -3689,10 +3695,12 @@
           }
 
           function idealDpr() {
-            var raw = window.devicePixelRatio || 1;
+            // Pinch-zoom не меняет devicePixelRatio, поэтому домножаем его на масштаб.
+            var zoom = (window.visualViewport && window.visualViewport.scale) || 1;
+            var raw = (window.devicePixelRatio || 1) * zoom;
             var budget = Math.sqrt(pixelBudget / Math.max(1, width * height));
             // Зум браузера меняет DPR при том же CSS-размере: считаем заново на каждый resize.
-            return Math.max(1, Math.min(raw, 3, budget));
+            return Math.max(1, Math.min(raw, 4, budget));
           }
 
           function resize() {
@@ -3888,7 +3896,7 @@
           }
 
           function start() {
-            if (!frameId && !reduced.matches && heroOnScreen) {
+            if (!frameId && !reduced.matches) {
               if (Math.abs(idealDpr() - dpr) > 0.01) {
                 resize();
                 draw();
@@ -3910,22 +3918,6 @@
           draw();
           canvas.classList.add('is-ready');
           start();
-
-          // Кадры нужны только пока первый экран на виду: дальше канвас спит.
-          var hero = document.querySelector('.hero');
-          if (hero && 'IntersectionObserver' in window) {
-            new IntersectionObserver(
-              function (entries) {
-                heroOnScreen = entries[0].isIntersecting;
-                if (heroOnScreen) {
-                  start();
-                } else {
-                  stop();
-                }
-              },
-              { threshold: 0 },
-            ).observe(hero);
-          }
 
           var resizeTimer = 0;
           window.addEventListener(
@@ -3962,6 +3954,25 @@
             }
           }
           watchResolution();
+
+          var zoomFrame = 0;
+          function onZoom() {
+            if (zoomFrame) {
+              return;
+            }
+            zoomFrame = requestAnimationFrame(function () {
+              zoomFrame = 0;
+              if (Math.abs(idealDpr() - dpr) > 0.01) {
+                resize();
+                draw();
+              }
+            });
+          }
+
+          if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', onZoom, { passive: true });
+            window.visualViewport.addEventListener('scroll', onZoom, { passive: true });
+          }
 
           window.addEventListener(
             'pointermove',

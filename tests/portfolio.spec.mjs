@@ -134,21 +134,44 @@ test.describe('case dialog', () => {
 
     const shot = page.locator('.case-shot');
     const dots = page.locator('.case-dots button');
-    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
-    await expect(dots).toHaveCount(4);
+    // Первый кадр это превью из карточки, дальше кадры из репозитория.
+    await expect(shot).toHaveAttribute('src', '/previews/racing-800.webp');
+    await expect(dots).toHaveCount(5);
     await expect(dots.first()).toHaveAttribute('aria-current', 'true');
-    await expect(shot).toHaveAttribute('alt', /TV camera/);
+    await expect(shot).toHaveAttribute('alt', /Night City track/);
 
     await page.keyboard.press('ArrowRight');
-    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-2.webp');
-    await expect(shot).toHaveAttribute('alt', /Garage/);
+    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
+    await expect(shot).toHaveAttribute('alt', /TV camera/);
 
     await page.locator('.case-prev').click();
-    await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
+    await expect(shot).toHaveAttribute('src', '/previews/racing-800.webp');
 
-    await dots.nth(3).click();
+    await dots.nth(4).click();
     await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-4.webp');
-    await expect(dots.nth(3)).toHaveAttribute('aria-current', 'true');
+    await expect(dots.nth(4)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('gives vertical screenshots a tall frame instead of stretching them', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-project="tariffs"] h3').click();
+
+    const media = page.locator('.case-media');
+    await expect(media).toHaveAttribute('data-orientation', 'landscape');
+    const landscape = (await media.boundingBox()).height;
+
+    await page.locator('.case-dots button').last().click();
+    await expect(media).toHaveAttribute('data-orientation', 'portrait');
+    await expect(page.locator('.case-shot')).toHaveAttribute(
+      'src',
+      '/previews/gallery/tariffs-3.webp'
+    );
+
+    const portrait = (await media.boundingBox()).height;
+    expect(portrait).toBeGreaterThan(landscape + 50);
+    expect(await page.locator('.case-shot').evaluate((node) => getComputedStyle(node).objectFit)).toBe(
+      'contain'
+    );
   });
 
   test('keeps the contact block still when the email is copied', async ({
