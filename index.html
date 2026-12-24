@@ -1841,7 +1841,7 @@
                 sizes="(max-width: 720px) calc(100vw - 72px), 360px"
                 width="800"
                 height="500"
-                alt="Finance dashboard: balance cards, an income and expense chart and the latest transactions"
+                alt="Markets page with official currency rates, an indexed chart and a correlation matrix"
                 data-i18n-alt="shot.finance"
                 loading="lazy"
                 decoding="async"
@@ -1865,14 +1865,16 @@
             </div>
             <h3>Finance Dashboard</h3>
             <p data-i18n="finance.text">
-              Corporate finance cabinet: an Angular shell with two micro-frontends, hand-written D3
-              charts, an operations table and savings goals. Zoneless signals, no NgRx.
+              Corporate finance cabinet: an Angular shell with two micro-frontends, six hand-written
+              charts, live CBR and CoinGecko rates with an offline snapshot, an operations table and
+              savings goals. Zoneless signals, no NgRx.
             </p>
             <ul class="tags">
               <li>Angular 22</li>
               <li>Native Federation</li>
               <li>D3</li>
               <li>TypeScript</li>
+              <li>Live data</li>
             </ul>
             <div class="actions">
               <a
@@ -2590,7 +2592,7 @@
               'Time-trial racer in the browser: three tracks, a five-car garage, Rapier physics and a leaderboard per track. Sound is synthesised at runtime, so the build carries no audio files.',
             'racing.hint': 'login: demo / demo1234',
             'finance.text':
-              'Finance cabinet: an Angular shell with two micro-frontends, D3 charts written by hand, an operations table and savings goals. Signals without Zone.js and without NgRx.',
+              'Finance cabinet: an Angular shell with two micro-frontends, six hand-written charts, live CBR and CoinGecko rates with an offline snapshot, an operations table and savings goals. Signals without Zone.js and without NgRx.',
             'desk.text':
               'Help desk: a ticket queue with filters, SLA badges, comments and status changes. Roles come from API guards all the way to the UI, updates arrive over socket.io.',
             'desk.hint': 'login: agent@demo.test',
@@ -2608,7 +2610,7 @@
             'shot.racing':
               'Night City track in the 3D racer: neon signs, the car on the start straight and the timing HUD',
             'shot.finance':
-              'Finance dashboard: balance cards, an income and expense chart and the latest transactions',
+              'Markets page with official currency rates, an indexed chart and a correlation matrix',
             'shot.desk':
               'Ticket queue in the service desk: SLA badges, priorities, categories and assignees',
             'shot.todo': 'Todo list with drag handles, filters and a checkmark on completed tasks',
@@ -2625,7 +2627,7 @@
             'shot.finance.g1': 'Cash flow analytics with a bar chart by month',
             'shot.finance.g2': 'Operations table with filters and categories',
             'shot.finance.g3': 'Transfer dialog with amount, accounts and confirmation',
-            'shot.finance.g4': 'The same dashboard in the dark theme',
+            'shot.finance.g4': 'Currency rates and the indexed chart in the dark theme',
             'shot.desk.g1': 'Ticket card with comments, status change and the SLA timer',
             'shot.desk.g2': 'Agent dashboard with queue counters',
             'shot.desk.g3': 'Agent sign-in screen',
@@ -2684,15 +2686,15 @@
             'case.racing.tests': '572 unit + 5 e2e',
             'case.finance.kicker': 'Enterprise · Angular',
             'case.finance.lead':
-              'A finance cabinet split into micro-frontends that ship independently.',
+              'A finance cabinet split into micro-frontends that ship independently, plus a markets page fed by public data with a committed fallback.',
             'case.finance.p1':
-              'Native Federation on Nx: a shell, two remote apps and library boundaries enforced by lint.',
+              'Native Federation on Nx: a shell, two remote apps and lint-enforced library boundaries. After login the shell prefetches both remotes, so the first click takes about 0.1 s.',
             'case.finance.p2':
-              'Zoneless Angular on signals only, no NgRx; the charts are written on D3 rather than taken from a chart library.',
+              'Zoneless Angular on signals only, no NgRx; six chart widgets are written on D3 instead of a chart library, from candles to a correlation heatmap.',
             'case.finance.p3':
-              'Money stays in integer minor units from a Postgres row to a table cell, and CI fails when the OpenAPI contract drifts.',
+              'CBR rates, jsDelivr history and CoinGecko candles are cached and fall back to a snapshot; money stays in integer minor units and CI fails on OpenAPI drift.',
             'case.finance.role': 'Shell, both remotes, API',
-            'case.finance.tests': '100 unit + 8 e2e',
+            'case.finance.tests': '125 unit + 20 e2e',
             'case.desk.kicker': 'Help desk · Nuxt and Nest',
             'case.desk.lead':
               'A ticket queue where the SLA clock is a server entity, not a badge painted by the UI.',
@@ -2785,7 +2787,7 @@
               'Гонка на время в браузере: три трассы, гараж на пять машин, физика Rapier и лидерборд по каждой трассе. Звук синтезируется на ходу, поэтому в сборке нет аудиофайлов.',
             'racing.hint': 'логин: demo / demo1234',
             'finance.text':
-              'Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, графики на D3, таблица операций и цели накоплений. Сигналы без Zone.js и без NgRx.',
+              'Финансовый кабинет: Angular-оболочка с двумя микрофронтендами, шесть самописных графиков, живые курсы ЦБ и CoinGecko с офлайн-снимком, таблица операций и цели накоплений. Сигналы без Zone.js и без NgRx.',
             'desk.text':
               'Техподдержка: очередь заявок с фильтрами, метками SLA, комментариями и сменой статусов. Права идут из API до интерфейса, обновления приходят по socket.io.',
             'desk.hint': 'логин: agent@demo.test',
@@ -2803,7 +2805,7 @@
             'shot.racing':
               'Трасса Night City в 3D-гонке: неоновая подсветка, машина на стартовой прямой и таймер заезда',
             'shot.finance':
-              'Финансовый дашборд: карточки балансов, график доходов и расходов и последние операции',
+              'Страница валют: официальные курсы, график с индексом 100 и матрица корреляций',
             'shot.desk':
               'Очередь заявок в службе поддержки: метки SLA, приоритеты, категории и исполнители',
             'shot.todo': 'Список задач с ручками сортировки, фильтрами и отметками о выполнении',
@@ -2819,7 +2821,7 @@
             'shot.finance.g1': 'Аналитика денежного потока: столбчатый график по месяцам',
             'shot.finance.g2': 'Таблица операций с фильтрами и категориями',
             'shot.finance.g3': 'Диалог перевода: сумма, счета и подтверждение',
-            'shot.finance.g4': 'Тот же дашборд в тёмной теме',
+            'shot.finance.g4': 'Курсы валют и график с индексом 100 в тёмной теме',
             'shot.desk.g1': 'Карточка заявки с комментариями, сменой статуса и таймером SLA',
             'shot.desk.g2': 'Дашборд агента со счетчиками очереди',
             'shot.desk.g3': 'Экран входа агента',
@@ -2878,15 +2880,15 @@
             'case.racing.tests': '572 юнит + 5 e2e',
             'case.finance.kicker': 'Enterprise · Angular',
             'case.finance.lead':
-              'Финансовый кабинет, разложенный на микрофронтенды, которые выходят в прод отдельно.',
+              'Финансовый кабинет, разложенный на микрофронтенды, которые выходят в прод отдельно, и страница валют на публичных данных с сохранённым резервом.',
             'case.finance.p1':
-              'Native Federation на Nx: оболочка, два удалённых приложения и границы библиотек, закреплённые линтером.',
+              'Native Federation на Nx: оболочка, два удалённых приложения и границы библиотек, закреплённые линтером. После входа оболочка прогревает оба приложения, поэтому первый клик занимает около 0,1 с.',
             'case.finance.p2':
-              'Angular без Zone.js, только сигналы и без NgRx; графики написаны на D3, а не взяты из готовой библиотеки.',
+              'Angular без Zone.js, только сигналы и без NgRx; шесть виджетов графиков написаны на D3, а не взяты из готовой библиотеки: от свечей до матрицы корреляций.',
             'case.finance.p3':
-              'Деньги остаются целыми копейками от строки в Postgres до ячейки таблицы, а CI падает при расхождении OpenAPI-контракта.',
+              'Курсы ЦБ, история с jsDelivr и свечи CoinGecko кэшируются и заменяются снимком при сбое; деньги остаются целыми копейками, а CI падает при расхождении OpenAPI-контракта.',
             'case.finance.role': 'Оболочка, оба микрофронтенда, API',
-            'case.finance.tests': '100 юнит + 8 e2e',
+            'case.finance.tests': '125 юнит + 20 e2e',
             'case.desk.kicker': 'Техподдержка · Nuxt и Nest',
             'case.desk.lead':
               'Очередь заявок, в которой SLA считает сервер, а интерфейс только показывает состояние.',
