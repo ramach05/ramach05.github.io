@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Barbell">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#5b6cff" />
@@ -6,11 +6,6 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="15" fill="url(#bg)" />
-  <g fill="#ffffff">
-    <rect x="18" y="30" width="28" height="4" rx="2" />
-    <rect x="13" y="21.5" width="5.5" height="21" rx="2.5" />
-    <rect x="45.5" y="21.5" width="5.5" height="21" rx="2.5" />
-    <rect x="8" y="26" width="4.5" height="12" rx="2.1" />
-    <rect x="51.5" y="26" width="4.5" height="12" rx="2.1" />
-  </g>
+  <path d="M25 21 L17 32 L25 43" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M39 21 L47 32 L39 43" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -1583,7 +1583,29 @@
       <div class="bar-inner">
         <a class="brand" href="#top" aria-label="Roman Kovalenko">
           <svg viewBox="0 0 64 64" aria-hidden="true">
-            <use href="#emblem" />
+            <defs>
+              <linearGradient id="brand-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5b6cff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="15" fill="url(#brand-bg)" />
+            <path
+              d="M25 21 L17 32 L25 43"
+              fill="none"
+              stroke="#fff"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M39 21 L47 32 L39 43"
+              fill="none"
+              stroke="#fff"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
           <span class="brand-text">
             <strong>Roman Kovalenko</strong>
@@ -1766,7 +1788,18 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-racing" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#141118" />
+                    <stop offset="1" stop-color="#050507" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-racing)" />
+                <polygon points="10,40 23,21 41,21 54,40" fill="#f5d547" />
+                <circle cx="21" cy="42.5" r="6.5" fill="#2ee6ff" />
+                <circle cx="43" cy="42.5" r="6.5" fill="#2ee6ff" />
+              </svg>
               <span class="chip chip-code" data-i18n="racing.hint">логин: demo / demo1234</span>
             </div>
             <h3>3D Web Racing Platform</h3>
@@ -1828,7 +1861,18 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-finance" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1d4ed8" />
+                    <stop offset="1" stop-color="#0ea5e9" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-finance)" />
+                <rect x="16" y="36" width="7" height="14" rx="2.5" fill="#fff" />
+                <rect x="28.5" y="28" width="7" height="22" rx="2.5" fill="#fff" />
+                <rect x="41" y="19" width="7" height="31" rx="2.5" fill="#fff" />
+              </svg>
               <span class="chip chip-code">email + DemoPass123!</span>
             </div>
             <h3>Finance Dashboard</h3>
@@ -1890,7 +1934,17 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-desk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0ea5e9" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-desk)" />
+                <rect x="13" y="15" width="38" height="27" rx="9" fill="#fff" />
+                <polygon points="23,40 23,51 35,41" fill="#fff" />
+              </svg>
               <span class="chip chip-code" data-i18n="desk.hint">логин: agent@demo.test</span>
             </div>
             <h3>IT Service Desk</h3>
@@ -1952,7 +2006,20 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-withdraw" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#10b981" />
+                    <stop offset="1" stop-color="#047857" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-withdraw)" />
+                <polygon
+                  points="32,13 44,28 37,28 37,44 27,44 27,28 20,28"
+                  fill="#fff"
+                />
+                <rect x="20" y="49" width="24" height="6" rx="3" fill="#fff" />
+              </svg>
               <span class="chip" data-i18n="common.noLogin">без входа</span>
             </div>
             <h3>Withdraw Page</h3>
@@ -2014,7 +2081,19 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-catalog" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#242edb" />
+                    <stop offset="1" stop-color="#6d5bff" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-catalog)" />
+                <rect x="15" y="15" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="35" y="15" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="15" y="35" width="14" height="14" rx="4" fill="#fff" />
+                <rect x="35" y="35" width="14" height="14" rx="4" fill="#fff" />
+              </svg>
               <span class="chip chip-code" data-i18n="catalog.hint">логин: emilys / emilyspass</span>
             </div>
             <h3>Product Catalog</h3>
@@ -2076,7 +2155,23 @@
             </div>
 
             <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem" /></svg>
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-todo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0d9488" />
+                    <stop offset="1" stop-color="#22c55e" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-todo)" />
+                <path
+                  d="M17 33 L28 44 L47 21"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
               <span class="chip" data-i18n="common.signedIn">вход выполнен</span>
             </div>
             <h3>Beautiful Todo</h3>
@@ -2577,7 +2672,7 @@
             'case.next': 'Следующий кадр',
             'case.role': 'Моя роль',
             'case.tests': 'Тесты',
-            'case.racing.kicker': 'Браузерная игра',
+            'case.racing.kicker': 'Браузерная игра · WebGL',
             'case.racing.lead':
               'Гонка на время, которая живёт статической сборкой: физика в WASM, сервера в игровом цикле нет.',
             'case.racing.p1':

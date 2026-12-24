@@ -225,6 +225,20 @@ test.describe('content and metadata', () => {
     expect(unnamed).toEqual([]);
   });
 
+  test('gives every demo its own emblem and keeps the barbell for fitness', async ({ page }) => {
+    await page.goto('/');
+
+    const emblems = await page.evaluate(() =>
+      [...document.querySelectorAll('.card .emblem')].map((node) => node.innerHTML.trim())
+    );
+    expect(emblems).toHaveLength(7);
+    expect(new Set(emblems).size).toBe(7);
+    await expect(page.locator('[data-project="tariffs"] .emblem use')).toHaveAttribute(
+      'href',
+      '#emblem'
+    );
+  });
+
   test('fits the viewport and describes every preview', async ({ page }) => {
     await page.goto('/');
 
