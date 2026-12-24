@@ -29,8 +29,6 @@ const repos = await reposResponse.json();
 const payload = {
   repos: profile.public_repos,
   stars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0),
-  pushedAt: repos.reduce((latest, repo) => (repo.pushed_at > latest ? repo.pushed_at : latest), ''),
-  updatedAt: new Date().toISOString(),
 };
 
 writeFileSync(join(root, 'github.json'), JSON.stringify(payload, null, 2) + '\n');
