@@ -184,12 +184,11 @@ test.describe('case dialog', () => {
       const shot = page.locator('.case-shot');
       await expect(shot).toHaveAttribute('src', `/previews/${key}-800.webp`);
 
-      const dots = page.locator('.case-dots button');
-      const frames = await dots.count();
+      const frames = await page.locator('.case-dots button').count();
       const sources = [];
-      for (let index = 0; index < frames; index += 1) {
-        await dots.nth(index).click();
+      for (let step = 0; step < frames; step += 1) {
         sources.push(await shot.getAttribute('src'));
+        await page.keyboard.press('ArrowRight');
       }
       expect(new Set(sources).size).toBe(frames);
       await page.keyboard.press('Escape');
