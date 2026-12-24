@@ -142,7 +142,7 @@ test.describe('case dialog', () => {
 
     await page.keyboard.press('ArrowRight');
     await expect(shot).toHaveAttribute('src', '/previews/gallery/racing-1.webp');
-    await expect(shot).toHaveAttribute('alt', /TV camera/);
+    await expect(shot).toHaveAttribute('alt', /Coastal Oval/);
 
     await page.locator('.case-prev').click();
     await expect(shot).toHaveAttribute('src', '/previews/racing-800.webp');
@@ -152,26 +152,49 @@ test.describe('case dialog', () => {
     await expect(dots.nth(4)).toHaveAttribute('aria-current', 'true');
   });
 
-  test('gives vertical screenshots a tall frame instead of stretching them', async ({ page }) => {
+  test('keeps the frame and the dialog still on a phone screenshot', async ({ page }) => {
     await page.goto('/');
     await page.locator('[data-project="tariffs"] h3').click();
 
     const media = page.locator('.case-media');
-    await expect(media).toHaveAttribute('data-orientation', 'landscape');
-    const landscape = (await media.boundingBox()).height;
+    await expect(page.locator('.case-dots button')).toHaveCount(2);
+    // Ждем конец анимации окна: она масштабирует рамку и мешает замеру.
+    await page
+      .locator('#case')
+      .evaluate((node) => Promise.all(node.getAnimations().map((item) => item.finished)));
+    const before = await media.boundingBox();
 
     await page.locator('.case-dots button').last().click();
-    await expect(media).toHaveAttribute('data-orientation', 'portrait');
     await expect(page.locator('.case-shot')).toHaveAttribute(
       'src',
-      '/previews/gallery/tariffs-3.webp'
+      '/previews/gallery/tariffs-1.webp'
     );
 
-    const portrait = (await media.boundingBox()).height;
-    expect(portrait).toBeGreaterThan(landscape + 50);
-    expect(await page.locator('.case-shot').evaluate((node) => getComputedStyle(node).objectFit)).toBe(
-      'contain'
-    );
+    const after = await media.boundingBox();
+    expect(Math.abs(after.height - before.height)).toBeLessThan(2);
+    expect(after.width / after.height).toBeCloseTo(16 / 10, 1);
+  });
+
+  test('starts every gallery with the card preview and never repeats it', async ({ page }) => {
+    await page.goto('/');
+    const keys = ['racing', 'finance', 'desk', 'withdraw', 'catalog', 'todo', 'tariffs'];
+
+    for (const key of keys) {
+      await page.locator(`[data-project="${key}"] h3`).click();
+      const shot = page.locator('.case-shot');
+      await expect(shot).toHaveAttribute('src', `/previews/${key}-800.webp`);
+
+      const dots = page.locator('.case-dots button');
+      const frames = await dots.count();
+      const sources = [];
+      for (let index = 0; index < frames; index += 1) {
+        await dots.nth(index).click();
+        sources.push(await shot.getAttribute('src'));
+      }
+      expect(new Set(sources).size).toBe(frames);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#case')).toBeHidden();
+    }
   });
 
   test('keeps the contact block still when the email is copied', async ({

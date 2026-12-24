@@ -104,6 +104,7 @@
         --bg: #07080c;
         --bg-veil: rgba(7, 8, 12, 0.72);
         --surface: #0e1118;
+        --surface-veil: rgba(14, 17, 24, 0.45);
         --surface-2: #131726;
         --border: #1e2330;
         --border-strong: #2c3446;
@@ -118,6 +119,7 @@
         --bg: #f6f7fb;
         --bg-veil: rgba(246, 247, 251, 0.78);
         --surface: #ffffff;
+        --surface-veil: rgba(255, 255, 255, 0.58);
         --surface-2: #f1f3fa;
         --border: #e3e7f0;
         --border-strong: #ccd4e3;
@@ -497,7 +499,7 @@
         align-items: center;
         gap: 9px;
         padding: 6px 14px 6px 11px;
-        margin-bottom: 26px;
+        margin-top: 16px;
         font-size: 12.5px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -930,9 +932,11 @@
         padding: 18px 20px;
         font-size: 14px;
         color: var(--muted);
-        background: var(--surface);
+        background: var(--surface-veil);
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
       }
 
       .note svg {
@@ -1028,6 +1032,7 @@
         box-shadow: var(--shadow);
         overflow: auto;
         overscroll-behavior: contain;
+        scrollbar-gutter: stable;
       }
 
       .case::backdrop {
@@ -1109,18 +1114,6 @@
         background: var(--surface-2);
         opacity: 0;
         transition: opacity 0.25s var(--ease);
-      }
-
-      /* Вертикальные кадры показываем целиком в высокой рамке, без растяжения. */
-      .case-media[data-orientation='portrait'] {
-        height: min(70vh, 600px);
-        aspect-ratio: auto;
-      }
-
-      .case-media[data-orientation='portrait'] .case-shot {
-        height: 100%;
-        aspect-ratio: auto;
-        object-fit: contain;
       }
 
       .case-shot.is-loaded {
@@ -1407,11 +1400,6 @@
           font-size: 13.5px;
         }
 
-        /* GitHub есть в первом экране, контактах и футере: в узкой шапке он лишний. */
-        .nav .nav-github {
-          display: none;
-        }
-
         .tools {
           margin-left: auto;
         }
@@ -1623,13 +1611,6 @@
           <a href="#projects" data-i18n="nav.projects">Демо</a>
           <a href="#approach" data-i18n="nav.stack">Принципы</a>
           <a href="#contact" data-i18n="nav.contact">Контакты</a>
-          <a
-            class="nav-github"
-            href="https://github.com/ramach05"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
         </nav>
 
         <div class="tools">
@@ -1673,11 +1654,11 @@
 
     <main id="top">
       <section class="hero">
+        <h1>Roman Kovalenko</h1>
         <p class="eyebrow">
           <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="hero.eyebrow">Открыт к senior-ролям, удалённо или гибрид</span>
+          <span data-i18n="hero.eyebrow">Открыт к senior-ролям</span>
         </p>
-        <h1>Roman Kovalenko</h1>
         <p class="tagline">
           <span data-i18n-html="hero.tagline"
             >Строю <em>интерфейсы, которые переживают прод</em>: типы от API до кнопки, тесты и нормальная скорость на недорогом телефоне.</span>
@@ -2516,7 +2497,7 @@
     <footer>
       <div class="footer-inner">
         <p data-i18n="footer.note">
-          Разметка, стили и скрипты написаны вручную: без фреймворка, без сборщика и без веб-шрифтов.
+          Сайт живёт на GitHub Pages: статический HTML, стили и немного JS. Без бэкенда, трекеров и веб-шрифтов.
         </p>
         <div class="footer-links">
           <a
@@ -2566,7 +2547,7 @@
             'nav.projects': 'Демо',
             'nav.stack': 'Принципы',
             'nav.contact': 'Контакты',
-            'hero.eyebrow': 'Открыт к senior-ролям, удалённо или гибрид',
+            'hero.eyebrow': 'Открыт к senior-ролям',
             'hero.tagline':
               'Строю <em>интерфейсы, которые переживают прод</em>: типы от API до кнопки, тесты и нормальная скорость на недорогом телефоне.',
             'hero.lead':
@@ -2621,30 +2602,26 @@
             'shot.withdraw':
               'Заполненная форма вывода средств: сумма, получатель, согласие и кнопка отправки',
             'shot.tariffs': 'Страница тарифов с таймером акции и четырьмя карточками планов',
-            'shot.racing.g1': 'Заезд с телекамеры: неоновая трасса Night City и панель времени',
-            'shot.racing.g2': 'Гараж с пятью машинами и их характеристиками',
-            'shot.racing.g3': 'Выбор трассы: три круга и лучшие результаты',
+            'shot.racing.g1': 'Coastal Oval с камеры погони: шоссе, конусы и панель круга',
+            'shot.racing.g2': 'Storm Eight с телекамеры: дождь над мостом',
+            'shot.racing.g3': 'Гараж с пятью машинами и их характеристиками',
             'shot.racing.g4': 'Таблица лидеров с лучшими кругами по трассам',
-            'shot.finance.g1':
-              'Дашборд с балансами, графиком доходов и расходов и последними операциями',
-            'shot.finance.g2': 'Аналитика денежного потока: столбчатый график по месяцам',
-            'shot.finance.g3': 'Таблица операций с фильтрами и категориями',
-            'shot.finance.g4': 'Диалог перевода: сумма, счета и подтверждение',
-            'shot.desk.g1': 'Очередь заявок с метками SLA, приоритетами и исполнителями',
-            'shot.desk.g2': 'Карточка заявки с комментариями, сменой статуса и таймером SLA',
-            'shot.desk.g3': 'Дашборд агента со счетчиками очереди',
-            'shot.withdraw.g1': 'Страница вывода с балансом и полем суммы',
-            'shot.withdraw.g2': 'Заполненная форма вывода: получатель и подтверждение',
-            'shot.withdraw.g3': 'Мобильное состояние ошибки с кнопкой повтора',
-            'shot.catalog.g1': 'Таблица товаров с поиском, сортировкой и пагинацией',
-            'shot.catalog.g2': 'Диалог добавления товара с заполненными полями',
-            'shot.catalog.g3': 'Экран входа с подсказками валидации',
-            'shot.todo.g1': 'Список задач с ручками сортировки и выполненными пунктами',
-            'shot.todo.g2': 'Экран статистики с графиками по дням',
-            'shot.todo.g3': 'Настройки темы и языка',
-            'shot.tariffs.g1': 'Десктопная страница тарифов с четырьмя планами и таймером акции',
-            'shot.tariffs.g2': 'Мобильное состояние таймера меньше тридцати секунд',
-            'shot.tariffs.g3': 'Мобильная страница после конца акции с полными ценами',
+            'shot.finance.g1': 'Аналитика денежного потока: столбчатый график по месяцам',
+            'shot.finance.g2': 'Таблица операций с фильтрами и категориями',
+            'shot.finance.g3': 'Диалог перевода: сумма, счета и подтверждение',
+            'shot.finance.g4': 'Тот же дашборд в тёмной теме',
+            'shot.desk.g1': 'Карточка заявки с комментариями, сменой статуса и таймером SLA',
+            'shot.desk.g2': 'Дашборд агента со счетчиками очереди',
+            'shot.desk.g3': 'Экран входа агента',
+            'shot.withdraw.g1': 'Пустая форма вывода с подсказками валидации',
+            'shot.withdraw.g2': 'Два состояния на телефоне: созданная заявка и ошибка запроса',
+            'shot.catalog.g1': 'Диалог добавления товара с заполненными полями',
+            'shot.catalog.g2': 'Два состояния на телефоне: экран входа и подсказки валидации',
+            'shot.todo.g1': 'Экран статистики с графиками по дням',
+            'shot.todo.g2': 'Настройки темы и языка',
+            'shot.todo.g3': 'Два состояния на телефоне: список задач и статистика',
+            'shot.tariffs.g1':
+              'Два состояния на телефоне: таймер меньше тридцати секунд и полные цены после акции',
             'note.text':
               '<b>Как это устроено:</b> демо — статические сборки на GitHub Pages. Внешнего бэкенда нет: API каждого приложения эмулируется в браузере, поэтому после перезагрузки данные возвращаются к исходным.',
             'approach.title': 'Принципы',
@@ -2667,7 +2644,7 @@
             'contact.copy': 'Скопировать',
             'contact.copied': 'Адрес скопирован',
             'footer.note':
-              'Разметка, стили и скрипты написаны вручную: без фреймворка, без сборщика и без веб-шрифтов.',
+              'Сайт живёт на GitHub Pages: статический HTML, стили и немного JS. Без бэкенда, трекеров и веб-шрифтов.',
             'footer.profile': 'Профиль на GitHub',
             'action.demo': 'Открыть демо',
             'action.code': 'Код',
@@ -2917,13 +2894,11 @@
             { src: '/previews/withdraw-800.webp', alt: 'shot.withdraw' },
             { src: '/previews/gallery/withdraw-1.webp', alt: 'shot.withdraw.g1' },
             { src: '/previews/gallery/withdraw-2.webp', alt: 'shot.withdraw.g2' },
-            { src: '/previews/gallery/withdraw-3.webp', alt: 'shot.withdraw.g3', portrait: true },
           ],
           catalog: [
             { src: '/previews/catalog-800.webp', alt: 'shot.catalog' },
             { src: '/previews/gallery/catalog-1.webp', alt: 'shot.catalog.g1' },
             { src: '/previews/gallery/catalog-2.webp', alt: 'shot.catalog.g2' },
-            { src: '/previews/gallery/catalog-3.webp', alt: 'shot.catalog.g3', portrait: true },
           ],
           todo: [
             { src: '/previews/todo-800.webp', alt: 'shot.todo' },
@@ -2934,8 +2909,6 @@
           tariffs: [
             { src: '/previews/tariffs-800.webp', alt: 'shot.tariffs' },
             { src: '/previews/gallery/tariffs-1.webp', alt: 'shot.tariffs.g1' },
-            { src: '/previews/gallery/tariffs-2.webp', alt: 'shot.tariffs.g2', portrait: true },
-            { src: '/previews/gallery/tariffs-3.webp', alt: 'shot.tariffs.g3', portrait: true },
           ],
         };
 
@@ -2966,7 +2939,6 @@
           caseShot.classList.remove('is-loaded');
           caseMedia.classList.remove('is-loaded');
           caseShot.alt = alt;
-          caseMedia.dataset.orientation = item.portrait ? 'portrait' : 'landscape';
           caseShot.src = item.src;
           // Готовый кадр из кеша не шлет load, поэтому проверяем сразу.
           if (caseShot.complete && caseShot.naturalWidth) {
@@ -3435,7 +3407,7 @@
         var context = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 
         if (canvas && context) {
-          var pixelBudget = 12000000;
+          var pixelBudget = 20000000;
           var levels = 6;
           var dpr = 1;
           var width = 0;
@@ -3448,6 +3420,9 @@
           var idle = 0;
           var dprCheck = 0;
           var palette = {};
+          var sprites = [];
+          var spriteSpan = 2.2;
+          var maxRadius = 2.3;
 
 
           function readPalette() {
@@ -3458,6 +3433,32 @@
               glow: styles.getPropertyValue('--fx-glow').trim(),
               light: state.theme === 'light',
             };
+            buildSprites();
+          }
+
+          function buildSprites() {
+            if (!palette.dot) {
+              return;
+            }
+            var box = Math.max(8, Math.ceil(maxRadius * spriteSpan * dpr));
+            var shades = [0.3, 0.42, 0.56];
+            var tint = palette.light ? 0.85 : 1;
+            sprites = shades.map(function (alpha) {
+              var layer = document.createElement('canvas');
+              layer.width = box;
+              layer.height = box;
+              var ctx = layer.getContext('2d');
+              var mid = box / 2;
+              var glow = ctx.createRadialGradient(mid, mid, 0, mid, mid, mid);
+              glow.addColorStop(0, 'rgba(' + palette.dot + ',' + (alpha * tint).toFixed(3) + ')');
+              glow.addColorStop(0.72, 'rgba(' + palette.dot + ',' + (alpha * tint).toFixed(3) + ')');
+              glow.addColorStop(1, 'rgba(' + palette.dot + ',0)');
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(mid, mid, mid, 0, Math.PI * 2);
+              ctx.fill();
+              return layer;
+            });
           }
 
           function makeDots(count) {
@@ -3476,7 +3477,7 @@
 
           function targetCount() {
             // Плотность постоянная: на большом экране точек больше, но не бесконечно.
-            return Math.round(Math.min(170, Math.max(34, (width * height) / 11000)));
+            return Math.round(Math.min(200, Math.max(40, (width * height) / 9000)));
           }
 
           function idealDpr() {
@@ -3485,7 +3486,7 @@
             var raw = (window.devicePixelRatio || 1) * zoom;
             var budget = Math.sqrt(pixelBudget / Math.max(1, width * height));
             // Зум браузера меняет DPR при том же CSS-размере: считаем заново на каждый resize.
-            return Math.max(1, Math.min(raw, 4, budget));
+            return Math.max(1, Math.min(raw, 6, budget));
           }
 
           function resize() {
@@ -3496,6 +3497,7 @@
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            buildSprites();
             if (dots.length !== targetCount()) {
               makeDots(targetCount());
             }
@@ -3600,25 +3602,16 @@
               context.fill();
             }
 
-            // Точки тоже тремя пачками: их прозрачность отличается не сильно.
-            var points = [null, null, null];
+            // Точки это спрайты: мягкий край читается лучше, чем жесткий круг.
             for (var n = 0; n < dots.length; n += 1) {
               var point = dots[n];
-              var shade = point.a > 0.58 ? 2 : point.a > 0.44 ? 1 : 0;
-              if (!points[shade]) {
-                points[shade] = new Path2D();
-              }
-              points[shade].moveTo(point.x + point.r, point.y);
-              points[shade].arc(point.x, point.y, point.r, 0, Math.PI * 2);
-            }
-            var shades = [0.3, 0.42, 0.56];
-            for (var shadeIndex = 0; shadeIndex < shades.length; shadeIndex += 1) {
-              if (!points[shadeIndex]) {
+              var pick = point.a > 0.58 ? 2 : point.a > 0.44 ? 1 : 0;
+              var sprite = sprites[pick];
+              if (!sprite) {
                 continue;
               }
-              context.fillStyle =
-                'rgba(' + palette.dot + ',' + (shades[shadeIndex] * baseAlpha).toFixed(3) + ')';
-              context.fill(points[shadeIndex]);
+              var span = point.r * spriteSpan;
+              context.drawImage(sprite, point.x - span / 2, point.y - span / 2, span, span);
             }
           }
 
