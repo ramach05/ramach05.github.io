@@ -14,7 +14,7 @@ test.describe('russian page', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page).toHaveTitle('Roman Kovalenko — Senior фулстек-инженер');
-    await expect(page.locator('.tagline')).toContainText('переживают прод');
+    await expect(page.locator('.tagline')).toContainText('живут на проде');
     await expect(page.locator('.nav a[href="#approach"]')).toHaveText('Принципы');
     await expect(page.locator('#experience')).toHaveCount(0);
     await expect(page.locator('[data-filter]').first()).toHaveText('Все');

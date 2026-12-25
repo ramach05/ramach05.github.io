@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const META_RU = {
   title: 'Roman Kovalenko — Senior фулстек-инженер',
   description:
-    'Senior фулстек-инженер, больше пяти лет в продуктовых командах. Семь живых демо на React, Angular, Vue и Next.js: типизированные, покрытые тестами приложения прямо в браузере.',
+    'Senior фулстек-инженер, больше пяти лет в продуктовых командах. Семь живых демо на React, Angular, Vue и Next.js: типизация от API до кнопки, тесты, всё работает прямо в браузере.',
   ogTitle: 'Roman Kovalenko — Senior фулстек-инженер',
   ogAlt: 'Roman Kovalenko, senior фулстек-инженер',
   jobTitle: 'Senior фулстек-инженер'
