@@ -1981,7 +1981,86 @@
               </button>
             </div>
           </li>
-          <li class="card spot reveal" style="--delay: 180ms" data-project="withdraw" data-stacks="next">
+          <li class="card spot reveal" style="--delay: 180ms" data-project="todo" data-stacks="react">
+            <div class="shot">
+              <img
+                src="/previews/todo-800.webp"
+                srcset="/previews/todo-400.webp 400w, /previews/todo-800.webp 800w"
+                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+                width="800"
+                height="500"
+                alt="Todo list with drag handles, filters and a checkmark on completed tasks"
+                data-i18n-alt="shot.todo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="card-top">
+              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="e-todo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0d9488" />
+                    <stop offset="1" stop-color="#22c55e" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="15" fill="url(#e-todo)" />
+                <path
+                  d="M17 33 L28 44 L47 21"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="chip" data-i18n="common.signedIn">signed in</span>
+            </div>
+            <h3>Beautiful Todo</h3>
+            <p data-i18n="todo.text">
+              Todo app with end-to-end type safety: one contract for the client and the server,
+              drag-and-drop ordering, filters, stats and two locales. Runs on in-browser mocks.
+            </p>
+            <ul class="tags">
+              <li>React 19</li>
+              <li>oRPC</li>
+              <li>TanStack</li>
+              <li>Effector</li>
+            </ul>
+            <div class="actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="/Beautiful-todoApp/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.demo">Open demo</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+              </a>
+              <a
+                class="btn btn-link btn-sm"
+                href="https://github.com/ramach05/Beautiful-todoApp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="action.code">Code</span>
+                <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
+              </a>
+              <button class="btn-details" type="button" data-action="open-case">
+                <span data-i18n="action.details">Details</span>
+              </button>
+            </div>
+          </li>
+          <li class="card spot reveal" style="--delay: 240ms" data-project="withdraw" data-stacks="next">
             <div class="shot">
               <img
                 src="/previews/withdraw-800.webp"
@@ -2057,7 +2136,7 @@
               </button>
             </div>
           </li>
-          <li class="card spot reveal" style="--delay: 240ms" data-project="catalog" data-stacks="react">
+          <li class="card spot reveal" style="--delay: 300ms" data-project="catalog" data-stacks="react">
             <div class="shot">
               <img
                 src="/previews/catalog-800.webp"
@@ -2122,85 +2201,6 @@
               <a
                 class="btn btn-link btn-sm"
                 href="https://github.com/ramach05/product-catalog"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="action.code">Code</span>
-                <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
-              </a>
-              <button class="btn-details" type="button" data-action="open-case">
-                <span data-i18n="action.details">Details</span>
-              </button>
-            </div>
-          </li>
-          <li class="card spot reveal" style="--delay: 300ms" data-project="todo" data-stacks="react">
-            <div class="shot">
-              <img
-                src="/previews/todo-800.webp"
-                srcset="/previews/todo-400.webp 400w, /previews/todo-800.webp 800w"
-                sizes="(max-width: 720px) calc(100vw - 72px), 360px"
-                width="800"
-                height="500"
-                alt="Todo list with drag handles, filters and a checkmark on completed tasks"
-                data-i18n-alt="shot.todo"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <div class="card-top">
-              <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
-                <defs>
-                  <linearGradient id="e-todo" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#0d9488" />
-                    <stop offset="1" stop-color="#22c55e" />
-                  </linearGradient>
-                </defs>
-                <rect width="64" height="64" rx="15" fill="url(#e-todo)" />
-                <path
-                  d="M17 33 L28 44 L47 21"
-                  fill="none"
-                  stroke="#fff"
-                  stroke-width="8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span class="chip" data-i18n="common.signedIn">signed in</span>
-            </div>
-            <h3>Beautiful Todo</h3>
-            <p data-i18n="todo.text">
-              Todo app with end-to-end type safety: one contract for the client and the server,
-              drag-and-drop ordering, filters, stats and two locales. Runs on in-browser mocks.
-            </p>
-            <ul class="tags">
-              <li>React 19</li>
-              <li>oRPC</li>
-              <li>TanStack</li>
-              <li>Effector</li>
-            </ul>
-            <div class="actions">
-              <a
-                class="btn btn-primary btn-sm"
-                href="/Beautiful-todoApp/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="action.demo">Open demo</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M7 17 17 7M9 7h8v8"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span class="sr-only" data-i18n="action.newTab">(opens in a new tab)</span>
-              </a>
-              <a
-                class="btn btn-link btn-sm"
-                href="https://github.com/ramach05/Beautiful-todoApp"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -2717,16 +2717,6 @@
               'Coverage ratchets, nightly mutation runs and Lighthouse budgets in CI.',
             'case.todo.role': 'Monorepo, API, UI, CI',
             'case.todo.tests': '57 unit + 13 e2e',
-            'case.catalog.kicker': 'SPA · React',
-            'case.catalog.lead':
-              'A product table that keeps search, sorting and paging on the API side.',
-            'case.catalog.p1':
-              'Table state lives in the URL, so a filtered view survives a reload and can be shared.',
-            'case.catalog.p2':
-              'Remember-me switches between localStorage and sessionStorage instead of changing the token flow.',
-            'case.catalog.p3':
-              'Login validation runs before any request leaves the browser, and the add-product dialog validates on the way out too.',
-            'case.catalog.role': 'UI, state, routing',
             'case.withdraw.kicker': 'Next.js · failure handling',
             'case.withdraw.lead':
               'A withdrawal form designed around what happens when the request fails.',
@@ -2738,6 +2728,16 @@
               'A switch simulates a server error, so the failure path can be tried in the demo.',
             'case.withdraw.role': 'Form, state, tests',
             'case.withdraw.tests': '13 unit + 1 e2e',
+            'case.catalog.kicker': 'SPA · React',
+            'case.catalog.lead':
+              'A product table that keeps search, sorting and paging on the API side.',
+            'case.catalog.p1':
+              'Table state lives in the URL, so a filtered view survives a reload and can be shared.',
+            'case.catalog.p2':
+              'Remember-me switches between localStorage and sessionStorage instead of changing the token flow.',
+            'case.catalog.p3':
+              'Login validation runs before any request leaves the browser, and the add-product dialog validates on the way out too.',
+            'case.catalog.role': 'UI, state, routing',
             'case.tariffs.kicker': 'Landing page · Next.js',
             'case.tariffs.lead':
               'A pricing page where the promo timer changes what the cards can do.',
@@ -2911,16 +2911,6 @@
               'Пороги покрытия, ночные прогоны мутационного тестирования и бюджеты Lighthouse в CI.',
             'case.todo.role': 'Монорепо, API, интерфейс, CI',
             'case.todo.tests': '57 юнит + 13 e2e',
-            'case.catalog.kicker': 'SPA · React',
-            'case.catalog.lead':
-              'Таблица товаров: поиск, сортировка и пагинация работают на стороне API.',
-            'case.catalog.p1':
-              'Состояние таблицы живёт в URL, поэтому отфильтрованный вид не теряется после перезагрузки, и ссылкой можно поделиться.',
-            'case.catalog.p2':
-              '«Запомнить меня» переключает localStorage и sessionStorage, не меняя схему работы с токеном.',
-            'case.catalog.p3':
-              'Поля входа проверяются до того, как уйдёт запрос, а диалог добавления товара проверяет так же.',
-            'case.catalog.role': 'Интерфейс, состояние, роутинг',
             'case.withdraw.kicker': 'Next.js · обработка сбоев',
             'case.withdraw.lead':
               'Форма вывода средств, у которой главный сценарий — неудачный запрос.',
@@ -2932,6 +2922,16 @@
               'Переключатель включает фейковую ошибку сервера, так что сбой можно устроить самому.',
             'case.withdraw.role': 'Форма, состояние, тесты',
             'case.withdraw.tests': '13 юнит + 1 e2e',
+            'case.catalog.kicker': 'SPA · React',
+            'case.catalog.lead':
+              'Таблица товаров: поиск, сортировка и пагинация работают на стороне API.',
+            'case.catalog.p1':
+              'Состояние таблицы живёт в URL, поэтому отфильтрованный вид не теряется после перезагрузки, и ссылкой можно поделиться.',
+            'case.catalog.p2':
+              '«Запомнить меня» переключает localStorage и sessionStorage, не меняя схему работы с токеном.',
+            'case.catalog.p3':
+              'Поля входа проверяются до того, как уйдёт запрос, а диалог добавления товара проверяет так же.',
+            'case.catalog.role': 'Интерфейс, состояние, роутинг',
             'case.tariffs.kicker': 'Лендинг · Next.js',
             'case.tariffs.lead':
               'Страница тарифов, где таймер акции меняет поведение карточек.',
