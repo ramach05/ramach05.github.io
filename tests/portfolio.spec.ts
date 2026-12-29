@@ -26,33 +26,33 @@ test.describe('theme and language', () => {
 test.describe('project filter', () => {
   test('narrows the grid, counts the result and syncs with the URL', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.card[data-project]')).toHaveCount(7);
+    await expect(page.locator('.card[data-project]')).toHaveCount(8);
 
     // Next.js counts as React, so the React filter shows five projects.
     await page.locator('[data-filter="react"]').click();
     await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(5);
-    await expect(page.locator('[data-filter-count]')).toHaveText('5 of 7 demos');
+    await expect(page.locator('[data-filter-count]')).toHaveText('5 of 8 demos');
     await expect(page.locator('[data-filter="react"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/\/\?stack=react$/);
 
     await page.locator('[data-filter="next"]').click();
     await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(2);
-    await expect(page.locator('[data-filter-count]')).toHaveText('2 of 7 demos');
+    await expect(page.locator('[data-filter-count]')).toHaveText('2 of 8 demos');
 
     await page.locator('[data-filter="all"]').click();
-    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(7);
+    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(8);
     await expect(page).toHaveURL(/\/$/);
   });
 
   test('restores the filter from the query string', async ({ page }) => {
     await page.goto('/?stack=vue');
-    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(1);
-    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveAttribute(
+    await expect(page.locator('.card[data-project]:not([hidden])')).toHaveCount(2);
+    await expect(page.locator('.card[data-project]:not([hidden])').first()).toHaveAttribute(
       'data-project',
       'desk'
     );
     await expect(page.locator('[data-filter="vue"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-filter-count]')).toHaveText('1 of 7 demos');
+    await expect(page.locator('[data-filter-count]')).toHaveText('2 of 8 demos');
   });
 });
 
@@ -61,8 +61,8 @@ test.describe('stats', () => {
     await page.goto('/');
 
     await expect(page.locator('.stats > div')).toHaveCount(6);
-    await expect(page.locator('[data-stat="demos"]')).toHaveText('7');
-    await expect(page.locator('[data-stat="tests"]')).toHaveText('856');
+    await expect(page.locator('[data-stat="demos"]')).toHaveText('8');
+    await expect(page.locator('[data-stat="tests"]')).toHaveText('919');
     await expect(page.locator('[data-stat="years"]')).toHaveText(/^\d+\+$/);
   });
 
@@ -83,7 +83,7 @@ test.describe('stats', () => {
 
     await expect(page.locator('[data-live-tile="repos"]')).toBeHidden();
     await expect(page.locator('[data-live-tile="stars"]')).toBeHidden();
-    await expect(page.locator('[data-stat="demos"]')).toHaveText('7');
+    await expect(page.locator('[data-stat="demos"]')).toHaveText('8');
   });
 
   test('keeps the skeleton in the exact slot of the number it replaces', async ({ page }) => {
@@ -151,7 +151,7 @@ test.describe('demo links', () => {
       nodes.map((node) => node.getAttribute('href') ?? '')
     );
 
-    expect(hrefs).toHaveLength(7);
+    expect(hrefs).toHaveLength(8);
     for (const href of hrefs) {
       expect(href).toMatch(/^https:\/\/ramach05\.github\.io\/[\w.-]+\//);
     }
@@ -349,8 +349,8 @@ test.describe('content and metadata', () => {
     const emblems = await page.evaluate(() =>
       [...document.querySelectorAll('.card .emblem')].map((node) => node.innerHTML.trim())
     );
-    expect(emblems).toHaveLength(7);
-    expect(new Set(emblems).size).toBe(7);
+    expect(emblems).toHaveLength(8);
+    expect(new Set(emblems).size).toBe(8);
     await expect(page.locator('[data-project="tariffs"] .emblem use')).toHaveAttribute(
       'href',
       '#emblem'
@@ -366,13 +366,13 @@ test.describe('content and metadata', () => {
     expect(overflow).toBe(0);
 
     const previews = page.locator('.shot img');
-    await expect(previews).toHaveCount(7);
+    await expect(previews).toHaveCount(8);
     await expect(previews.first()).toHaveAttribute('alt', /track in the 3D racer/);
     await expect(previews.first()).toHaveAttribute('width', '800');
     await expect(previews.first()).toHaveAttribute('loading', 'lazy');
 
     // Every preview uses the 16:10 frame, otherwise the cards look mismatched.
-    for (let index = 0; index < 7; index += 1) {
+    for (let index = 0; index < 8; index += 1) {
       const image = previews.nth(index);
       await image.scrollIntoViewIfNeeded();
       const ratio = await image.evaluate(async (node) => {
@@ -398,6 +398,7 @@ test.describe('content and metadata', () => {
       'racing',
       'finance',
       'desk',
+      'buyer',
       'todo',
       'withdraw',
       'catalog',
@@ -419,7 +420,7 @@ test.describe('content and metadata', () => {
     const page = await context.newPage();
     await page.goto(`${base}/`);
 
-    await expect(page.locator('.card')).toHaveCount(7);
+    await expect(page.locator('.card')).toHaveCount(8);
     await expect(page.locator('.card').first()).toHaveCSS('opacity', '1');
     await expect(page.locator('[data-action="open-case"]').first()).toBeHidden();
 

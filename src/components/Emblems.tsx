@@ -101,5 +101,25 @@ export function Emblem({ project }: { project: ProjectKey }) {
           <use href="#emblem" />
         </svg>
       );
+    case 'buyer':
+      return (
+        <svg className="emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="e-buyer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#8b5cf6" />
+              <stop offset="1" stopColor="#4c1d95" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#e-buyer)" />
+          <path
+            d="M32 13 L51 23 L51 41 L32 51 L13 41 L13 23 Z M13 23 L32 33 L51 23 M32 33 L32 51"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="4"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
   }
 }

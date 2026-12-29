@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Roman Kovalenko: seven live demos, case studies and contacts. The site is prerendered to static HTML for GitHub Pages.
+Personal portfolio of Roman Kovalenko: eight live demos, case studies and contacts. The site is prerendered to static HTML for GitHub Pages.
 
 ## Stack
 

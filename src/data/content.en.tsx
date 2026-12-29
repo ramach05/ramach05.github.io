@@ -4,10 +4,10 @@ export const en: SiteContent = {
   meta: {
     title: 'Roman Kovalenko — Senior Fullstack Engineer',
     description:
-      'Senior fullstack engineer, 5+ years in product teams. Seven live demos of typed, tested web apps on React, Angular, Vue and Next.js, all running in the browser.',
+      'Senior fullstack engineer, 5+ years in product teams. Eight live demos of typed, tested web apps on React, Angular, Vue and Next.js, all running in the browser.',
     ogTitle: 'Roman Kovalenko — Senior Fullstack Engineer',
     ogDescription:
-      'Seven live demos of typed, tested web apps: 3D racing, a finance dashboard, a service desk, a todo app, a catalog, a withdrawal flow and a fitness landing page.',
+      'Eight live demos of typed, tested web apps: 3D racing, a finance dashboard, a service desk, a buyer portal, a todo app, a catalog, a withdrawal flow and a fitness landing page.',
     ogAlt: 'Roman Kovalenko, senior fullstack engineer',
     jobTitle: 'Senior Fullstack Engineer',
   },
@@ -24,7 +24,7 @@ export const en: SiteContent = {
     ),
     lead: (
       <>
-        Seven working apps below: routing, validation, error states, live data. Every one runs in
+        Eight working apps below: routing, validation, error states, live data. Every one runs in
         your browser, and the code is on{' '}
         <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">
           GitHub
@@ -120,6 +120,29 @@ export const en: SiteContent = {
         'Ticket card with comments, status change and the SLA timer',
         'Agent dashboard with queue counters',
         'Agent sign-in screen',
+      ],
+    },
+    buyer: {
+      title: 'Buyer Cabinet',
+      text: 'Buyer portal for a B2B order: five processing stages, payment on its own axis, per-line supplier matches, a preliminary total and an invoice PDF. Eight states switch by link.',
+      chip: 'no login',
+      shotAlt:
+        'Buyer cabinet: the offer is ready, with processing stages, the order total and the invoice PDF',
+      case: {
+        kicker: 'B2B portal · Vue',
+        lead: 'An order where processing status and payment status never stand in for each other.',
+        points: [
+          'Processing runs through five stages with two branches, while payment sits on its own axis: the buyer sees where the order stands and whether the invoice is paid at the same time.',
+          'A line that is still being sourced never looks free: a dash instead of a price, a "not in the invoice" note and a plain sentence about what comes next.',
+          'States live in the URL, so any scenario can be shared as a link; money is counted in minor units and a zod schema guards the data invariants.',
+        ],
+        role: 'Vue app, states, invoice, e2e',
+        tests: '44 unit + 19 e2e',
+      },
+      gallery: [
+        'Offer ready: the order total, the processing stages and the invoice PDF',
+        'Clarification needed: the buyer drops the line or leaves it in sourcing',
+        'Sourcing in progress: some lines carry no price and stay out of the invoice',
       ],
     },
     todo: {
@@ -219,7 +242,7 @@ export const en: SiteContent = {
   ),
   approach: {
     title: 'How I work',
-    lead: 'Four habits behind all seven demos.',
+    lead: 'Four habits behind all eight demos.',
     items: [
       {
         title: 'Types before features',

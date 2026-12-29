@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const ORDER = ['racing', 'finance', 'desk', 'todo', 'withdraw', 'catalog', 'tariffs'];
+const ORDER = ['racing', 'finance', 'desk', 'buyer', 'todo', 'withdraw', 'catalog', 'tariffs'];
 
 test.describe('static pages', () => {
   test('ships the english page with content in HTML', async ({ request }) => {

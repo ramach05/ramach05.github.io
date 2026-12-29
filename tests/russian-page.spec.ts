@@ -50,7 +50,7 @@ test.describe('russian page', () => {
       /Приложение\s+на\s+Nuxt,\s+API\s+на\s+Nest,\s+e2e/
     );
     await expect(page.locator('.case-shot')).toHaveAttribute('alt', /Очередь заявок/);
-    await expect(page.locator('[data-filter-count]')).toHaveText(/7\s+из\s+7\s+демо/);
+    await expect(page.locator('[data-filter-count]')).toHaveText(/8\s+из\s+8\s+демо/);
   });
 
   test('keeps the same structure as the english page', async ({ page }) => {

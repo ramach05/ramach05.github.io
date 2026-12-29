@@ -2,7 +2,15 @@ import type { ReactNode } from 'react';
 
 export type Locale = 'en' | 'ru';
 
-export type ProjectKey = 'racing' | 'finance' | 'desk' | 'todo' | 'withdraw' | 'catalog' | 'tariffs';
+export type ProjectKey =
+  | 'racing'
+  | 'finance'
+  | 'desk'
+  | 'buyer'
+  | 'todo'
+  | 'withdraw'
+  | 'catalog'
+  | 'tariffs';
 
 export type StackKey = 'react' | 'angular' | 'vue' | 'next' | '3d';
 

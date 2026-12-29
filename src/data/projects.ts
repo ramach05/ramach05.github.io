@@ -55,6 +55,22 @@ export const projects: readonly Project[] = [
     statTests: 87,
   },
   {
+    key: 'buyer',
+    stacks: ['vue'],
+    demo: 'https://ramach05.github.io/buyer-cabinet/',
+    code: 'https://github.com/ramach05/buyer-cabinet',
+    tags: ['Vue 3', 'TypeScript', 'Tailwind', 'Vite'],
+    preview: 'buyer',
+    shots: [
+      '/previews/buyer-800.webp',
+      '/previews/gallery/buyer-1.webp',
+      '/previews/gallery/buyer-2.webp',
+      '/previews/gallery/buyer-3.webp',
+    ],
+    chipCode: true,
+    statTests: 63,
+  },
+  {
     key: 'todo',
     stacks: ['react'],
     demo: 'https://ramach05.github.io/Beautiful-todoApp/',
