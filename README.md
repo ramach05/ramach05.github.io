@@ -21,7 +21,7 @@ Personal portfolio of Roman Kovalenko: seven live demos, case studies and contac
 | `npm run lighthouse` | Lighthouse CI on `dist/` |
 | `npm run stats` | Refreshes `public/github.json` from the GitHub API |
 
-Node 22.12 or newer is required: Vite does not start on older 22.x.
+Node 22.19 or newer is required: Vite does not start on older 22.x, and the Lighthouse CLI asks for 22.19.
 
 ## How prerendering works
 
