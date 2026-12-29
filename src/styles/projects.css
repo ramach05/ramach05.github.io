@@ -1,0 +1,268 @@
+/* Stack filter */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.filter {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.filter:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--accent-contrast);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+
+.filter-count {
+  min-height: 1.4em;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(304px, 100%), 1fr));
+}
+
+/* Cards set their own display, so [hidden] alone does nothing. */
+.card[hidden] {
+  display: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+/* Spotlight follows the pointer through --mx and --my */
+.spot {
+  position: relative;
+  overflow: hidden;
+}
+
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(108, 123, 255, 0.14),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spot:hover::before,
+.spot:focus-within::before {
+  opacity: 1;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.spot > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Preview frame: negative margins stretch it to the card edges. */
+.shot {
+  margin: -22px -22px 18px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .shot img,
+.card:focus-within .shot img {
+  transform: scale(1.03);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.emblem {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.9);
+  transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
+}
+
+.card:hover .emblem,
+.card:focus-within .emblem {
+  transform: rotate(-8deg) scale(1.08);
+  filter: drop-shadow(0 8px 16px rgba(108, 123, 255, 0.35));
+}
+
+.chip {
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chip-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 20px;
+}
+
+.tags li {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--chip-bg);
+  border-radius: 7px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.btn-sm {
+  padding: 9px 12px;
+  font-size: 13.5px;
+}
+
+.btn-link {
+  padding: 9px 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.btn-link:hover {
+  color: var(--text);
+  background: var(--chip-bg);
+}
+
+.note {
+  display: flex;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 18px 20px;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--surface-veil);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.note svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.note b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.fact {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.fact:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.fact h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.fact p {
+  font-size: 14px;
+  color: var(--muted);
+}

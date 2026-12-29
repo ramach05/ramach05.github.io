@@ -1,0 +1,219 @@
+/* Hero content */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero {
+  padding: clamp(56px, 11vh, 128px) 0 clamp(40px, 7vh, 88px);
+  max-width: 860px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 11px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  animation: pulse 2.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+h1 {
+  font-size: clamp(40px, 7.4vw, 76px);
+  letter-spacing: -0.04em;
+}
+
+.tagline {
+  max-width: 30ch;
+  margin-top: 22px;
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.tagline em {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 62ch;
+  margin-top: 18px;
+  font-size: 16.5px;
+  color: var(--muted);
+}
+
+.lead a {
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.lead a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  border-radius: 12px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.22s var(--ease);
+}
+
+.btn-primary {
+  padding: 13px 22px;
+  color: var(--accent-contrast);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 14px 34px -18px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -18px var(--accent-glow);
+}
+
+.btn-primary:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn-ghost {
+  padding: 13px 20px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 24px;
+  margin: 52px 0 0;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats dt {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats dt {
+  min-width: 1.6ch;
+}
+
+/* GitHub numbers need JavaScript, so they hide without it. */
+.stats [data-live-tile] {
+  display: none;
+}
+
+.js .stats [data-live-tile] {
+  display: flex;
+}
+
+.js .stats [data-live-tile][hidden] {
+  display: none;
+}
+
+/* Skeleton is the text it replaces: invisible digits give width and baseline. */
+.skeleton {
+  display: inline-block;
+  height: 0.7em;
+  height: 1cap;
+  overflow: hidden;
+  color: transparent;
+  border-radius: 5px;
+  background: linear-gradient(
+    100deg,
+    var(--chip-bg) 20%,
+    var(--surface-2) 40%,
+    var(--chip-bg) 60%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+  user-select: none;
+}
+
+/* The label holds its line while the number loads, so the tile never moves. */
+.stats [data-live-tile] dd.is-pending {
+  visibility: hidden;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}

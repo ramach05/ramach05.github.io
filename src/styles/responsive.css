@@ -1,0 +1,158 @@
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 136px;
+  }
+
+  .bar-inner {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 9px 18px 4px;
+  }
+
+  /* The nav drops to a second header row instead of disappearing. */
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: none;
+    padding: 9px 9px;
+    font-size: 13.5px;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+
+  main {
+    padding: 0 18px;
+  }
+
+  footer {
+    padding: 44px 18px 56px;
+  }
+
+
+}
+
+@media (pointer: coarse) {
+  .icon-btn,
+  .control {
+    height: 44px;
+  }
+
+  .icon-btn {
+    width: 44px;
+  }
+
+  .btn-sm {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-links {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .contact-links .contact-mail,
+  .contact-links .contact-copy {
+    flex: 0 1 auto;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 10px;
+    font-size: 12.5px;
+  }
+
+  .contact-links .contact-mail {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .contact-links .contact-mail svg,
+  .contact-links .contact-copy svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* On narrow screens copying stays an icon next to the address. */
+  .contact-links .contact-copy {
+    flex: 0 0 48px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .contact-links .contact-copy span {
+    display: none;
+  }
+
+  .contact-social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .contact-social .btn {
+    justify-content: center;
+    padding: 11px 8px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+}
+
+@media (max-width: 460px) {
+  .brand-text span {
+    display: none;
+  }
+
+  .cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .shot {
+    margin: -18px -18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

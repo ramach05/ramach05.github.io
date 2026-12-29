@@ -1,0 +1,21 @@
+/* Sections */
+.section {
+  padding: clamp(48px, 8vh, 92px) 0 0;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: clamp(24px, 3.4vw, 33px);
+}
+
+.section-head p {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}

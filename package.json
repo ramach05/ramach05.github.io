@@ -1,19 +1,42 @@
 {
   "name": "ramach05-github-io",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portfolio page: seven live demos, case studies and contacts. No framework, no build step.",
+  "description": "Portfolio: seven live demos, case studies and contacts. Vite, React and TypeScript, prerendered to static HTML.",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "serve": "node scripts/serve.mjs 4321",
-    "build:ru": "node scripts/build-ru.mjs",
-    "stats": "node scripts/github-stats.mjs",
+    "dev": "vite",
+    "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/prerender.tsx --outDir dist-ssr",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "stats": "node scripts/github-stats.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^7.3.8"
   }
 }

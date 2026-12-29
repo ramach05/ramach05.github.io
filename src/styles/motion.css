@@ -1,0 +1,111 @@
+/* Scroll reveal */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s var(--ease) var(--delay, 0ms),
+    transform 0.7s var(--ease) var(--delay, 0ms);
+}
+
+/* Card wave after a filter change */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.grid.is-animating .card:not([hidden]) {
+  animation: card-in 0.42s var(--ease) both;
+  animation-delay: calc(var(--order, 0) * 45ms);
+}
+
+/* Page enter: the first screen rises once per load, pure CSS so no JS waits. */
+@keyframes rise-in {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero text moves without fading: an opacity from 0 hides the LCP element. */
+  .js .hero > * {
+    animation: rise-in 0.55s var(--ease) both;
+  }
+
+  /* The heading is the LCP element, so it starts at once and stays short. */
+  .js .hero > :nth-child(1) {
+    animation-duration: 0.45s;
+  }
+
+  .js .hero > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .js .hero > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .js .hero > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+
+  .js .hero > :nth-child(5) {
+    animation-delay: 200ms;
+  }
+
+  .js .hero > :nth-child(6) {
+    animation-delay: 250ms;
+  }
+
+  .js .brand,
+  .js .tools {
+    animation: drop-in 0.5s var(--ease) both;
+  }
+
+  .js .nav a {
+    animation: drop-in 0.5s var(--ease) both;
+  }
+
+  .js .nav a:nth-child(1) {
+    animation-delay: 50ms;
+  }
+
+  .js .nav a:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .js .nav a:nth-child(3) {
+    animation-delay: 130ms;
+  }
+
+  .js .tools {
+    animation-delay: 90ms;
+  }
+
+  .js .backdrop,
+  .js .aura {
+    animation: fade-in 0.9s var(--ease) both;
+  }
+
+  .js .aura-b {
+    animation-delay: 120ms;
+  }
+}

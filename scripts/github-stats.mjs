@@ -1,5 +1,5 @@
-// Обновляет github.json реальными числами с API GitHub.
-// Файл отдается с сайта, поэтому посетители не ходят в сторонний API и не ловят лимиты.
+// Refresh github.json with real numbers from the GitHub API.
+// The site serves the file, so visitors never hit the API or its rate limits.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,5 +31,5 @@ const payload = {
   stars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0),
 };
 
-writeFileSync(join(root, 'github.json'), JSON.stringify(payload, null, 2) + '\n');
+writeFileSync(join(root, 'public', 'github.json'), JSON.stringify(payload, null, 2) + '\n');
 console.log('github.json:', payload);
