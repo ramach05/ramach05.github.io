@@ -92,6 +92,7 @@ export function Projects({ content, onOpenCase }: ProjectsProps) {
             index={index}
             order={order.get(project.key) ?? 0}
             visible={matches(project, filter)}
+            featured={index === 0}
             onOpenCase={onOpenCase}
           />
         ))}

@@ -1,0 +1,132 @@
+/* Custom cursor: only where a fine pointer exists, and follows into the dialog */
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+/* As a popover the cursor sits in the top layer, above a modal dialog. */
+.cursor[popover] {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.cursor[popover]::backdrop {
+  display: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: opacity 0.18s var(--ease);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  transition: opacity 0.18s var(--ease);
+}
+
+.cursor-ring-core {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  scale: 1;
+  transition: scale 0.2s var(--ease), border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.cursor[data-state='link'] .cursor-ring-core {
+  scale: 1.45;
+  border-color: var(--accent);
+}
+
+.cursor[data-state='card'] .cursor-ring-core {
+  scale: 2.15;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.cursor[data-state='card'] .cursor-dot,
+.cursor[data-state='text'] .cursor-dot {
+  opacity: 0;
+}
+
+.cursor[data-state='text'] .cursor-ring {
+  opacity: 0;
+}
+
+.cursor.is-down .cursor-ring-core {
+  scale: 0.8;
+}
+
+.cursor.is-down[data-state='link'] .cursor-ring-core {
+  scale: 1.2;
+}
+
+.cursor.is-down[data-state='card'] .cursor-ring-core {
+  scale: 1.9;
+}
+
+.cursor.is-hidden {
+  opacity: 0;
+}
+
+html:not(.has-cursor) .cursor {
+  display: none;
+}
+
+html.has-cursor * {
+  cursor: none;
+}
+
+html.has-cursor :is(input, textarea, select, [contenteditable='true']) {
+  cursor: auto;
+}
+
+html.has-cursor :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']), textarea) {
+  cursor: text;
+}
+
+/* Without the Popover API the native cursor comes back inside the modal dialog. */
+html.has-cursor.is-locked * {
+  cursor: auto;
+}
+
+html.has-cursor.is-locked .cursor {
+  display: none;
+}
+
+/* With the Popover API the cursor stays above the dialog and keeps working. */
+html.has-cursor.has-cursor-layer.is-locked * {
+  cursor: none;
+}
+
+html.has-cursor.has-cursor-layer.is-locked .cursor {
+  display: block;
+}

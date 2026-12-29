@@ -15,13 +15,14 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+  transition: color 0.26s var(--ease), background 0.26s var(--ease),
+    border-color 0.26s var(--ease), box-shadow 0.26s var(--ease);
 }
 
 .filter:hover {
   color: var(--text);
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 1px var(--border-hover);
 }
 
 .filter[aria-pressed='true'] {
@@ -63,6 +64,49 @@
     box-shadow 0.3s var(--ease), background 0.3s var(--ease);
 }
 
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The flagship takes the full row: image left, case on the right. */
+@media (min-width: 1000px) {
+  .card.is-featured {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .card.is-featured[hidden] {
+    display: none;
+  }
+
+  .card.is-featured .shot {
+    height: 100%;
+    min-height: 320px;
+    margin: 0;
+    aspect-ratio: auto;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+  }
+
+  .card.is-featured .card-body {
+    padding: 26px 30px;
+  }
+
+  .card.is-featured h3 {
+    font-size: 23px;
+  }
+
+  .card.is-featured p {
+    max-width: 48ch;
+    font-size: 15px;
+  }
+}
+
 /* Spotlight follows the pointer through --mx and --my */
 .spot {
   position: relative;
@@ -93,8 +137,9 @@
 .card:hover,
 .card:focus-within {
   transform: translateY(-4px);
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   background: var(--surface-2);
+  box-shadow: var(--shadow), 0 0 0 1px var(--border-hover);
 }
 
 .spot > * {
@@ -204,11 +249,14 @@
   padding: 9px 12px;
   color: var(--muted);
   font-weight: 500;
+  transition: color 0.26s var(--ease), background 0.26s var(--ease),
+    box-shadow 0.26s var(--ease);
 }
 
 .btn-link:hover {
   color: var(--text);
   background: var(--chip-bg);
+  box-shadow: inset 0 0 0 1px var(--border-hover);
 }
 
 .note {
@@ -249,12 +297,14 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 
 .fact:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--border-hover);
 }
 
 .fact h3 {

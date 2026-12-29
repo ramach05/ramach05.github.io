@@ -11,6 +11,7 @@ interface ProjectCardProps {
   index: number;
   order: number;
   visible: boolean;
+  featured: boolean;
   onOpenCase: (key: Project['key'], trigger: HTMLElement | null) => void;
 }
 
@@ -21,6 +22,7 @@ export function ProjectCard({
   index,
   order,
   visible,
+  featured,
   onOpenCase,
 }: ProjectCardProps) {
   const detailsRef = useRef<HTMLButtonElement>(null);
@@ -38,7 +40,7 @@ export function ProjectCard({
 
   return (
     <li
-      className="card spot reveal"
+      className={featured ? 'card spot reveal is-featured' : 'card spot reveal'}
       style={{ '--delay': `${index * 60}ms`, '--order': String(order) } as CSSProperties}
       data-project={project.key}
       data-stacks={project.stacks.join(' ')}
@@ -49,7 +51,11 @@ export function ProjectCard({
         <img
           src={`/previews/${project.preview}-800.webp`}
           srcSet={`/previews/${project.preview}-400.webp 400w, /previews/${project.preview}-800.webp 800w`}
-          sizes="(max-width: 720px) calc(100vw - 72px), 360px"
+          sizes={
+            featured
+              ? '(max-width: 999px) calc(100vw - 72px), 620px'
+              : '(max-width: 720px) calc(100vw - 72px), 360px'
+          }
           width={800}
           height={500}
           alt={copy.shotAlt}
@@ -58,46 +64,48 @@ export function ProjectCard({
         />
       </div>
 
-      <div className="card-top">
-        <Emblem project={project.key} />
-        <span className={project.chipCode ? 'chip chip-code' : 'chip'}>{copy.chip}</span>
-      </div>
-      <h3>{copy.title}</h3>
-      <p>{copy.text}</p>
-      <ul className="tags">
-        {project.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-      <div className="actions">
-        <a
-          className="btn btn-primary btn-sm"
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>{content.actions.demo}</span>
-          <ExternalIcon strokeWidth={2} />
-          <span className="sr-only">{content.actions.newTab}</span>
-        </a>
-        <a
-          className="btn btn-link btn-sm"
-          href={project.code}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>{content.actions.code}</span>
-          <span className="sr-only">{content.actions.newTab}</span>
-        </a>
-        <button
-          className="btn-details"
-          type="button"
-          data-action="open-case"
-          ref={detailsRef}
-          onClick={() => onOpenCase(project.key, detailsRef.current)}
-        >
-          <span>{content.actions.details}</span>
-        </button>
+      <div className="card-body">
+        <div className="card-top">
+          <Emblem project={project.key} />
+          <span className={project.chipCode ? 'chip chip-code' : 'chip'}>{copy.chip}</span>
+        </div>
+        <h3>{copy.title}</h3>
+        <p>{copy.text}</p>
+        <ul className="tags">
+          {project.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <div className="actions">
+          <a
+            className="btn btn-primary btn-sm"
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{content.actions.demo}</span>
+            <ExternalIcon strokeWidth={2} />
+            <span className="sr-only">{content.actions.newTab}</span>
+          </a>
+          <a
+            className="btn btn-link btn-sm"
+            href={project.code}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{content.actions.code}</span>
+            <span className="sr-only">{content.actions.newTab}</span>
+          </a>
+          <button
+            className="btn-details"
+            type="button"
+            data-action="open-case"
+            ref={detailsRef}
+            onClick={() => onOpenCase(project.key, detailsRef.current)}
+          >
+            <span>{content.actions.details}</span>
+          </button>
+        </div>
       </div>
     </li>
   );

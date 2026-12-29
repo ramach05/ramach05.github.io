@@ -60,6 +60,41 @@ export interface StatLabel {
   stars: readonly [string, string, string];
 }
 
+export interface ContactFact {
+  label: string;
+  value: string;
+}
+
+export interface ContactErrorCopy {
+  name: string;
+  email: string;
+  message: string;
+  consent: string;
+}
+
+export interface ContactFormCopy {
+  title: string;
+  lead: string;
+  name: string;
+  email: string;
+  company: string;
+  type: string;
+  types: readonly [string, string, string];
+  message: string;
+  messageHint: string;
+  consent: string;
+  submit: string;
+  sending: string;
+  successTitle: string;
+  successLead: string;
+  errorTitle: string;
+  errorLead: string;
+  byMail: string;
+  byTelegram: string;
+  note: ReactNode;
+  errors: ContactErrorCopy;
+}
+
 export interface SiteContent {
   meta: MetaCopy;
   role: string;
@@ -77,8 +112,15 @@ export interface SiteContent {
     lead: string;
     items: readonly [ApproachItem, ApproachItem, ApproachItem, ApproachItem];
   };
-  contact: { title: string; lead: string; copy: string; copied: string };
-  footer: { note: string; profile: string };
+  contact: {
+    title: string;
+    lead: string;
+    copy: string;
+    copied: string;
+    facts: readonly [ContactFact, ContactFact, ContactFact];
+    form: ContactFormCopy;
+  };
+  footer: { note: string; built: string; profile: string; source: string };
   actions: { demo: string; code: string; newTab: string; details: string };
   caseDialog: { close: string; prev: string; next: string; role: string; tests: string };
   theme: { toLight: string; toDark: string };

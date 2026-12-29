@@ -1,3 +1,10 @@
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+}
+
 @media (max-width: 860px) {
   html {
     scroll-padding-top: 136px;
@@ -60,10 +67,26 @@
 }
 
 @media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .form-submit {
+    width: 100%;
+  }
+
   .contact-links {
     display: flex;
     width: 100%;
     gap: 8px;
+  }
+
+  .contact-links .contact-primary {
+    width: 100%;
   }
 
   .contact-links .contact-mail,
@@ -91,10 +114,6 @@
     flex: 0 0 48px;
     height: 44px;
     padding: 0;
-  }
-
-  .contact-links .contact-copy span {
-    display: none;
   }
 
   .contact-social {

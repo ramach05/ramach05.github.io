@@ -79,7 +79,7 @@ h1 {
 .lead a {
   color: var(--text);
   border-bottom: 1px solid var(--border-strong);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: border-color 0.26s var(--ease), color 0.26s var(--ease);
 }
 
 .lead a:hover {
@@ -103,8 +103,8 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.005em;
   border-radius: 12px;
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
-    background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+  transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease),
+    background 0.26s var(--ease), color 0.26s var(--ease), border-color 0.26s var(--ease);
 }
 
 .btn svg {
@@ -120,12 +120,12 @@ h1 {
   box-shadow: 0 14px 34px -18px var(--accent-glow);
 }
 
-.btn-primary:hover {
+.btn-primary:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 44px -18px var(--accent-glow);
+  box-shadow: 0 20px 44px -18px var(--accent-glow), 0 0 0 1px var(--border-hover);
 }
 
-.btn-primary:hover svg {
+.btn-primary:not(:disabled):hover svg {
   transform: translate(2px, -2px);
 }
 
@@ -136,9 +136,10 @@ h1 {
   border: 1px solid var(--border);
 }
 
-.btn-ghost:hover {
-  border-color: var(--border-strong);
+.btn-ghost:not(:disabled):hover {
+  border-color: var(--border-hover);
   background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--border-hover);
   transform: translateY(-2px);
 }
 

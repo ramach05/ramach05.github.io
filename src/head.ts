@@ -1,6 +1,7 @@
 import type { Locale, SiteContent } from './data/types';
+import { CONTACT_EMAIL, GITHUB_PROFILE, LINKEDIN_URL, SITE_URL } from './data/contact';
 
-const SITE = 'https://ramach05.github.io';
+const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og.png`;
 
 function escapeAttribute(value: string): string {
@@ -22,7 +23,7 @@ export function renderHead(locale: Locale, content: SiteContent): string {
     jobTitle: meta.jobTitle,
     url,
     image: OG_IMAGE,
-    email: 'mailto:mrroman6552@gmail.com',
+    email: `mailto:${CONTACT_EMAIL}`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Moscow',
@@ -41,11 +42,7 @@ export function renderHead(locale: Locale, content: SiteContent): string {
       'Micro-frontends',
       'Frontend performance',
     ],
-    sameAs: [
-      'https://github.com/ramach05',
-      'https://t.me/ramach05',
-      'https://www.linkedin.com/in/ramach05/',
-    ],
+    sameAs: [GITHUB_PROFILE, 'https://t.me/ramach05', LINKEDIN_URL],
   };
 
   const tags = [
@@ -60,8 +57,11 @@ export function renderHead(locale: Locale, content: SiteContent): string {
     `<meta property="og:title" content="${escapeAttribute(meta.ogTitle)}" />`,
     `<meta property="og:description" content="${escapeAttribute(meta.ogDescription)}" />`,
     `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:locale" content="${locale === 'ru' ? 'ru_RU' : 'en_US'}" />`,
+    `<meta property="og:locale:alternate" content="${locale === 'ru' ? 'en_US' : 'ru_RU'}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta property="og:image" content="${OG_IMAGE}" />`,
+    '<meta property="og:image:type" content="image/png" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     `<meta property="og:image:alt" content="${escapeAttribute(meta.ogAlt)}" />`,

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Message sent — Roman Kovalenko</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <style>
+      :root {
+        --bg: #07080c;
+        --surface: #0e1118;
+        --border: #1e2330;
+        --text: #f3f5fa;
+        --muted: #98a3b7;
+        --accent: #6c7bff;
+        --accent-2: #a78bfa;
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f7fb;
+          --surface: #ffffff;
+          --border: #e3e7f0;
+          --text: #101522;
+          --muted: #5a6478;
+          --accent: #4f5ce0;
+          --accent-2: #7c5ad6;
+          color-scheme: light;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        color: var(--text);
+        background: radial-gradient(90% 60% at 50% 0%, rgba(108, 123, 255, 0.16), transparent 70%),
+          var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          sans-serif;
+        text-align: center;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 4px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 50%;
+        box-shadow: 0 20px 50px -20px rgba(108, 123, 255, 0.7);
+      }
+
+      .mark svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        font-size: clamp(24px, 4vw, 34px);
+        letter-spacing: -0.03em;
+      }
+
+      p {
+        max-width: 46ch;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .ru {
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        text-decoration: none;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 12px;
+        transition: transform 0.2s ease;
+      }
+
+      .back:hover {
+        transform: translateY(-2px);
+      }
+
+      .back svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .back {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="m5 12.5 4.5 4.5L19 7.5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <h1>Message sent</h1>
+    <p>I got your message and will reply within one working day. If it is urgent, write me on Telegram.</p>
+    <div class="ru" lang="ru">
+      <h2>Заявка ушла</h2>
+      <p>Сообщение пришло, отвечу в&nbsp;течение рабочего дня. Если срочно, напишите в&nbsp;Telegram.</p>
+    </div>
+    <a class="back" href="https://ramach05.github.io/">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 19V5M6 11l6-6 6 6"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>Back to the portfolio</span>
+    </a>
+  </body>
+</html>

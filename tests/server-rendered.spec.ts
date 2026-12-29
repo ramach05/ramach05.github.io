@@ -14,6 +14,8 @@ test.describe('static pages', () => {
     expect(html).toContain('How I work');
     expect(html).toContain('3D Web Racing Platform');
     expect(html).toContain('Fitness Club Tariffs');
+    expect(html).toContain('action="https://api.web3forms.com/submit"');
+    expect(html).toContain('name="access_key"');
 
     const cards = [...html.matchAll(/data-project="([a-z]+)"/g)].map((match) => match[1]);
     expect(cards).toEqual(ORDER);
@@ -31,6 +33,7 @@ test.describe('static pages', () => {
     expect(html).toContain('Живые демо');
     expect(html).toContain('3D Web Racing Platform');
     expect(html).toContain('Принципы');
+    expect(html).toMatch(/Расскажите\s+о\s+задаче/);
     expect(html).not.toContain('name="robots"');
     expect(html).toContain('<link rel="canonical" href="https://ramach05.github.io/ru/" />');
 
@@ -44,5 +47,15 @@ test.describe('static pages', () => {
     expect(html).toContain('The client is generated from the API contract');
     expect(html).toContain('Open to senior frontend and fullstack roles');
     expect(html).toContain('mrroman6552@gmail.com');
+  });
+
+  test('ships the last step of the no-js form', async ({ request }) => {
+    const response = await request.get('/thanks.html');
+    expect(response.ok()).toBeTruthy();
+    const html = await response.text();
+
+    expect(html).toContain('Message sent');
+    expect(html).toContain('Заявка ушла');
+    expect(html).toContain('content="noindex"');
   });
 });

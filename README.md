@@ -39,8 +39,16 @@ Both pages therefore ship the full text without JavaScript. The client then hydr
 - `src/components/` — sections, cards, the case dialog, the canvas background.
 - `src/hooks/` — theme, scroll state, reveal, spotlight, GitHub numbers, copy status.
 - `src/styles/` — tokens, layout and component styles, split along the original boundaries and imported in one order.
-- `public/` — previews, 404 page, icons, `robots.txt`, `sitemap.xml`, `github.json`.
+- `public/` — previews, 404 and thank-you pages, icons, `robots.txt`, `sitemap.xml`, `github.json`.
 - `tests/` — Playwright specs: English and Russian pages, prerendered HTML, behaviour.
+
+## Contact form
+
+GitHub Pages has no server, so the form posts to Web3Forms, a hosted form endpoint. The public access key and the endpoint live in `src/data/contact.ts`; the key only routes mail to the owner. Without JavaScript the native POST still works and Web3Forms redirects to `/thanks.html`. The client adds an inline success state, one retry, a localStorage draft and mailto/Telegram fallbacks, so a failed request never loses the text. Every submission is also stored in the Web3Forms dashboard.
+
+## Effects
+
+The custom cursor, selection colour, scrollbar and the rare canvas bolt are progressive: the cursor needs a fine pointer, the bolt is off with reduced motion, and the sound is a 60 ms Web Audio tick on a control, never on hover.
 
 ## Deployment
 

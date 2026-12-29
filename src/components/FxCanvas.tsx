@@ -52,6 +52,12 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
     let dprCheck = 0;
     let sprites: HTMLCanvasElement[] = [];
     let palette: Palette = { dot: '', line: '', glow: '', light: false };
+    let bolt: {
+      born: number;
+      points: { x: number; y: number }[];
+      fork: { x: number; y: number };
+    } | null = null;
+    let lastBolt = -20_000;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
 
     const readPalette = () => {
@@ -148,7 +154,7 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
       return [null, null, null, null, null, null] as (Path2D | null)[];
     }
 
-    function draw() {
+    function draw(now = performance.now()) {
       painting.clearRect(0, 0, width, height);
       const baseAlpha = palette.light ? 0.85 : 1;
       const link = Math.min(240, Math.max(120, 152 * Math.sqrt((width * height) / 1_300_000)));
@@ -221,6 +227,74 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
         const span = point.r * spriteSpan;
         painting.drawImage(sprite, point.x - span / 2, point.y - span / 2, span, span);
       }
+
+      // A bolt is a single slow flash, never a strobe.
+      if (bolt) {
+        const age = now - bolt.born;
+        if (age > 380) {
+          bolt = null;
+        } else {
+          const fade = 1 - age / 380;
+          const path = new Path2D();
+          bolt.points.forEach((point, index) => {
+            if (index === 0) {
+              path.moveTo(point.x, point.y);
+            } else {
+              path.lineTo(point.x, point.y);
+            }
+          });
+          const forkAt = bolt.points[Math.floor(bolt.points.length * 0.6)];
+          if (forkAt) {
+            path.moveTo(forkAt.x, forkAt.y);
+            path.lineTo(bolt.fork.x, bolt.fork.y);
+          }
+          painting.save();
+          painting.globalCompositeOperation = 'lighter';
+          painting.lineCap = 'round';
+          painting.lineJoin = 'round';
+          painting.strokeStyle = `rgba(${palette.glow},${(fade * 0.28).toFixed(3)})`;
+          painting.lineWidth = 3.5;
+          painting.stroke(path);
+          const core = palette.light ? '79,92,224' : '255,255,255';
+          painting.strokeStyle = `rgba(${core},${(fade * 0.42).toFixed(3)})`;
+          painting.lineWidth = 1;
+          painting.stroke(path);
+          painting.restore();
+        }
+      }
+    }
+
+    // Rare by design: one bolt per twelve seconds at most, and none with reduced motion.
+    function strike(now: number) {
+      if (reduced.matches || document.hidden || now - lastBolt < 12_000) {
+        return;
+      }
+      lastBolt = now;
+      const startX = width * (0.12 + Math.random() * 0.76);
+      const endY = height * (0.14 + Math.random() * 0.22);
+      const steps = 8;
+      const points = [{ x: startX, y: -8 }];
+      let x = startX;
+      for (let step = 1; step <= steps; step += 1) {
+        x += (Math.random() - 0.5) * 18;
+        points.push({
+          x,
+          y: -8 + ((endY + 8) * step) / steps,
+        });
+      }
+      const anchor = points[Math.floor(points.length * 0.6)];
+      bolt = {
+        born: now,
+        points,
+        fork: {
+          x: anchor.x + (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 26),
+          y: anchor.y + 24 + Math.random() * 30,
+        },
+      };
+      idle = 0;
+      if (!frameId && !reduced.matches) {
+        start();
+      }
     }
 
     function step(now: number) {
@@ -277,7 +351,7 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
         if (dot.y > height + 20) dot.y = -20;
       }
 
-      draw();
+      draw(now);
     }
 
     function start() {
@@ -375,11 +449,27 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
       draw();
     };
 
+    let scrollY = window.scrollY;
+    let scrollAt = performance.now();
+    const onScroll = () => {
+      const now = performance.now();
+      const delta = Math.abs(window.scrollY - scrollY);
+      const elapsed = now - scrollAt;
+      scrollY = window.scrollY;
+      scrollAt = now;
+      if (delta > 650 && elapsed < 240) {
+        strike(now);
+      }
+    };
+    const onBolt = () => strike(performance.now());
+
     window.addEventListener('resize', onResize, { passive: true });
     window.visualViewport?.addEventListener('resize', onZoom, { passive: true });
     window.visualViewport?.addEventListener('scroll', onZoom, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hub:bolt', onBolt);
     document.addEventListener('visibilitychange', onVisibility);
     reduced.addEventListener('change', onReducedChange);
 
@@ -397,6 +487,8 @@ export function FxCanvas({ theme }: { theme: 'light' | 'dark' | null }) {
       window.visualViewport?.removeEventListener('scroll', onZoom);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hub:bolt', onBolt);
       document.removeEventListener('visibilitychange', onVisibility);
       reduced.removeEventListener('change', onReducedChange);
       resolution?.removeEventListener('change', onResolution);

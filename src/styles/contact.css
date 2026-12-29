@@ -1,20 +1,42 @@
-/* Contacts */
+/* Contacts: the pitch on the left, the form on the right */
 .contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  margin-top: clamp(48px, 8vh, 92px);
+}
+
+.contact-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  margin-top: clamp(48px, 8vh, 92px);
-  padding: clamp(24px, 4vw, 36px);
-  background: linear-gradient(160deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  gap: 14px;
+  padding-top: 4px;
 }
 
-.contact p {
-  max-width: 56ch;
+.contact-lead {
+  max-width: 46ch;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 15.5px;
+}
+
+.contact-facts {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 4px;
+}
+
+.contact-facts dt {
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-facts dd {
+  margin: 1px 0 0;
+  font-size: 14.5px;
 }
 
 .contact-links {
@@ -22,6 +44,32 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  margin-top: 2px;
+}
+
+.contact-primary {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.contact-primary .contact-mail {
+  min-width: 0;
+}
+
+.contact-primary .contact-mail > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-copy {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
 }
 
 .contact-social {
@@ -32,7 +80,7 @@
 
 .copy-status {
   min-height: 1.65em;
-  margin-top: -6px;
+  margin-top: -4px;
   font-size: 13px;
   color: var(--muted);
 }

@@ -9,7 +9,7 @@ test.describe('russian page', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page).toHaveTitle('Roman Kovalenko — Senior фулстек-инженер');
-    await expect(page.locator('.tagline')).toContainText('живут на проде');
+    await expect(page.locator('.tagline')).toContainText(/не\s+ломаются\s+в\s+проде/);
     await expect(page.locator('.nav a[href="#approach"]')).toHaveText('Принципы');
     await expect(page.locator('#experience')).toHaveCount(0);
     await expect(page.locator('[data-filter]').first()).toHaveText('Все');
@@ -47,10 +47,10 @@ test.describe('russian page', () => {
 
     await expect(page.locator('#case-title')).toHaveText('IT Service Desk');
     await expect(page.locator('[data-case="role"]')).toHaveText(
-      'Приложение на Nuxt, API на Nest, e2e'
+      /Приложение\s+на\s+Nuxt,\s+API\s+на\s+Nest,\s+e2e/
     );
     await expect(page.locator('.case-shot')).toHaveAttribute('alt', /Очередь заявок/);
-    await expect(page.locator('[data-filter-count]')).toHaveText('7 из 7 демо');
+    await expect(page.locator('[data-filter-count]')).toHaveText(/7\s+из\s+7\s+демо/);
   });
 
   test('keeps the same structure as the english page', async ({ page }) => {

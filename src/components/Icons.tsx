@@ -92,8 +92,7 @@ export function CopyIcon() {
   );
 }
 
-export function InfoIcon() {
-  return (
+export function InfoIcon() {  return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
       <path
@@ -135,6 +134,20 @@ export function NextIcon() {
         d="M9.5 5l7 7-7 7"
         stroke="currentColor"
         strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="m5 12.5 4.5 4.5L19 7.5"
+        stroke="currentColor"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

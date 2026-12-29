@@ -19,13 +19,13 @@ export const en: SiteContent = {
     tagline: (
       <>
         I build <em>interfaces that survive production</em>: typed end to end, covered by tests,
-        fast on a cheap phone.
+        fast, semantic, accessible and SEO-ready.
       </>
     ),
     lead: (
       <>
-        Seven apps below, not screenshots: routing, validation, error states, live data. All of them
-        run in your browser, and the code is on{' '}
+        Seven working apps below: routing, validation, error states, live data. Every one runs in
+        your browser, and the code is on{' '}
         <a href="https://github.com/ramach05" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
@@ -235,19 +235,60 @@ export const en: SiteContent = {
       },
       {
         title: 'Small first screen',
-        text: 'Little to download, images loaded late, no layout thrash, and work only where it is asked for.',
+        text: 'A small download, late images, no layout thrash, and animation only where it earns its place.',
       },
     ],
   },
   contact: {
     title: 'Get in touch',
-    lead: 'Open to senior frontend and fullstack roles, remote or hybrid, in Russian or English.',
+    lead: 'Open to senior frontend and fullstack roles, remote or hybrid. I read every message myself and reply within one working day.',
     copy: 'Copy email',
     copied: 'Email copied',
+    facts: [
+      { label: 'Based in', value: 'Moscow, UTC+3' },
+      { label: 'Reply time', value: 'One working day' },
+      { label: 'Work format', value: 'Remote or hybrid' },
+    ],
+    form: {
+      title: 'Tell me about the role',
+      lead: 'A role, a project, a question. A few lines are enough to start.',      name: 'Your name',
+      email: 'Email',
+      company: 'Company (optional)',
+      type: 'I am hiring for',
+      types: ['Full-time', 'Contract', 'Consulting'],
+      message: 'Message',
+      messageHint: 'Role, stack and start date help me answer faster.',
+      consent: 'I agree to my data being processed so you can reply.',
+      submit: 'Send message',
+      sending: 'Sending…',
+      successTitle: 'Message sent',
+      successLead: 'I will reply within one working day. If it is urgent, Telegram is faster.',
+      errorTitle: 'That did not go through',
+      errorLead: 'Your text is still here. Try again, or send it by email or Telegram.',
+      byMail: 'Send by email',
+      byTelegram: 'Write in Telegram',
+      note: (
+        <>
+          No trackers, no mailing list. The message goes to my inbox and is stored by{' '}
+          <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">
+            Web3Forms
+          </a>
+          .
+        </>
+      ),
+      errors: {
+        name: 'Tell me your name',
+        email: 'Check the email address',
+        message: 'Add a message',
+        consent: 'Please agree before sending',
+      },
+    },
   },
   footer: {
-    note: 'The site lives on GitHub Pages: static HTML, styles and a little JS. No backend, no trackers, no web fonts.',
+    note: 'The site lives on GitHub Pages. No backend, no trackers, no web fonts.',
+    built: 'Prerendered HTML · about 95 KB of JS · Lighthouse 99 · Playwright in four browsers',
     profile: 'GitHub profile',
+    source: 'Source',
   },
   actions: {
     demo: 'Open demo',

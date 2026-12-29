@@ -4,9 +4,11 @@ import { useTheme } from './hooks/useTheme';
 import { useHeaderScroll } from './hooks/useHeaderScroll';
 import { useReveal } from './hooks/useReveal';
 import { useSpotlight } from './hooks/useSpotlight';
+import { useSound } from './hooks/useSound';
 import { Approach } from './components/Approach';
 import { CaseDialog } from './components/CaseDialog';
 import { Contact } from './components/Contact';
+import { CursorFx } from './components/CursorFx';
 import { Footer } from './components/Footer';
 import { FxCanvas } from './components/FxCanvas';
 import { Header } from './components/Header';
@@ -29,6 +31,7 @@ export function App({ locale, content }: AppProps) {
 
   useReveal();
   useSpotlight(mainRef);
+  useSound();
 
   // Keep lang and data-locale in sync with the prerendered markup.
   useEffect(() => {
@@ -67,6 +70,7 @@ export function App({ locale, content }: AppProps) {
 
       <Sprite />
       <FxCanvas theme={theme} />
+      <CursorFx />
       <div className="backdrop" aria-hidden="true" />
       <div className="aura aura-a" aria-hidden="true" />
       <div className="aura aura-b" aria-hidden="true" />
@@ -84,7 +88,7 @@ export function App({ locale, content }: AppProps) {
         <Hero content={content} locale={locale} />
         <Projects content={content} onOpenCase={openCase} />
         <Approach content={content} />
-        <Contact content={content} />
+        <Contact content={content} locale={locale} />
       </main>
 
       <CaseDialog content={content} openKey={openKey} onClose={closeCase} />
